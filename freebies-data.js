@@ -111,6 +111,15 @@
 // stored url 308-redirects to /rewards/ (200), so the stored url was
 // updated to the live address. Nothing past expiry to prune (next
 // expiry is SiriusXM Nov 30).
+// Added 2026-11-29: Macy's free $10 gift card red-envelope scavenger
+// hunt (Dec 5-6, verified against Macy's own official rules, which carry
+// the offer and the participating-store lists; picture is a clean shot
+// of the red gift card and envelope). Same pass: Michaels Countdown to
+// Craftsmas advent calendar REMOVED — its expires date (2026-11-27) has
+// passed. Standing birthday entries re-checked: Starbucks/Krispy Kreme/
+// Baskin-Robbins pages answer 200 with the birthday offer still carried;
+// Panera/Denny's answer 403/empty to curl (bot protection, not a 404 —
+// kept, both verified live Nov 16-18). Next expiry is SiriusXM Nov 30.
 const freebies = [
     {
         id: 1,
@@ -245,15 +254,15 @@ const freebies = [
         howTo: "Just show up at a participating PetSmart store on Saturday, December 12 or Sunday, December 13, 2026, between 2 and 5 p.m. local time. You will get a numbered ticket at check-in, then listen for your pet's name to be called when Santa is ready. Pets must follow PetSmart's in-store pet policy."
     },
     {
-        id: 13,
-        ts: 1763981268000,
-        title: "Free Countdown To Craftsmas Advent Calendar At Michaels On Black Friday",
-        store: "Michaels",
-        image: "img/freebie-michaels-advent.jpg",
-        description: "Michaels is handing out free Countdown to Craftsmas advent calendars at checkout starting Black Friday, November 27 — 25 doors of screen-free holiday crafts, tips and surprises for every day of December, with no purchase necessary. Some calendars hide a $100 gift card, and one holds a $10,000 grand prize.",
-        url: "https://www.prnewswire.com/news-releases/michaels-launches-countdown-to-craftsmas-advent-calendar-with-25-days-of-screen-free-holiday-projects-and-a-10-000-grand-prize-302935458.html",
-        expires: "2026-11-27",
+        id: 14,
+        ts: 1795951986053,
+        title: "Free $10 Macy's Gift Card In The Red Envelope Scavenger Hunt",
+        store: "Macy's",
+        image: "img/freebie-macys-giftcard.jpg",
+        description: "Macy's is hiding red envelopes around its stores on December 5 and 6 — find one, take it to the Celebration Station, and walk out with a free $10 gift card. No purchase needed, one per person, while each store's envelopes last.",
+        url: "https://www.creator.anchor.store/a/Y4w7XklwAo",
+        expires: "2026-12-06",
         votes: { up: 0, down: 0 },
-        howTo: "Visit a Michaels store on Black Friday, November 27, 2026 and pick up a free Countdown to Craftsmas advent calendar at checkout — no purchase necessary. Each store has just 500, so get there early; then open a new door each day from December 1 through 25."
+        howTo: "Visit a participating Macy's store on Saturday, December 5 or Sunday, December 6, 2026, find a red Magical Weekends envelope hidden in the store, and bring it to the Celebration Station to claim your $10 gift card. Check the official rules first to confirm your store is participating — envelopes are limited per store."
     }
 ];
