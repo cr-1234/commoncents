@@ -1785,5 +1785,50 @@
   "shelvedAt": "2026-11-28",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 26.47
+ },
+ {
+  "id": 1047,
+  "title": "Under Armour Girls’ Hooded Parka Puffer Jacket For $64.57 Shipped From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 64.57,
+  "originalPrice": 75.97,
+  "discount": 15,
+  "image": "https://m.media-amazon.com/images/I/71pzjEMwIOL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FKHX4DPH?tag=commoncents0050-20",
+  "description": "Under Armour’s hooded puffer for girls — warm, water-resistant, and built for cold winter days. A name-brand winter coat at 15% off list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-22T15:33:48.593Z",
+  "source": "dansdeals",
+  "aud": "all",
+  "back": true,
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Unavailable on Amazon",
+  "lastSeenPrice": 64.57
+ },
+ {
+  "id": 1159,
+  "title": "RockJam RJ490 49-Key Mini Keyboard Piano With Speakers For $9.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 9.99,
+  "originalPrice": 29.99,
+  "discount": 67,
+  "image": "https://m.media-amazon.com/images/I/71oEnVddSvL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0D1VLZK2S?tag=commoncents0050-20",
+  "description": "A compact 49-key keyboard with built-in speakers, 200 tones, and a headphone jack — a friendly first instrument for beginners that fits on a desk or in a backpack. Just $9.99, down from $29.99.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795866711383,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
