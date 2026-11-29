@@ -11,12 +11,23 @@
 // The cron agent's only job is now: run this script once, read the
 // result, stay silent when nothing changed, otherwise relay the report.
 //
-// Usage: node scripts/check-prices.mjs [--dry-run]
+// Usage: node scripts/check-prices.mjs [--dry-run] [--ignore-gate]
 //   --dry-run: full check + decisions on in-memory copies; does NOT
 //   modify feed-data.js / shelved-deals.json on disk, does NOT commit,
 //   push, publish, or write the daily memory log. (Bright Data records
 //   are really pulled and ARE counted in the usage tally — they cost
 //   the same whether the run is dry or not.)
+//   --ignore-gate: skip the overnight gate (manual test runs only).
+//
+// Multi-provider (owner-approved 2026-11-29, after the 12-product
+// side-by-side test in ~/workspace/scraper-test): coupon-based deals
+// are checked by Bright Data ONLY (it is the only provider that
+// catches page coupons reliably — Nimble 2/4, Decodo 1/4, Apify 0/4).
+// Regular deals are spread across Decodo, Apify and Nimble (all three
+// matched Bright Data prices on 11/12 in the test), each with a
+// monthly cap tracked in provider-usage.json, and fall back through
+// the remaining providers and finally to Bright Data when a provider
+// fails or runs out of cap.
 //
 // Exit codes: 0 = check completed (changed or not). 1 = failure —
 // the failure is described in the result file's `failure` field.
@@ -30,6 +41,7 @@ import { fileURLToPath } from 'node:url';
 
 const run = promisify(execFile);
 const DRY = process.argv.includes('--dry-run');
+const IGNORE_GATE = process.argv.includes('--ignore-gate');
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOME = os.homedir();
@@ -42,6 +54,15 @@ const FEED_FILE = path.join(REPO, 'feed-data.js');
 const SHELVED_FILE = path.join(REPO, 'shelved-deals.json');
 const HELPER_CC2 = path.join(HOME, 'workspace/custom-connectors/custom.brightdata-cc2/bin/bd_amazon.py');
 const HELPER_ORIG = path.join(HOME, 'workspace/custom-connectors/custom.brightdata/bin/bd_amazon.py');
+const HELPER_DECODO = path.join(HOME, 'workspace/custom-connectors/custom.decodo/bin/decodo_amazon.py');
+const HELPER_APIFY = path.join(HOME, 'workspace/custom-connectors/custom.apify/bin/apify_amazon.py');
+const HELPER_NIMBLE = path.join(HOME, 'workspace/custom-connectors/custom.nimble/bin/nimble_amazon.py');
+const PROVIDER_TALLY_FILE = path.join(HIDDEN, 'provider-usage.json');
+// Monthly caps for the free plans, set under the tested real volumes
+// (Decodo ~3,750, Apify ~3,000, Nimble ~2,500 checks/mo) so a provider
+// stops being assigned new deals before its plan actually runs dry.
+const PROVIDER_CAPS = { decodo: 3500, apify: 2800, nimble: 2300 };
+const PROVIDER_NAMES = { decodo: 'Decodo', apify: 'Apify', nimble: 'Nimble' };
 const EXEMPT_ID = 1099;
 const SPLIT_DATE = '2026-12-01'; // before this ET date: all checks via cc2
 const API = 'https://us-central1-commoncents-f8f77.cloudfunctions.net';
@@ -151,6 +172,8 @@ const result = {
   changedDeals: [], shelved: [], rotated: [], noInterest: [], purged: [], synced: [],
   needsReview: [], notes: [],
   bdCc2UsedThisRun: 0, bdOrigUsedThisRun: 0, tallyUsed: null, tallyWarning: false,
+  decodoUsedThisRun: 0, apifyUsedThisRun: 0, nimbleUsedThisRun: 0,
+  providerTally: null,
   bothHelpersFailed: false, previewVerified: false, liveVerified: false,
   failure: null,
 };
@@ -163,6 +186,9 @@ function writeOutputs() {
   if (result.failure) L.push(`FAILED: ${result.failure}`);
   if (!result.gated && !result.failure) {
     L.push(`Checked ${result.checkedCount} deals (${result.liveCountBefore} live incl. exempt 1099, ${result.liveCountAfter} live after).`);
+    if (result.decodoUsedThisRun || result.apifyUsedThisRun || result.nimbleUsedThisRun) {
+      L.push(`Checked via: Bright Data ${result.bdCc2UsedThisRun + result.bdOrigUsedThisRun}, Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}.`);
+    }
     for (const c of result.changedDeals) {
       let s = `Price change: deal ${c.id} (${c.title}) $${fmtPrice(c.from)} -> $${fmtPrice(c.to)}`;
       if (c.wasFrom != null && c.wasTo != null && cents(c.wasFrom) !== cents(c.wasTo)) s += `; was-price $${fmtPrice(c.wasFrom)} -> $${fmtPrice(c.wasTo)}`;
@@ -269,7 +295,7 @@ async function scrapeWith(helper, urls, label) {
 function isCreditsError(e) {
   return /credit|balance|insufficient|quota|payment/i.test(String(e && e.message || e));
 }
-async function scrapeAll(checkDeals) {
+async function scrapeViaBD(checkDeals) {
   const today = etParts().date;
   let groups; // [{helper:'cc2'|'orig', deals:[...]}]
   if (today < SPLIT_DATE) {
@@ -316,6 +342,136 @@ async function scrapeAll(checkDeals) {
   return records;
 }
 
+// ---------- Decodo / Apify / Nimble (regular deals) ----------
+async function scrapeVia(helper, urls, timeoutMs) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cc-prov-'));
+  const file = path.join(tmp, 'urls.txt');
+  fs.writeFileSync(file, urls.join('\n') + '\n');
+  try {
+    const out = await sh('python3', [helper, '--raw', '--file', file], { timeout: timeoutMs });
+    const parsed = JSON.parse(out);
+    return parsed.slim || [];
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+function loadProviderTally() {
+  const month = etParts().month;
+  let t = { month, decodo: 0, apify: 0, nimble: 0 };
+  try { const j = JSON.parse(fs.readFileSync(PROVIDER_TALLY_FILE, 'utf8')); if (j && j.month === month) t = j; } catch {}
+  return t;
+}
+// Regular deals only (coupon-based deals never reach here — their
+// posted price depends on a page coupon, and Bright Data is the only
+// provider that catches those reliably). Each provider is tried in
+// order for the deals the previous one could not cover, whether
+// because it hit its monthly cap or because a record came back
+// missing or errored. Whatever is still uncovered falls back to
+// Bright Data; if that fails too, those deals are simply left as
+// posted this run (a note is written) instead of failing the run.
+async function scrapeRegular(deals, tally) {
+  const helpers = { decodo: HELPER_DECODO, apify: HELPER_APIFY, nimble: HELPER_NIMBLE };
+  const batchSize = { decodo: 20, nimble: 8, apify: Infinity };
+  const timeoutMs = { decodo: 420000, nimble: 420000, apify: 900000 };
+  const order = ['decodo', 'apify', 'nimble'];
+  const usedKey = { decodo: 'decodoUsedThisRun', apify: 'apifyUsedThisRun', nimble: 'nimbleUsedThisRun' };
+  const records = [];
+  const capLeft = {};
+  for (const p of order) {
+    capLeft[p] = PROVIDER_CAPS[p] - (tally[p] || 0) - result[usedKey[p]];
+    if (capLeft[p] <= 0) result.notes.push(`${PROVIDER_NAMES[p]} is at its monthly cap (${PROVIDER_CAPS[p]}) — it takes no regular deals this run.`);
+  }
+  async function runProvider(p, list) {
+    const got = new Map();
+    try {
+      const urls = list.map((d) => d.url.split('?')[0]);
+      let slimAll = [];
+      if (batchSize[p] === Infinity) {
+        slimAll = await scrapeVia(helpers[p], urls, timeoutMs[p]);
+      } else {
+        for (let i = 0; i < urls.length; i += batchSize[p]) {
+          slimAll.push(...await scrapeVia(helpers[p], urls.slice(i, i + batchSize[p]), timeoutMs[p]));
+        }
+      }
+      for (const r of slimAll) {
+        const a = r && (r.asin || asinOf(r.url));
+        if (a && !r.error && !got.has(a)) got.set(a, r);
+      }
+    } catch (e) {
+      result.notes.push(`${PROVIDER_NAMES[p]} failed this run (${String(e.message || e).slice(0, 160)}) — its regular deals fall through to the next provider.`);
+    }
+    result[usedKey[p]] += got.size;
+    records.push(...got.values());
+    return list.filter((d) => !got.has(asinOf(d.url)));
+  }
+  // Pass 1: round-robin across the providers that still have cap, so
+  // the monthly volume spreads evenly and a silently broken provider
+  // is noticed on a small share first.
+  const queues = { decodo: [], apify: [], nimble: [] };
+  let unassigned = [];
+  let ri = 0;
+  for (const d of deals) {
+    let placed = false;
+    for (let k = 0; k < order.length; k++) {
+      const p = order[(ri + k) % order.length];
+      if (capLeft[p] > queues[p].length) { queues[p].push(d); ri = (ri + k + 1) % order.length; placed = true; break; }
+    }
+    if (!placed) unassigned.push(d);
+  }
+  if (unassigned.length) result.notes.push(`All three providers are at their monthly caps — ${unassigned.length} regular deal(s) go straight to Bright Data this run.`);
+  let failed = [...unassigned];
+  const tried = new Map(); // deal id -> Set of providers tried
+  for (const d of deals) tried.set(d.id, new Set());
+  for (const p of order) {
+    if (!queues[p].length) continue;
+    for (const d of queues[p]) tried.get(d.id).add(p);
+    failed.push(...await runProvider(p, queues[p]));
+  }
+  // Pass 2: whatever a provider missed goes to the providers that
+  // have not tried that deal yet (and still have cap), then Bright Data.
+  for (const p of order) {
+    if (!failed.length) break;
+    const cand = failed.filter((d) => !tried.get(d.id).has(p));
+    // Room left for this provider this month, counting this run's use.
+    const room = (PROVIDER_CAPS[p] - (tally[p] || 0)) - result[usedKey[p]];
+    const take = cand.slice(0, Math.max(room, 0));
+    if (!take.length) continue;
+    for (const d of take) tried.get(d.id).add(p);
+    const stillFailed = await runProvider(p, take);
+    const takeIds = new Set(take.map((d) => d.id));
+    failed = failed.filter((d) => !takeIds.has(d.id)).concat(stillFailed);
+  }
+  if (failed.length) {
+    try {
+      const bd = await scrapeViaBD(failed);
+      records.push(...bd);
+      const covered = new Set(bd.filter((r) => !r.error).map((r) => r.asin || asinOf(r.url)));
+      const still = failed.filter((d) => !covered.has(asinOf(d.url)));
+      if (still.length) result.notes.push(`${still.length} regular deal(s) got no record from any provider — left as posted.`);
+    } catch (e) {
+      result.notes.push(`Bright Data fallback for regular deals failed (${String(e.message || e).slice(0, 160)}) — ${failed.length} regular deal(s) left as posted this run.`);
+    }
+  }
+  return records;
+}
+
+async function scrapeAll(checkDeals) {
+  const tally = loadProviderTally();
+  result.providerTally = tally;
+  const couponDeals = checkDeals.filter((d) => isCouponBased(d));
+  const regularDeals = checkDeals.filter((d) => !isCouponBased(d));
+  const records = [];
+  if (couponDeals.length) records.push(...await scrapeViaBD(couponDeals));
+  if (regularDeals.length) records.push(...await scrapeRegular(regularDeals, tally));
+  tally.decodo = (tally.decodo || 0) + result.decodoUsedThisRun;
+  tally.apify = (tally.apify || 0) + result.apifyUsedThisRun;
+  tally.nimble = (tally.nimble || 0) + result.nimbleUsedThisRun;
+  try { fs.writeFileSync(PROVIDER_TALLY_FILE, JSON.stringify(tally)); } catch (e) {
+    result.notes.push(`Provider usage tally update failed: ${String(e.message || e).slice(0, 120)}`);
+  }
+  return records;
+}
+
 // ---------- main ----------
 async function main() {
   const et = etParts();
@@ -337,7 +493,7 @@ async function main() {
   // schedule — the 04:24 run now does the full check AND the
   // rotation, and the late-evening run is the one that rests. Still
   // 6 full checks a day, same Bright Data spend.)
-  if (et.hour === 1 || et.hour === 22) {
+  if ((et.hour === 1 || et.hour === 22) && !IGNORE_GATE) {
     result.ok = true; result.gated = true;
     appendDailyLog([`CommonCents price check ${et.hhmm} ET: overnight gate (hour ${et.hour}) — skipped, no Bright Data used. (script)`]);
     writeOutputs();
@@ -394,7 +550,8 @@ async function main() {
     result.notes.push(`Stranded-post sync check failed (${String(e.message || e).slice(0, 120)}) — sync skipped this run.`);
   }
 
-  // 3. Bright Data scrape
+  // 3. scrape (Bright Data for coupon-based deals; Decodo / Apify /
+  // Nimble for regular deals, with Bright Data fallback)
   const records = await scrapeAll(checkDeals);
   result.checkedCount = checkDeals.length;
   const recByAsin = new Map();
@@ -421,8 +578,13 @@ async function main() {
     if (rec.error) { result.notes.push(`Deal ${deal.id}: Bright Data record error (${String(rec.error).slice(0, 120)}) — left as posted.`); continue; }
 
     const couponBased = isCouponBased(deal);
-    const live = rec.final_price;
-    const listLive = rec.initial_price;
+    // A $0 "price" is never a real price — Decodo returns 0 for an
+    // out-of-stock page (seen on the Hisense TV in the 2026-11-29
+    // provider test, and on deal 1093 in the first multi-provider
+    // dry run, where it would have published as "100% off"). Treat
+    // it as no price: the availability rules below then decide.
+    const live = rec.final_price != null && rec.final_price > 0 ? rec.final_price : null;
+    const listLive = rec.initial_price != null && rec.initial_price > 0 ? rec.initial_price : null;
 
     // title mismatch
     const ov = titleOverlap(deal.title, rec.title);
@@ -630,7 +792,7 @@ async function main() {
   const shelvedChanged = result.shelved.length > 0 || result.purged.length > 0 || shelvedStranded > 0;
   const newShelved = shelvedChanged ? JSON.stringify(shelved, null, 1) + '\n' : null;
 
-  const runNote = `CommonCents price check ${et.date} ${et.hhmm} ET (script${DRY ? ', dry run' : ''}): checked ${result.checkedCount} deals; changed=[${result.changedDeals.map((c) => c.id).join(',')}] shelved=[${result.shelved.map((s) => s.id).join(',')}] purged=[${result.purged.map((p) => p.id).join(',')}]; cc2 tally ${result.tallyUsed}.`;
+  const runNote = `CommonCents price check ${et.date} ${et.hhmm} ET (script${DRY ? ', dry run' : ''}): checked ${result.checkedCount} deals; changed=[${result.changedDeals.map((c) => c.id).join(',')}] shelved=[${result.shelved.map((s) => s.id).join(',')}] purged=[${result.purged.map((p) => p.id).join(',')}]; cc2 tally ${result.tallyUsed}; via Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}.`;
 
   if (DRY) {
     // validate the would-be files without touching disk copies in the repo
