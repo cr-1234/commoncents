@@ -201,6 +201,19 @@
             <ul class="mobile-nav-rows mnav-top">
                 <li style="display:none;"><a href="#" data-myfeed="1">My Feed</a></li>
             </ul>
+            <!-- Change-picks row (owner, 2026-11-29): the picker's only
+                 other way back in is the sidebar's Your Feed widget,
+                 and the sidebar is hidden on phones — so a phone
+                 visitor who had tapped Done could never change their
+                 picks (interests or the Men/Women audience) again
+                 short of clearing site data, account or no account.
+                 This row reopens the picker; tailored-feed.js paints
+                 its label ("Build your feed" until picks exist, then
+                 "Change my picks") and wires the tap. The panel's own
+                 tap-a-link handler tucks the panel away behind it. -->
+            <ul class="mobile-nav-rows mnav-feed-edit">
+                <li><a href="#" id="mobileFeedChange">Build your feed</a></li>
+            </ul>
             <!-- Deals ▾ (SlickDeals-style expand): starts tucked
                  away; the arrow button opens the section. The list
                  keeps the .mobile-nav-list class and its own id —
