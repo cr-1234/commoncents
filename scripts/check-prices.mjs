@@ -23,11 +23,20 @@
 // side-by-side test in ~/workspace/scraper-test): coupon-based deals
 // are checked by Bright Data ONLY (it is the only provider that
 // catches page coupons reliably — Nimble 2/4, Decodo 1/4, Apify 0/4).
-// Regular deals are spread across Decodo, Apify and Nimble (all three
-// matched Bright Data prices on 11/12 in the test), each with a
-// monthly cap tracked in provider-usage.json, and fall back through
-// the remaining providers and finally to Bright Data when a provider
-// fails or runs out of cap.
+// Regular deals are spread across Decodo, Apify, Nimble and
+// Scrape.do (owner: "integrate all", 2026-11-29 — Scrape.do and
+// SerpApi tested the same night, ZenRows re-added at the owner's word
+// despite its weak test), each with a monthly cap tracked in
+// provider-usage.json. Deals the rotation misses fall to a reserve
+// tier — SerpApi (250/mo, best coupon data of the challengers) then
+// ZenRows (only ~200 checks/mo at 25 credits each) — and finally to
+// Bright Data. A challenger record never shelves a deal on
+// availability alone, and never decides a deal with no price at all
+// (2026-11-29 dry runs: an empty record would have shelved a deal
+// Bright Data shows in stock at its posted price, and one provider
+// called a vacuum unavailable at its exact posted price while three
+// others and Bright Data showed it in stock) — such deals get a
+// Bright Data confirmation first, and Bright Data's word decides.
 //
 // Exit codes: 0 = check completed (changed or not). 1 = failure —
 // the failure is described in the result file's `failure` field.
@@ -57,12 +66,18 @@ const HELPER_ORIG = path.join(HOME, 'workspace/custom-connectors/custom.brightda
 const HELPER_DECODO = path.join(HOME, 'workspace/custom-connectors/custom.decodo/bin/decodo_amazon.py');
 const HELPER_APIFY = path.join(HOME, 'workspace/custom-connectors/custom.apify/bin/apify_amazon.py');
 const HELPER_NIMBLE = path.join(HOME, 'workspace/custom-connectors/custom.nimble/bin/nimble_amazon.py');
+const HELPER_SCRAPEDO = path.join(HOME, 'workspace/custom-connectors/custom.scrape-do/bin/scrapedo_amazon.py');
+const HELPER_SERPAPI = path.join(HOME, 'workspace/custom-connectors/custom.serpapi/bin/serpapi_amazon.py');
+const HELPER_ZENROWS = path.join(HOME, 'workspace/custom-connectors/custom.zenrows/bin/zenrows_amazon.py');
 const PROVIDER_TALLY_FILE = path.join(HIDDEN, 'provider-usage.json');
 // Monthly caps for the free plans, set under the tested real volumes
 // (Decodo ~3,750, Apify ~3,000, Nimble ~2,500 checks/mo) so a provider
 // stops being assigned new deals before its plan actually runs dry.
-const PROVIDER_CAPS = { decodo: 3500, apify: 2800, nimble: 2300 };
-const PROVIDER_NAMES = { decodo: 'Decodo', apify: 'Apify', nimble: 'Nimble' };
+const PROVIDER_CAPS = { decodo: 3500, apify: 2800, nimble: 2300, scrapedo: 900, serpapi: 200, zenrows: 180 };
+const PROVIDER_NAMES = { decodo: 'Decodo', apify: 'Apify', nimble: 'Nimble', scrapedo: 'Scrape.do', serpapi: 'SerpApi', zenrows: 'ZenRows' };
+// Round-robin tier for regular deals, then the reserve tier in order.
+const ROTATION = ['decodo', 'apify', 'nimble', 'scrapedo'];
+const RESERVE = ['serpapi', 'zenrows'];
 const EXEMPT_ID = 1099;
 const SPLIT_DATE = '2026-12-01'; // before this ET date: all checks via cc2
 const API = 'https://us-central1-commoncents-f8f77.cloudfunctions.net';
@@ -173,6 +188,7 @@ const result = {
   needsReview: [], notes: [],
   bdCc2UsedThisRun: 0, bdOrigUsedThisRun: 0, tallyUsed: null, tallyWarning: false,
   decodoUsedThisRun: 0, apifyUsedThisRun: 0, nimbleUsedThisRun: 0,
+  scrapedoUsedThisRun: 0, serpapiUsedThisRun: 0, zenrowsUsedThisRun: 0,
   providerTally: null,
   bothHelpersFailed: false, previewVerified: false, liveVerified: false,
   failure: null,
@@ -186,8 +202,8 @@ function writeOutputs() {
   if (result.failure) L.push(`FAILED: ${result.failure}`);
   if (!result.gated && !result.failure) {
     L.push(`Checked ${result.checkedCount} deals (${result.liveCountBefore} live incl. exempt 1099, ${result.liveCountAfter} live after).`);
-    if (result.decodoUsedThisRun || result.apifyUsedThisRun || result.nimbleUsedThisRun) {
-      L.push(`Checked via: Bright Data ${result.bdCc2UsedThisRun + result.bdOrigUsedThisRun}, Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}.`);
+    if (result.decodoUsedThisRun || result.apifyUsedThisRun || result.nimbleUsedThisRun || result.scrapedoUsedThisRun || result.serpapiUsedThisRun || result.zenrowsUsedThisRun) {
+      L.push(`Checked via: Bright Data ${result.bdCc2UsedThisRun + result.bdOrigUsedThisRun}, Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}, Scrape.do ${result.scrapedoUsedThisRun}, SerpApi ${result.serpapiUsedThisRun}, ZenRows ${result.zenrowsUsedThisRun}.`);
     }
     for (const c of result.changedDeals) {
       let s = `Price change: deal ${c.id} (${c.title}) $${fmtPrice(c.from)} -> $${fmtPrice(c.to)}`;
@@ -357,8 +373,8 @@ async function scrapeVia(helper, urls, timeoutMs) {
 }
 function loadProviderTally() {
   const month = etParts().month;
-  let t = { month, decodo: 0, apify: 0, nimble: 0 };
-  try { const j = JSON.parse(fs.readFileSync(PROVIDER_TALLY_FILE, 'utf8')); if (j && j.month === month) t = j; } catch {}
+  let t = { month, decodo: 0, apify: 0, nimble: 0, scrapedo: 0, serpapi: 0, zenrows: 0 };
+  try { const j = JSON.parse(fs.readFileSync(PROVIDER_TALLY_FILE, 'utf8')); if (j && j.month === month) t = { ...t, ...j }; } catch {}
   return t;
 }
 // Regular deals only (coupon-based deals never reach here — their
@@ -370,11 +386,11 @@ function loadProviderTally() {
 // Bright Data; if that fails too, those deals are simply left as
 // posted this run (a note is written) instead of failing the run.
 async function scrapeRegular(deals, tally) {
-  const helpers = { decodo: HELPER_DECODO, apify: HELPER_APIFY, nimble: HELPER_NIMBLE };
-  const batchSize = { decodo: 20, nimble: 8, apify: Infinity };
-  const timeoutMs = { decodo: 420000, nimble: 420000, apify: 900000 };
-  const order = ['decodo', 'apify', 'nimble'];
-  const usedKey = { decodo: 'decodoUsedThisRun', apify: 'apifyUsedThisRun', nimble: 'nimbleUsedThisRun' };
+  const helpers = { decodo: HELPER_DECODO, apify: HELPER_APIFY, nimble: HELPER_NIMBLE, scrapedo: HELPER_SCRAPEDO, serpapi: HELPER_SERPAPI, zenrows: HELPER_ZENROWS };
+  const batchSize = { decodo: 20, nimble: 8, apify: Infinity, scrapedo: 20, serpapi: 10, zenrows: 5 };
+  const timeoutMs = { decodo: 420000, nimble: 420000, apify: 900000, scrapedo: 420000, serpapi: 420000, zenrows: 420000 };
+  const order = ROTATION;
+  const usedKey = { decodo: 'decodoUsedThisRun', apify: 'apifyUsedThisRun', nimble: 'nimbleUsedThisRun', scrapedo: 'scrapedoUsedThisRun', serpapi: 'serpapiUsedThisRun', zenrows: 'zenrowsUsedThisRun' };
   const records = [];
   const capLeft = {};
   for (const p of order) {
@@ -401,13 +417,14 @@ async function scrapeRegular(deals, tally) {
       result.notes.push(`${PROVIDER_NAMES[p]} failed this run (${String(e.message || e).slice(0, 160)}) — its regular deals fall through to the next provider.`);
     }
     result[usedKey[p]] += got.size;
+    for (const r of got.values()) r._provider = p;
     records.push(...got.values());
     return list.filter((d) => !got.has(asinOf(d.url)));
   }
   // Pass 1: round-robin across the providers that still have cap, so
   // the monthly volume spreads evenly and a silently broken provider
   // is noticed on a small share first.
-  const queues = { decodo: [], apify: [], nimble: [] };
+  const queues = { decodo: [], apify: [], nimble: [], scrapedo: [] };
   let unassigned = [];
   let ri = 0;
   for (const d of deals) {
@@ -418,7 +435,7 @@ async function scrapeRegular(deals, tally) {
     }
     if (!placed) unassigned.push(d);
   }
-  if (unassigned.length) result.notes.push(`All three providers are at their monthly caps — ${unassigned.length} regular deal(s) go straight to Bright Data this run.`);
+  if (unassigned.length) result.notes.push(`All rotation providers are at their monthly caps — ${unassigned.length} regular deal(s) go to the reserve tier / Bright Data this run.`);
   let failed = [...unassigned];
   const tried = new Map(); // deal id -> Set of providers tried
   for (const d of deals) tried.set(d.id, new Set());
@@ -441,9 +458,23 @@ async function scrapeRegular(deals, tally) {
     const takeIds = new Set(take.map((d) => d.id));
     failed = failed.filter((d) => !takeIds.has(d.id)).concat(stillFailed);
   }
+  // Reserve tier: SerpApi, then ZenRows — small monthly volumes, so
+  // they only see deals the rotation could not cover.
+  for (const p of RESERVE) {
+    if (!failed.length) break;
+    const room = (PROVIDER_CAPS[p] - (tally[p] || 0)) - result[usedKey[p]];
+    const cand = failed.filter((d) => !tried.get(d.id).has(p));
+    const take = cand.slice(0, Math.max(room, 0));
+    if (!take.length) continue;
+    for (const d of take) tried.get(d.id).add(p);
+    const stillFailed = await runProvider(p, take);
+    const takeIds = new Set(take.map((d) => d.id));
+    failed = failed.filter((d) => !takeIds.has(d.id)).concat(stillFailed);
+  }
   if (failed.length) {
     try {
       const bd = await scrapeViaBD(failed);
+      for (const r of bd) r._provider = 'brightdata';
       records.push(...bd);
       const covered = new Set(bd.filter((r) => !r.error).map((r) => r.asin || asinOf(r.url)));
       const still = failed.filter((d) => !covered.has(asinOf(d.url)));
@@ -461,11 +492,18 @@ async function scrapeAll(checkDeals) {
   const couponDeals = checkDeals.filter((d) => isCouponBased(d));
   const regularDeals = checkDeals.filter((d) => !isCouponBased(d));
   const records = [];
-  if (couponDeals.length) records.push(...await scrapeViaBD(couponDeals));
+  if (couponDeals.length) {
+    const bd = await scrapeViaBD(couponDeals);
+    for (const r of bd) r._provider = 'brightdata';
+    records.push(...bd);
+  }
   if (regularDeals.length) records.push(...await scrapeRegular(regularDeals, tally));
   tally.decodo = (tally.decodo || 0) + result.decodoUsedThisRun;
   tally.apify = (tally.apify || 0) + result.apifyUsedThisRun;
   tally.nimble = (tally.nimble || 0) + result.nimbleUsedThisRun;
+  tally.scrapedo = (tally.scrapedo || 0) + result.scrapedoUsedThisRun;
+  tally.serpapi = (tally.serpapi || 0) + result.serpapiUsedThisRun;
+  tally.zenrows = (tally.zenrows || 0) + result.zenrowsUsedThisRun;
   try { fs.writeFileSync(PROVIDER_TALLY_FILE, JSON.stringify(tally)); } catch (e) {
     result.notes.push(`Provider usage tally update failed: ${String(e.message || e).slice(0, 120)}`);
   }
@@ -551,7 +589,8 @@ async function main() {
   }
 
   // 3. scrape (Bright Data for coupon-based deals; Decodo / Apify /
-  // Nimble for regular deals, with Bright Data fallback)
+  // Nimble / Scrape.do rotation for regular deals, SerpApi + ZenRows
+  // reserve, Bright Data fallback)
   const records = await scrapeAll(checkDeals);
   result.checkedCount = checkDeals.length;
   const recByAsin = new Map();
@@ -573,9 +612,31 @@ async function main() {
   for (const deal of checkDeals) {
     const entry = byId.get(deal.id);
     if (!entry) continue;
-    const rec = recByAsin.get(asinOf(deal.url));
+    let rec = recByAsin.get(asinOf(deal.url));
     if (!rec) { result.notes.push(`Deal ${deal.id}: no Bright Data record returned — left as posted.`); continue; }
     if (rec.error) { result.notes.push(`Deal ${deal.id}: Bright Data record error (${String(rec.error).slice(0, 120)}) — left as posted.`); continue; }
+
+    // Challenger records are not verdicts on the two hard calls: a
+    // record with no price, or one claiming the product is
+    // unavailable, gets a Bright Data confirmation before any policy
+    // below acts on it, and Bright Data's word replaces it. (Bright
+    // Data's own records keep their long-standing behavior. A
+    // challenger price that merely moved is trusted as-is.)
+    if (rec._provider && rec._provider !== 'brightdata'
+        && (rec.final_price == null || rec.final_price <= 0
+          || rec.is_available === false)) {
+      const why = (rec.final_price == null || rec.final_price <= 0)
+        ? 'returned no price' : 'says unavailable';
+      result.notes.push(`Deal ${deal.id}: ${PROVIDER_NAMES[rec._provider]} ${why} — confirming with Bright Data before deciding.`);
+      try {
+        const bdRecs = await scrapeViaBD([deal]);
+        const bdRec = bdRecs.find((r) => (r.asin || asinOf(r.url)) === asinOf(deal.url));
+        if (bdRec && !bdRec.error) { bdRec._provider = 'brightdata'; rec = bdRec; }
+      } catch (e) {
+        result.notes.push(`Deal ${deal.id}: Bright Data confirmation failed (${String(e.message || e).slice(0, 120)}) — left as posted.`);
+        continue;
+      }
+    }
 
     const couponBased = isCouponBased(deal);
     // A $0 "price" is never a real price — Decodo returns 0 for an
@@ -792,7 +853,7 @@ async function main() {
   const shelvedChanged = result.shelved.length > 0 || result.purged.length > 0 || shelvedStranded > 0;
   const newShelved = shelvedChanged ? JSON.stringify(shelved, null, 1) + '\n' : null;
 
-  const runNote = `CommonCents price check ${et.date} ${et.hhmm} ET (script${DRY ? ', dry run' : ''}): checked ${result.checkedCount} deals; changed=[${result.changedDeals.map((c) => c.id).join(',')}] shelved=[${result.shelved.map((s) => s.id).join(',')}] purged=[${result.purged.map((p) => p.id).join(',')}]; cc2 tally ${result.tallyUsed}; via Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}.`;
+  const runNote = `CommonCents price check ${et.date} ${et.hhmm} ET (script${DRY ? ', dry run' : ''}): checked ${result.checkedCount} deals; changed=[${result.changedDeals.map((c) => c.id).join(',')}] shelved=[${result.shelved.map((s) => s.id).join(',')}] purged=[${result.purged.map((p) => p.id).join(',')}]; cc2 tally ${result.tallyUsed}; via Decodo ${result.decodoUsedThisRun}, Apify ${result.apifyUsedThisRun}, Nimble ${result.nimbleUsedThisRun}, Scrape.do ${result.scrapedoUsedThisRun}, SerpApi ${result.serpapiUsedThisRun}, ZenRows ${result.zenrowsUsedThisRun}.`;
 
   if (DRY) {
     // validate the would-be files without touching disk copies in the repo
