@@ -1830,5 +1830,27 @@
   "shelvedAt": "2026-11-29",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1161,
+  "title": "Ninja BL770 Mega Kitchen System 72-Oz Blender For $100 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 100,
+  "originalPrice": 219.99,
+  "discount": 55,
+  "image": "https://m.media-amazon.com/images/I/81ME5sqz5TL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B00939I7EK?tag=commoncents0050-20",
+  "description": "A 1,500-watt kitchen system with a 72-ounce pitcher, 8-cup food processor bowl, and single-serve cups — smoothies, dough, and meal prep in one base. At $100 it is 55% off the $219.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795866711383,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
