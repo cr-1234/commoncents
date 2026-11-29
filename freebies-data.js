@@ -10,7 +10,8 @@
 // must be re-verified against the brand's official page before it is
 // trusted, and expired entries (expires < today) hide automatically.
 //
-// Entry shape: { id, title, store, image (REQUIRED — owner rule,
+// Entry shape: { id, ts (arrival time, ms epoch), title, store,
+// image (REQUIRED — owner rule,
 // 2026-11-15: no freebie is added without a clean picture of the
 // item itself, self-hosted in img/; if no clean picture can be
 // gotten, the freebie is not added at all), description (original
@@ -20,11 +21,14 @@
 // start from — plain numbers, 0 for a new entry; entries without
 // the field are read as 0) }.
 //
-// ORDER: freebies display newest first, like deals (owner,
-// 2026-11-15). Records carry no timestamp — ids are issued in
-// arrival order, so the site sorts by id, highest first. A new
-// entry MUST take the next id above the current maximum, or it
-// will not appear first.
+// ORDER: freebies display newest first, like deals. Since
+// 2026-11-29 (owner decision) every record carries a ts (arrival
+// time, ms epoch — backfilled from git history for the entries
+// that predate the field), and in the All Deals / My Feed lists
+// freebies are MIXED IN with the deals by that date instead of
+// riding at the end of page 1. A new entry MUST carry ts set to
+// its arrival time (Date.now()) and take the next id above the
+// current maximum.
 //
 // Added 2026-11-15: Lowe's Holiday Trolley Car workshop (verified
 // against Lowe's own Oct 8, 2026 holiday press release) and the Good
@@ -110,6 +114,7 @@
 const freebies = [
     {
         id: 1,
+        ts: 1763177375000,
         title: "Free Birthday Drink Or Treat At Starbucks",
         store: "Starbucks",
         image: "img/freebie-starbucks.jpg",
@@ -121,6 +126,7 @@ const freebies = [
     },
     {
         id: 2,
+        ts: 1763177375000,
         title: "Free Birthday Bakery Treat At Panera",
         store: "Panera Bread",
         image: "img/freebie-panera.jpg",
@@ -132,6 +138,7 @@ const freebies = [
     },
     {
         id: 3,
+        ts: 1763177375000,
         title: "Free Birthday Sweet Treat At Krispy Kreme",
         store: "Krispy Kreme",
         image: "img/freebie-krispykreme.jpg",
@@ -143,6 +150,7 @@ const freebies = [
     },
     {
         id: 4,
+        ts: 1763177375000,
         title: "Free Birthday Scoop At Baskin-Robbins",
         store: "Baskin-Robbins",
         image: "img/freebie-baskinrobbins.jpg",
@@ -154,6 +162,7 @@ const freebies = [
     },
     {
         id: 5,
+        ts: 1763177375000,
         title: "Free Birthday Everyday Value Slam At Denny's",
         store: "Denny's",
         image: "img/freebie-dennys.jpg",
@@ -165,6 +174,7 @@ const freebies = [
     },
     {
         id: 6,
+        ts: 1763225298000,
         title: "Free Holiday Trolley Car Kids Workshop At Lowe's",
         store: "Lowe's",
         image: "img/freebie-lowes-trolley.jpg",
@@ -176,6 +186,7 @@ const freebies = [
     },
     {
         id: 8,
+        ts: 1763596528000,
         title: "Free LEGO Snowman Ornament Build At JCPenney",
         store: "JCPenney",
         image: "img/freebie-jcpenney-snowman.jpg",
@@ -187,6 +198,7 @@ const freebies = [
     },
     {
         id: 9,
+        ts: 1763662942000,
         title: "Free Kids Club Holiday Crafts At Michaels In December",
         store: "Michaels",
         image: "img/freebie-michaels-ornaments.jpg",
@@ -198,6 +210,7 @@ const freebies = [
     },
     {
         id: 10,
+        ts: 1763662942000,
         title: "Free Vanilla Peppermint Smoothie At Smoothie King On December 1",
         store: "Smoothie King",
         image: "img/freebie-smoothieking-peppermint.jpg",
@@ -209,6 +222,7 @@ const freebies = [
     },
     {
         id: 11,
+        ts: 1763684634000,
         title: "Free SiriusXM In Your Car Through November 30",
         store: "SiriusXM",
         image: "img/freebie-siriusxm.jpg",
@@ -220,6 +234,7 @@ const freebies = [
     },
     {
         id: 12,
+        ts: 1763981268000,
         title: "Free Pet Photos With Santa At PetSmart",
         store: "PetSmart",
         image: "img/freebie-petsmart-santa.jpg",
@@ -231,6 +246,7 @@ const freebies = [
     },
     {
         id: 13,
+        ts: 1763981268000,
         title: "Free Countdown To Craftsmas Advent Calendar At Michaels On Black Friday",
         store: "Michaels",
         image: "img/freebie-michaels-advent.jpg",

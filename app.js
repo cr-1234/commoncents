@@ -1035,12 +1035,12 @@ function isDealExpired(deal) {
 
 // ── Free Stuff view ─────────────────────────────────────────────────
 // Freebies (freebies-data.js) are their own surface: they render in
-// the Free Stuff view (nav/sidebar category 'freebies') — and, since
-// 2026-11-15, they ride along at the end of page 1 in My Feed for
-// visitors who picked the picker's Free Stuff chip, and in All Deals
-// for every visitor (renderDeals appends them in both; see
-// feedFreebies below). They never render in category views or search
-// results. They are not
+// the Free Stuff view (nav/sidebar category 'freebies') — and, in
+// All Deals for every visitor and in My Feed for visitors who
+// picked the picker's Free Stuff chip, they are MIXED IN with the
+// deals by arrival date (owner decision, 2026-11-29; before that,
+// since 2026-11-15, they rode along at the end of page 1). They
+// never render in category views or search results. They are not
 // affiliate deals — their buttons link straight to the brand's
 // official page (no getAffiliateUrl, no click/view counting). Expired
 // entries hide automatically; the comparison date is today in
@@ -1056,14 +1056,17 @@ function isFreebieLive(f) {
     return !f.expires || f.expires >= etTodayStr();
 }
 // Display order is newest first, like deals (owner, 2026-11-15:
-// "the new stuff go first"). Freebie records carry no timestamp —
-// ids are issued in arrival order, so newest = highest id first.
-// Every surface that lists freebies (Free Stuff view, the All Deals
-// and My Feed appends) goes through here; the Saved view keeps its
-// own newest-save-first order and does not use this.
+// "the new stuff go first"). Freebie records carry a ts (arrival
+// time, ms epoch; entries from before the field existed were
+// backfilled from git history), so newest = highest ts first, with
+// the id as tie-break. Every surface that lists freebies (Free
+// Stuff view, the All Deals and My Feed mixes) goes through here;
+// the Saved view keeps its own newest-save-first order and does
+// not use this.
 function liveFreebiesNewestFirst() {
     if (typeof freebies === 'undefined' || !Array.isArray(freebies)) return [];
-    return freebies.filter(isFreebieLive).sort((a, b) => b.id - a.id);
+    const fts = (f) => (typeof f.ts === 'number') ? f.ts : 0;
+    return freebies.filter(isFreebieLive).sort((a, b) => (fts(b) - fts(a)) || (b.id - a.id));
 }
 function showFreebiesIntro(show) {
     let el = document.getElementById('freebiesIntro');
@@ -1290,13 +1293,14 @@ function renderDeals() {
     if (currentCategory === 'freebies') { renderFreebies(); return; }
     if (currentCategory === 'saved') { renderSaved(); return; }
     showFreebiesIntro(false);
-    // Freebies ride along at the end of page 1, after the deals, in
-    // two views (owner, 2026-11-15): My Feed when the visitor picked
-    // the picker's Free Stuff chip, and All Deals for EVERY visitor
-    // (browse mode, category 'all', no active search). They are not
-    // deals — no pagination math, no audience filter; category views
-    // and search results never carry them. Among themselves they
-    // keep the same newest-first order as everywhere else.
+    // Freebies join the mixed list in two views: My Feed when the
+    // visitor picked the picker's Free Stuff chip, and All Deals
+    // for EVERY visitor (browse mode, category 'all', no active
+    // search). Owner decision, 2026-11-29: they are MIXED IN with
+    // the deals by arrival date and paged together with them —
+    // no longer appended at the end of page 1 (the 2026-11-15
+    // behaviour he replaced). Category views and search results
+    // never carry them.
     const inMyFeedNow = !!(window.CC_FEED && CC_FEED.mode() === 'mine');
     const feedPickOn = inMyFeedNow
         && typeof CC_FEED.getInterests === 'function'
@@ -1318,30 +1322,46 @@ function renderDeals() {
     const activeSort = document.querySelector('.dropdown-item.active');
     const sortValue = activeSort ? activeSort.dataset.value : 'newest';
 
+    // One mixed item list (owner decision, 2026-11-29): the filtered
+    // deals plus, in the views that carry them, the live freebies —
+    // sorted together by the active sort and paged together below.
+    // A freebie sorts by its ts under Newest, by its own votes under
+    // Popular, and as $0 / 100% off under the price/discount sorts.
+    const dealTime = (d) => {
+        const t = (typeof d.ts === 'number') ? d.ts : Date.parse(d.ts);
+        return isNaN(t) ? 0 : t;
+    };
+    let items = filtered.map(d => ({ kind: 'deal', ref: d, id: d.id, ts: dealTime(d),
+        votes: (d.votes ? d.votes.up - d.votes.down : 0), price: d.price,
+        discount: parseInt(d.discount) || 0, expired: isDealExpired(d) ? 1 : 0 }));
+    feedFreebies.forEach(f => items.push({ kind: 'freebie', ref: f, id: f.id,
+        ts: (typeof f.ts === 'number') ? f.ts : 0,
+        votes: (f.votes ? f.votes.up - f.votes.down : 0), price: 0, discount: 100, expired: 0 }));
+
     if (sortValue === 'newest') {
-        // Newest = when the deal arrived on the site (its ts), NOT its
-        // deal number (owner, 2026-11-23): a deal brought back from the
+        // Newest = when the item arrived on the site (its ts), NOT its
+        // number (owner, 2026-11-23): a deal brought back from the
         // shelf keeps its old number but gets a fresh ts, and he wants
         // it back at the front with its NEW DEAL badge — sorting by
-        // number buried it on page 3-4 under its old slot. Ties (batch
-        // posts share a ts) fall back to the number, newest first.
-        const dealTime = (d) => {
-            const t = (typeof d.ts === 'number') ? d.ts : Date.parse(d.ts);
-            return isNaN(t) ? 0 : t;
-        };
-        filtered.sort((a, b) => (dealTime(b) - dealTime(a)) || (b.id - a.id));
+        // number buried it on page 3-4 under its old slot. Freebies
+        // carry their own arrival ts and take their place in the same
+        // order (2026-11-29). Ties (batch posts share a ts) fall back
+        // to the number, newest first; a deal wins a tie against a
+        // freebie.
+        items.sort((a, b) => (b.ts - a.ts) || (b.id - a.id) || (a.kind === 'deal' ? -1 : 1));
     } else if (sortValue === 'popular') {
-        filtered.sort((a, b) => (b.votes.up - b.votes.down) - (a.votes.up - a.votes.down));
+        items.sort((a, b) => b.votes - a.votes);
     } else if (sortValue === 'price-low') {
-        filtered.sort((a, b) => a.price - b.price);
+        items.sort((a, b) => a.price - b.price);
     } else if (sortValue === 'price-high') {
-        filtered.sort((a, b) => b.price - a.price);
+        items.sort((a, b) => b.price - a.price);
     } else if (sortValue === 'discount') {
-        filtered.sort((a, b) => parseInt(b.discount) - parseInt(a.discount));
+        items.sort((a, b) => b.discount - a.discount);
     }
     // Expired deals sink below live ones (stable: keeps the chosen sort
-    // order inside each group).
-    filtered.sort((a, b) => (isDealExpired(a) ? 1 : 0) - (isDealExpired(b) ? 1 : 0));
+    // order inside each group). Freebies in the list are live by
+    // construction and never sink.
+    items.sort((a, b) => a.expired - b.expired);
 
     // Pagination: if the filter inputs changed since the last render,
     // go back to page 1; then render only this page's slice.
@@ -1351,23 +1371,16 @@ function renderDeals() {
         : 'nofeed';
     const filterKey = [currentCategory, searchQuery, sortValue, feedKey].join('|');
     if (filterKey !== lastFilterKey) { currentPage = 1; lastFilterKey = filterKey; }
-    const totalPages = Math.ceil(filtered.length / DEALS_PER_PAGE);
+    const totalPages = Math.ceil(items.length / DEALS_PER_PAGE);
     if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
 
-    if (filtered.length === 0) {
-        // A Free-Stuff-only feed is not empty when freebies exist:
-        // show them instead of the no-results message.
-        if (feedFreebies.length) {
-            feedFreebies.forEach(f => dealGrid.appendChild(createFreebieCard(f)));
-            renderPagination(0);
-            return;
-        }
+    if (items.length === 0) {
         dealGrid.innerHTML = '<div class="no-results">No deals found matching your criteria.</div>';
         renderPagination(0);
         return;
     }
     const pageStart = (currentPage - 1) * DEALS_PER_PAGE;
-    const pageDeals = filtered.slice(pageStart, pageStart + DEALS_PER_PAGE);
+    const pageItems = items.slice(pageStart, pageStart + DEALS_PER_PAGE);
     // Sister-site ad card (owner, 2026-11-15). The Gifting Butler
     // card sits inside the feed as one card among the deals — its
     // only home; the rail/strip carries the sponsor ad alone.
@@ -1375,25 +1388,21 @@ function renderDeals() {
     // and Free Stuff return earlier; search never carries it),
     // page 1 only, closing the first row (owner: the right side
     // of the page is what people see first), and only when the
-    // page shows at least 7 deals. It is NOT a deal: `filtered`
-    // and the pagination math never see it, so page 1 renders its
-    // 12 deals PLUS the ad card and no count anywhere changes.
-    // Freebies appended below ride after the deals, so counting
-    // deal cards here lands the ad in the first row regardless.
-    const showFeedAd = currentPage === 1 && !searchQuery && pageDeals.length >= 7;
+    // page shows at least 7 cards. It is NOT a deal or a freebie:
+    // `items` and the pagination math never see it, so page 1
+    // renders its 12 items PLUS the ad card and no count anywhere
+    // changes.
+    const showFeedAd = currentPage === 1 && !searchQuery && pageItems.length >= 7;
     let feedAdAfter = 5;
     if (showFeedAd) {
         let cols = 3;
         try { cols = (window.getComputedStyle(dealGrid).gridTemplateColumns || '').split(' ').filter(Boolean).length || 3; } catch (e) {}
         feedAdAfter = cols >= 2 ? cols - 2 : 0;
     }
-    pageDeals.forEach((deal, i) => {
-        dealGrid.appendChild(createDealCard(deal));
+    pageItems.forEach((item, i) => {
+        dealGrid.appendChild(item.kind === 'deal' ? createDealCard(item.ref) : createFreebieCard(item.ref));
         if (showFeedAd && i === feedAdAfter) dealGrid.appendChild(createFeedAdCard());
     });
-    if (currentPage === 1) {
-        feedFreebies.forEach(f => dealGrid.appendChild(createFreebieCard(f)));
-    }
     renderPagination(totalPages);
 }
 
