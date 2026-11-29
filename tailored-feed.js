@@ -13,7 +13,11 @@
 // and whenever picks exist — the picker stays tucked away on every
 // load, and category clicks never reopen it. The feed's status lives
 // in the sidebar's "Your Feed" widget instead (picks + deal count and
-// a Change button that reopens the picker). Jumping back to My Feed
+// a Change button that reopens the picker). The phone menu panel
+// carries the same way back in — a "Change my picks" row at its top
+// (owner, 2026-11-29): the sidebar is hidden on phones, so without
+// it a phone visitor who had tapped Done could never change their
+// picks again, signed in or not. Jumping back to My Feed
 // lives in the Categories lists: a "My Feed" row tops both the sidebar
 // list and the top nav whenever the visitor has picks (user's design,
 // 2026-11-10 — it sits where people already go to filter, instead of
@@ -571,6 +575,7 @@
             }
         }
         if (els.widgetChange) els.widgetChange.textContent = mine.length ? 'Change' : 'Build your feed';
+        if (els.mobileChange) els.mobileChange.textContent = mine.length ? 'Change my picks' : 'Build your feed';
         paintMyFeedNav();
         // expanded status line
         if (els.status) {
@@ -666,6 +671,7 @@
         els.status = document.getElementById('feedStatus');
         els.widgetText = document.getElementById('feedWidgetText');
         els.widgetChange = document.getElementById('feedWidgetChange');
+        els.mobileChange = document.getElementById('mobileFeedChange');
         els.myFeedRows = document.querySelectorAll('[data-myfeed]');
         els.myFeedBadgeHost = document.querySelector('.category-list a[data-myfeed]');
         els.myFeedPanelHost = document.querySelector('.mobile-nav-panel a[data-myfeed]');
@@ -699,6 +705,16 @@
             if (typeof renderDeals === 'function') renderDeals();
         });
         if (els.widgetChange) els.widgetChange.addEventListener('click', function () {
+            expanded = true;
+            paintAll();
+            revealPicker();
+        });
+        // The phone menu's way back in (owner, 2026-11-29): same
+        // reopen as the sidebar widget's Change button. The panel
+        // tucks itself away behind the tap (app.js closes it on any
+        // panel link), and revealPicker scrolls the picker into view.
+        if (els.mobileChange) els.mobileChange.addEventListener('click', function (e) {
+            e.preventDefault();
             expanded = true;
             paintAll();
             revealPicker();

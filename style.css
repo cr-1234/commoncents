@@ -922,7 +922,12 @@ body.dark-mode .amazon-browse-btn { color: #000; }
     .deal-grid:not(.saved-view) .expired-badge,
     .deal-grid:not(.saved-view) .free-badge,
     .deal-grid:not(.saved-view) .gone-badge { top: 6px; left: 6px; }
-    .deal-grid:not(.saved-view) .new-badge-freebie { left: auto; right: 6px; }
+    /* A freebie's NEW badge stacks UNDER its FREE badge in the row
+       layout (owner report, 2026-11-29): the thumbnail is only
+       104px wide, so FREE at the left and NEW at the right of the
+       same corner overlapped each other. FREE keeps the top-left;
+       NEW sits directly below it. */
+    .deal-grid:not(.saved-view) .new-badge-freebie { top: 40px; left: 6px; right: auto; }
     .deal-grid:not(.saved-view) .vote-btn { padding: 0.25rem 0.3rem; }
     .deal-grid:not(.saved-view) .vote-btn.share-btn span,
     .deal-grid:not(.saved-view) .vote-btn .save-label { display: none; }
