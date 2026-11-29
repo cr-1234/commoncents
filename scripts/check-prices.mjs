@@ -79,7 +79,9 @@ const PROVIDER_NAMES = { decodo: 'Decodo', apify: 'Apify', nimble: 'Nimble', scr
 const ROTATION = ['decodo', 'apify', 'nimble', 'scrapedo'];
 const RESERVE = ['serpapi', 'zenrows'];
 const EXEMPT_ID = 1099;
-const SPLIT_DATE = '2026-12-01'; // before this ET date: all checks via cc2
+// Owner decision 2026-11-29: ONE Bright Data account only (cc2,
+// commoncents.help@gmail.com, 5,000/mo). The original account is
+// NOT used and there is no account-to-account fallback.
 const API = 'https://us-central1-commoncents-f8f77.cloudfunctions.net';
 const PREVIEW_FEED = 'https://cr-1234.github.io/commoncents-preview/feed-data.js';
 const PREVIEW_SHELVED = 'https://cr-1234.github.io/commoncents-preview/shelved-deals.json';
@@ -312,49 +314,26 @@ function isCreditsError(e) {
   return /credit|balance|insufficient|quota|payment/i.test(String(e && e.message || e));
 }
 async function scrapeViaBD(checkDeals) {
-  const today = etParts().date;
-  let groups; // [{helper:'cc2'|'orig', deals:[...]}]
-  if (today < SPLIT_DATE) {
-    groups = [{ helper: 'cc2', deals: checkDeals }];
-  } else {
-    const half = Math.ceil(checkDeals.length / 2);
-    groups = [
-      { helper: 'cc2', deals: checkDeals.slice(0, half) },
-      { helper: 'orig', deals: checkDeals.slice(half) },
-    ];
-  }
+  // One Bright Data account only (owner, 2026-11-29): cc2. No split,
+  // no fallback to the original account — if cc2 fails, the run fails
+  // and reports it, same as any other single-provider failure.
   const records = [];
-  const helperPath = { cc2: HELPER_CC2, orig: HELPER_ORIG };
-  const helperName = { cc2: 'cc2 (commoncents.help)', orig: 'original' };
-  let bothFailed = false;
-  for (const g of groups) {
-    if (!g.deals.length) continue;
-    const urls = g.deals.map((d) => d.url.split('?')[0]);
-    const batches = [];
-    for (let i = 0; i < urls.length; i += 20) batches.push(urls.slice(i, i + 20));
-    for (const batch of batches) {
-      let slim = null; let primaryErr = null;
-      try {
-        slim = await scrapeWith(helperPath[g.helper], batch);
-        if (g.helper === 'cc2') result.bdCc2UsedThisRun += slim.length; else result.bdOrigUsedThisRun += slim.length;
-      } catch (e) {
-        primaryErr = e;
-      }
-      if (slim === null) {
-        const other = g.helper === 'cc2' ? 'orig' : 'cc2';
-        result.notes.push(`Bright Data ${helperName[g.helper]} failed on a batch of ${batch.length} (${String(primaryErr.message || primaryErr).slice(0, 160)}); fell back to the ${helperName[other]} account.`);
-        try {
-          slim = await scrapeWith(helperPath[other], batch);
-          if (other === 'cc2') result.bdCc2UsedThisRun += slim.length; else result.bdOrigUsedThisRun += slim.length;
-        } catch (e2) {
-          bothFailed = bothFailed || (isCreditsError(primaryErr) && isCreditsError(e2));
-          throw new Error(`Bright Data failed on both helpers for a batch of ${batch.length}. ${helperName[g.helper]}: ${String(primaryErr.message || primaryErr).slice(0, 200)} | ${helperName[other]}: ${String(e2.message || e2).slice(0, 200)}`);
-        }
-      }
-      records.push(...slim);
+  const urls = checkDeals.map((d) => d.url.split('?')[0]);
+  const batches = [];
+  for (let i = 0; i < urls.length; i += 20) batches.push(urls.slice(i, i + 20));
+  let creditsFailed = false;
+  for (const batch of batches) {
+    let slim;
+    try {
+      slim = await scrapeWith(HELPER_CC2, batch);
+    } catch (e) {
+      creditsFailed = creditsFailed || isCreditsError(e);
+      throw new Error(`Bright Data (cc2, the only account) failed on a batch of ${batch.length}: ${String(e.message || e).slice(0, 200)}`);
     }
+    result.bdCc2UsedThisRun += slim.length;
+    records.push(...slim);
   }
-  result.bothHelpersFailed = bothFailed;
+  result.bothHelpersFailed = creditsFailed;
   return records;
 }
 
