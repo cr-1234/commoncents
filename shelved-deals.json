@@ -1852,5 +1852,148 @@
   "shelvedAt": "2026-11-29",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1103,
+  "title": "Amazon Echo Show 8 (Newest Model) 8.7\" HD Smart Display With Spatial Audio For $99.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 99.99,
+  "originalPrice": 199.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/519JUByg3DL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DC93K4NW?tag=commoncents0050-20",
+  "description": "Amazon's newest Echo Show 8 puts an 8.7-inch HD touchscreen, room-filling spatial audio, and a built-in smart home hub on your counter — and at $99.99 it's half its $199.99 list, with the new Alexa+ built in.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-22T03:17:30Z",
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 99.99
+ },
+ {
+  "id": 1046,
+  "title": "AlkiVision 2K Solar Wireless Outdoor Security Camera For $37.89 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 37.89,
+  "originalPrice": 65.99,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/81ifmtQiY7L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GXZS3GW6?tag=commoncents0050-20",
+  "description": "A solar-powered outdoor camera with 2K color night vision — no wiring, no monthly fee, and the panel keeps it charged. A solid watchman for the driveway or backyard.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-10T12:25:00Z",
+  "source": "techbargains",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 37.89
+ },
+ {
+  "id": 1073,
+  "title": "Samsung Odyssey G7 (G75F) 40\" Curved 5120x2160 VA 180Hz Gaming Monitor For $638.88 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 638.88,
+  "originalPrice": 999.99,
+  "discount": 36,
+  "image": "https://m.media-amazon.com/images/I/81fOkgIm2-L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FJYNVR3R?tag=commoncents0050-20",
+  "description": "A 40-inch ultrawide curved gaming monitor with a sharp 5120x2160 VA panel and a fast 180Hz refresh rate — a big-screen upgrade for gaming and work alike, $361 under list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-12T02:25:15Z",
+  "source": "techbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61fDwrxcN3L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71m089f-CdL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51cYfThTJ6L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51YhJw0BxwL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/41vPLpPHQEL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 638.88
+ },
+ {
+  "id": 1062,
+  "title": "Yankee Candle Balsam & Cedar Scented Candle 22oz Large Jar For $14.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 14.99,
+  "originalPrice": 24.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/71Z42Yzlc5L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0F3DPXQP1?tag=commoncents0050-20",
+  "description": "A big 22oz jar of Yankee's Balsam & Cedar — woody, evergreen, and made for the holidays. At $14.99 it's 40% off its $24.99 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-11T13:21:10Z",
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81mnug6-s8L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71W5J2q-vzL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 14.99
+ },
+ {
+  "id": 1079,
+  "title": "Carote Cookware 21-Piece Set For $56.98 Shipped From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 56.98,
+  "originalPrice": 99.99,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/7162v7+4YEL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FJM537XW?tag=commoncents0050-20",
+  "description": "A 21-piece nonstick Carote set with detachable handles, lids, utensils, and storage — pans that stack neatly and cook evenly. $43 under its $99.99 list for Prime members.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-12T02:25:15Z",
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 56.98
+ },
+ {
+  "id": 1093,
+  "title": "Roborock Q7 M5+ Robot Vacuum And Mop For $199.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 199.99,
+  "originalPrice": 359.99,
+  "discount": 44,
+  "image": "https://m.media-amazon.com/images/I/61EOq1YWmnL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DWX69JVG?tag=commoncents0050-20",
+  "description": "A robot vacuum and mop with a self-empty dock that holds up to 7-9 weeks of dust, 10,000Pa suction and LiDAR mapping you can schedule from the app. At $199.99 it is $160 under its $359.99 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-15T18:59:00Z",
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-11-29",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 199.99
  }
 ]
