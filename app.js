@@ -2320,6 +2320,26 @@ const CC_VIEW_ENDPOINT = 'https://us-central1-commoncents-f8f77.cloudfunctions.n
 // anonymous ccClick tally above is unchanged, and signed-out taps
 // send nothing here.
 const CC_COUNTED_CLICK_ENDPOINT = 'https://us-central1-commoncents-f8f77.cloudfunctions.net/ccCountedClick';
+// Site visits (2026-11-30): every page load counts one visit on the
+// backend (ccVisit), signed in or not, so the admin can show how many
+// people use the site. The visitor id is a random id kept in this
+// browser's localStorage — it identifies a device, never a person,
+// and only separates "visits" from "separate visitors" in the admin.
+const CC_VISIT_ENDPOINT = 'https://us-central1-commoncents-f8f77.cloudfunctions.net/ccVisit';
+try {
+    let ccVid = null;
+    try { ccVid = localStorage.getItem('ccVisitorId'); } catch (e) {}
+    if (!ccVid) {
+        ccVid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
+        try { localStorage.setItem('ccVisitorId', ccVid); } catch (e) {}
+    }
+    fetch(CC_VISIT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorId: ccVid }),
+        keepalive: true
+    }).catch(function () {});
+} catch (err) {}
 document.addEventListener('click', function (e) {
     const a = e.target && e.target.closest ? e.target.closest('a.view-deal-btn, a.modal-deal-btn, a.modal-pic-link') : null;
     if (!a) return;
