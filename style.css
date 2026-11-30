@@ -922,6 +922,18 @@ body.dark-mode .amazon-browse-btn { color: #000; }
     .deal-grid:not(.saved-view) .expired-badge,
     .deal-grid:not(.saved-view) .free-badge,
     .deal-grid:not(.saved-view) .gone-badge { top: 6px; left: 6px; }
+    /* Row-layout FREE pill sized to fit the 104px thumbnail on ONE
+       line (fix, 2026-11-30): at the base 13px size the combined
+       "FREE · NEW" pill measured ~107px wide against 98px of usable
+       thumbnail, so "NEW" wrapped onto a second line and the pill
+       ballooned to ~98x53px, covering half the photo — first seen
+       in the promo-video capture, but it was the live site itself.
+       11px (same as .new-badge) + tighter padding + nowrap keeps
+       the whole pill on one line at roughly 85px wide. */
+    .deal-grid:not(.saved-view) .free-badge {
+        font-size: 11px; padding: 0.22rem 0.5rem;
+        letter-spacing: 0.03em; white-space: nowrap;
+    }
     /* A new freebie carries ONE pill in the row layout (owner pick
        A, 2026-11-29): two pills on the 104px thumbnail first
        overlapped each other, then stacked covered the photo — so
