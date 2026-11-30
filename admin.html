@@ -64,9 +64,11 @@
                 <div class="admin-card"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
                 <div class="admin-card"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div></div>
                 <div class="admin-card"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
+                <div class="admin-card"><div class="num" id="statMemberToday">–</div><div class="lbl">Visits today — members</div></div>
+                <div class="admin-card"><div class="num" id="statGuestToday">–</div><div class="lbl">Visits today — not signed in</div></div>
                 <div class="admin-card"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
             </div>
-            <p class="admin-note">Site visits count every visit to the site, signed in or not (counted since Nov 30, 2026). "Separate visitors" counts each phone or computer once per day — the same person visiting twice in a day is 2 visits but 1 visitor. No names or personal details are recorded.</p>
+            <p class="admin-note">Site visits count every visit to the site, signed in or not (counted since Nov 30, 2026). "Separate visitors" counts each phone or computer once per day — the same person visiting twice in a day is 2 visits but 1 visitor. A visit counts as a member visit when the visitor is signed in as they arrive; the member/not-signed-in split started counting on Nov 30, 2026, so earlier visits today sit in the not-signed-in number. No names or personal details are recorded.</p>
 
             <p class="admin-note" id="gwStatus">Giveaway: checking…</p>
 
@@ -558,6 +560,9 @@ function renderMembers() {
                 document.getElementById('statVisitsToday').textContent = days[todayEt()] || 0;
                 document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
                 document.getElementById('statVisitsWeek').textContent = week;
+                var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
+                document.getElementById('statMemberToday').textContent = memberToday;
+                document.getElementById('statGuestToday').textContent = Math.max(0, (days[todayEt()] || 0) - memberToday);
             }).catch(function () {});
         }
 
