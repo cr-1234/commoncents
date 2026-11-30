@@ -62,7 +62,11 @@
                 <div class="admin-card"><div class="num" id="statClicks">–</div><div class="lbl">Total clicks to Amazon</div></div>
                 <div class="admin-card"><div class="num" id="statViews">–</div><div class="lbl">Total deal views</div></div>
                 <div class="admin-card"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
+                <div class="admin-card"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div></div>
+                <div class="admin-card"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
+                <div class="admin-card"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
             </div>
+            <p class="admin-note">Site visits count every visit to the site, signed in or not (counted since Nov 30, 2026). "Separate visitors" counts each phone or computer once per day — the same person visiting twice in a day is 2 visits but 1 visitor. No names or personal details are recorded.</p>
 
             <p class="admin-note" id="gwStatus">Giveaway: checking…</p>
 
@@ -542,7 +546,23 @@ function renderMembers() {
             markSorted('clickRows', dealSort);
         }
 
+        function loadVisits() {
+            fetch(FN + 'ccGetVisits').then(function (r) { return r.json(); }).then(function (v) {
+                if (!v || !v.ok) return;
+                var days = v.days || {}, uniques = v.uniques || {};
+                var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
+                var week = 0;
+                for (var i = 0; i < 7; i++) {
+                    week += days[fmt.format(new Date(Date.now() - i * 86400000))] || 0;
+                }
+                document.getElementById('statVisitsToday').textContent = days[todayEt()] || 0;
+                document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
+                document.getElementById('statVisitsWeek').textContent = week;
+            }).catch(function () {});
+        }
+
         function loadClicks(live, shelf) {
+            loadVisits();
             Promise.all([
                 fetch(FN + 'ccGetClicks').then(function (r) { return r.json(); }),
                 fetch(FN + 'ccGetViews').then(function (r) { return r.json(); }).catch(function () { return {}; })
