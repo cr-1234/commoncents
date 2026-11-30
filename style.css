@@ -922,12 +922,17 @@ body.dark-mode .amazon-browse-btn { color: #000; }
     .deal-grid:not(.saved-view) .expired-badge,
     .deal-grid:not(.saved-view) .free-badge,
     .deal-grid:not(.saved-view) .gone-badge { top: 6px; left: 6px; }
-    /* A freebie's NEW badge stacks UNDER its FREE badge in the row
-       layout (owner report, 2026-11-29): the thumbnail is only
-       104px wide, so FREE at the left and NEW at the right of the
-       same corner overlapped each other. FREE keeps the top-left;
-       NEW sits directly below it. */
-    .deal-grid:not(.saved-view) .new-badge-freebie { top: 40px; left: 6px; right: auto; }
+    /* A new freebie carries ONE pill in the row layout (owner pick
+       A, 2026-11-29): two pills on the 104px thumbnail first
+       overlapped each other, then stacked covered the photo — so
+       the separate NEW badge is hidden here and its word rides
+       inside the FREE pill as "FREE · NEW" (NEW in gold). The pill
+       also sits flush with the top of the thumbnail (top:0, raised
+       from 6px at the owner's ask) so it covers the least photo
+       it can. Desktop/grid cards keep the two separate badges. */
+    .deal-grid:not(.saved-view) .new-badge-freebie { display: none; }
+    .deal-grid:not(.saved-view) .card-image:has(.new-badge-freebie) .free-badge { top: 0; }
+    .deal-grid:not(.saved-view) .card-image:has(.new-badge-freebie) .free-badge::after { content: " · NEW"; color: #E9C46A; }
     .deal-grid:not(.saved-view) .vote-btn { padding: 0.25rem 0.3rem; }
     .deal-grid:not(.saved-view) .vote-btn.share-btn span,
     .deal-grid:not(.saved-view) .vote-btn .save-label { display: none; }
