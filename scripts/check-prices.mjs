@@ -70,6 +70,11 @@ const HELPER_SCRAPEDO = path.join(HOME, 'workspace/custom-connectors/custom.scra
 const HELPER_SERPAPI = path.join(HOME, 'workspace/custom-connectors/custom.serpapi/bin/serpapi_amazon.py');
 const HELPER_ZENROWS = path.join(HOME, 'workspace/custom-connectors/custom.zenrows/bin/zenrows_amazon.py');
 const PROVIDER_TALLY_FILE = path.join(HIDDEN, 'provider-usage.json');
+// Stretch mode (owner pick 2026-11-29): until STRETCH_UNTIL, coupon
+// deals are Bright-Data-checked only every OTHER run, to stretch the
+// one Bright Data pool (5,000/mo) to the Dec 1 refill.
+const STRETCH_STATE_FILE = path.join(HIDDEN, 'coupon-stretch.json');
+const STRETCH_UNTIL = '2026-12-01';
 // Monthly caps for the free plans, set under the tested real volumes
 // (Decodo ~3,750, Apify ~3,000, Nimble ~2,500 checks/mo) so a provider
 // stops being assigned new deals before its plan actually runs dry.
@@ -468,8 +473,25 @@ async function scrapeRegular(deals, tally) {
 async function scrapeAll(checkDeals) {
   const tally = loadProviderTally();
   result.providerTally = tally;
-  const couponDeals = checkDeals.filter((d) => isCouponBased(d));
+  const allCouponDeals = checkDeals.filter((d) => isCouponBased(d));
   const regularDeals = checkDeals.filter((d) => !isCouponBased(d));
+  // Stretch mode: on alternate runs the coupon deals get no record
+  // and stay exactly as posted. State persists across runs; dry runs
+  // read it but never flip it.
+  let couponDeals = allCouponDeals;
+  result.couponSkippedThisRun = 0;
+  if (etParts().date < STRETCH_UNTIL && allCouponDeals.length) {
+    let lastChecked = false;
+    try { lastChecked = JSON.parse(fs.readFileSync(STRETCH_STATE_FILE, 'utf8')).lastRunCheckedCoupons === true; } catch {}
+    if (lastChecked) {
+      couponDeals = [];
+      result.couponSkippedThisRun = allCouponDeals.length;
+      result.notes.push(`Stretch mode (until Dec 1): ${allCouponDeals.length} coupon deal(s) skipped this run — coupon deals are checked every other run to stretch the Bright Data pool.`);
+    }
+    if (!DRY) {
+      try { fs.writeFileSync(STRETCH_STATE_FILE, JSON.stringify({ lastRunCheckedCoupons: !lastChecked, updatedEt: etParts().date + ' ' + etParts().hhmm })); } catch {}
+    }
+  }
   const records = [];
   if (couponDeals.length) {
     const bd = await scrapeViaBD(couponDeals);
@@ -571,7 +593,7 @@ async function main() {
   // Nimble / Scrape.do rotation for regular deals, SerpApi + ZenRows
   // reserve, Bright Data fallback)
   const records = await scrapeAll(checkDeals);
-  result.checkedCount = checkDeals.length;
+  result.checkedCount = checkDeals.length - (result.couponSkippedThisRun || 0);
   const recByAsin = new Map();
   for (const r of records) {
     const a = r.asin || asinOf(r.url);
