@@ -12,6 +12,21 @@
         .admin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
         .admin-head h1 { font-size: 1.6rem; color: var(--text-primary); }
         .admin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+        .visits-panel { margin-bottom: 1.75rem; }
+        .visits-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+        .visits-title { margin: 0; font-size: 1.05rem; }
+        .visits-range-btn.active { background: #5B2D8E; color: #fff; }
+        .visits-chart { display: flex; align-items: flex-end; gap: 3px; height: 110px; border-bottom: 2px solid #ddd; }
+        .visits-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; cursor: pointer; min-width: 0; }
+        .visits-bar { width: 70%; max-width: 34px; background: #5B2D8E; border-radius: 3px 3px 0 0; min-height: 2px; }
+        .visits-bar-wrap.selected .visits-bar { background: #E9C46A; }
+        .visits-bar-lbl { font-size: 0.62rem; color: #777; margin-top: 0.25rem; white-space: nowrap; }
+        .visits-detail { font-size: 0.92rem; margin: 0.6rem 0; }
+        .visits-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .visits-table th, .visits-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid #eee; text-align: left; }
+        .visits-table td.n, .visits-table th.n { text-align: right; }
+        .visits-table tbody tr { cursor: pointer; }
+        .visits-table tbody tr.selected { background: #f4eefc; }
         .admin-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.1rem 1.25rem; }
         .admin-card .num { font-size: 1.9rem; font-weight: 800; color: var(--highlight); line-height: 1.1; }
         .admin-card .lbl { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.25rem; }
@@ -69,6 +84,23 @@
                 <div class="admin-card"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
             </div>
             <p class="admin-note">Site visits count every visit to the site, signed in or not (counted since Nov 30, 2026). "Separate visitors" counts each phone or computer once per day — the same person visiting twice in a day is 2 visits but 1 visitor. A visit counts as a member visit when the visitor is signed in as they arrive; the member/not-signed-in split started counting on Nov 30, 2026, so earlier visits today sit in the not-signed-in number. No names or personal details are recorded.</p>
+            <div class="visits-panel">
+                <div class="visits-head">
+                    <h3 class="visits-title">Site visits by day</h3>
+                    <div>
+                        <button type="button" class="btn visits-range-btn active" id="vrange7">Last 7 days</button>
+                        <button type="button" class="btn visits-range-btn" id="vrange30">Last 30 days</button>
+                    </div>
+                </div>
+                <div id="visitsChart" class="visits-chart"></div>
+                <p class="visits-detail" id="visitsDetail">Tap a day to see its numbers.</p>
+                <div style="overflow-x:auto">
+                <table class="visits-table">
+                    <thead><tr><th>Day</th><th class="n">Visits</th><th class="n">Separate visitors</th><th class="n">Members</th><th class="n">Not signed in</th></tr></thead>
+                    <tbody id="visitsTableBody"></tbody>
+                </table>
+                </div>
+            </div>
 
             <p class="admin-note" id="gwStatus">Giveaway: checking…</p>
 
@@ -156,6 +188,8 @@
         });
         els.signOut.addEventListener('click', function () { auth.signOut(); });
         document.getElementById('adminRefresh').addEventListener('click', refreshDash);
+        document.getElementById('vrange7').addEventListener('click', function () { setVisitsRange(7); });
+        document.getElementById('vrange30').addEventListener('click', function () { setVisitsRange(30); });
         document.getElementById('adminRefreshMembers').addEventListener('click', loadMembers);
         document.getElementById('adminRefreshSubs').addEventListener('click', loadSubmissions);
         document.querySelectorAll('.admin-tab').forEach(function (b) {
@@ -548,6 +582,52 @@ function renderMembers() {
             markSorted('clickRows', dealSort);
         }
 
+        var visitsRange = 7;
+        function setVisitsRange(n) {
+            visitsRange = n;
+            document.getElementById('vrange7').classList.toggle('active', n === 7);
+            document.getElementById('vrange30').classList.toggle('active', n === 30);
+            renderVisitsPanel();
+        }
+        function visitDayKey(i) {
+            return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(Date.now() - i * 86400000));
+        }
+        function renderVisitsPanel() {
+            var v = window._ccVisits;
+            if (!v) return;
+            var days = v.days || {}, uniques = v.uniques || {}, memberDays = v.memberDays || {};
+            var keys = [];
+            for (var i = visitsRange - 1; i >= 0; i--) keys.push(visitDayKey(i));
+            var max = 0;
+            keys.forEach(function (k) { max = Math.max(max, days[k] || 0); });
+            document.getElementById('visitsChart').innerHTML = keys.map(function (k) {
+                var val = days[k] || 0;
+                var h = max > 0 ? Math.max(3, Math.round(val / max * 100)) : 3;
+                var lbl = new Date(k + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                return '<div class="visits-bar-wrap" data-vday="' + k + '"><div class="visits-bar" style="height:' + h + '%"></div><div class="visits-bar-lbl">' + lbl + '</div></div>';
+            }).join('');
+            document.getElementById('visitsTableBody').innerHTML = keys.slice().reverse().map(function (k) {
+                var val = days[k] || 0, mem = memberDays[k] || 0;
+                var lbl = new Date(k + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+                return '<tr data-vday="' + k + '"><td>' + lbl + '</td><td class="n">' + val + '</td><td class="n">' + (uniques[k] || 0) + '</td><td class="n">' + mem + '</td><td class="n">' + Math.max(0, val - mem) + '</td></tr>';
+            }).join('');
+            Array.prototype.forEach.call(document.querySelectorAll('[data-vday]'), function (el) {
+                el.addEventListener('click', function () { showVisitDay(el.getAttribute('data-vday')); });
+            });
+            showVisitDay(keys[keys.length - 1]);
+        }
+        function showVisitDay(k) {
+            var v = window._ccVisits;
+            if (!v || !k) return;
+            var days = v.days || {}, uniques = v.uniques || {}, memberDays = v.memberDays || {};
+            var val = days[k] || 0, mem = memberDays[k] || 0;
+            var lbl = new Date(k + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+            document.getElementById('visitsDetail').textContent = lbl + ' — ' + val + (val === 1 ? ' visit' : ' visits') + ' · ' + (uniques[k] || 0) + ' separate visitors · ' + mem + (mem === 1 ? ' member visit' : ' member visits') + ' · ' + Math.max(0, val - mem) + ' not signed in.';
+            Array.prototype.forEach.call(document.querySelectorAll('[data-vday]'), function (el) {
+                el.classList.toggle('selected', el.getAttribute('data-vday') === k);
+            });
+        }
+
         function loadVisits() {
             fetch(FN + 'ccGetVisits').then(function (r) { return r.json(); }).then(function (v) {
                 if (!v || !v.ok) return;
@@ -563,6 +643,8 @@ function renderMembers() {
                 var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
                 document.getElementById('statMemberToday').textContent = memberToday;
                 document.getElementById('statGuestToday').textContent = Math.max(0, (days[todayEt()] || 0) - memberToday);
+                window._ccVisits = v;
+                renderVisitsPanel();
             }).catch(function () {});
         }
 
