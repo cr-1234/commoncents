@@ -2218,5 +2218,28 @@
   "shelvedAt": "2026-11-30",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 18.99
+ },
+ {
+  "id": 1160,
+  "title": "MaryRuth's Liquid Morning Multivitamin 32-Oz Bottle For $22.77 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 22.77,
+  "originalPrice": 39.95,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/818dRJiF8sL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B00MDRTV8A?tag=commoncents0050-20",
+  "description": "A raspberry liquid multivitamin with vitamins A, C, D, E, and B plus zinc — two tablespoons in the morning, no pills to swallow. The big 32-ounce bottle is $22.77, 43% off its $39.95 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795866711383,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Opt for Subscribe & Save at checkout to take a further 10-15% off — as low as $19.35 with free shipping for Prime members.",
+  "shelvedAt": "2026-11-30",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $39.95 is at or above the $39.95 list price",
+  "lastSeenPrice": 39.95
  }
 ]
