@@ -2333,12 +2333,34 @@ try {
         ccVid = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
         try { localStorage.setItem('ccVisitorId', ccVid); } catch (e) {}
     }
-    fetch(CC_VISIT_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ visitorId: ccVid }),
-        keepalive: true
-    }).catch(function () {});
+    // The admin splits visits into members vs not signed in, and the
+    // signed-in state can take a moment to restore on page load — so
+    // the beacon waits briefly for it (at most ~1.5s) before sending.
+    let ccVisitSent = false;
+    const sendCcVisit = function () {
+        if (ccVisitSent) return;
+        ccVisitSent = true;
+        try {
+            fetch(CC_VISIT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ visitorId: ccVid, member: !!(window.CC_AUTH && CC_AUTH.user && CC_AUTH.user()) }),
+                keepalive: true
+            }).catch(function () {});
+        } catch (e) {}
+    };
+    if (window.CC_AUTH && CC_AUTH.user && CC_AUTH.user()) {
+        sendCcVisit();
+    } else {
+        let ccWaited = 0;
+        const ccAuthTimer = setInterval(function () {
+            ccWaited += 150;
+            if ((window.CC_AUTH && CC_AUTH.user && CC_AUTH.user()) || ccWaited >= 1500) {
+                clearInterval(ccAuthTimer);
+                sendCcVisit();
+            }
+        }, 150);
+    }
 } catch (err) {}
 document.addEventListener('click', function (e) {
     const a = e.target && e.target.closest ? e.target.closest('a.view-deal-btn, a.modal-deal-btn, a.modal-pic-link') : null;
