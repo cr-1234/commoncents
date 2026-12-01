@@ -111,6 +111,27 @@
 // stored url 308-redirects to /rewards/ (200), so the stored url was
 // updated to the live address. Nothing past expiry to prune (next
 // expiry is SiriusXM Nov 30).
+// Added 2026-11-29: Macy's free $10 gift card red-envelope scavenger
+// hunt (Dec 5-6, verified against Macy's own official rules, which carry
+// the offer and the participating-store lists; picture is a clean shot
+// of the red gift card and envelope). Same pass: Michaels Countdown to
+// Craftsmas advent calendar REMOVED — its expires date (2026-11-27) has
+// passed. Standing birthday entries re-checked: Starbucks/Krispy Kreme/
+// Baskin-Robbins pages answer 200 with the birthday offer still carried;
+// Panera/Denny's answer 403/empty to curl (bot protection, not a 404 —
+// kept, both verified live Nov 16-18). Next expiry is SiriusXM Nov 30.
+// Added 2026-12-01 (morning batch): free Christmas tree permit for
+// fourth graders with an Every Kid Outdoors pass (through Dec 25,
+// verified against Recreation.gov's own article, which carries the
+// offer and the $2.50 online reservation fee; picture is a Forest
+// Service photo of a family hauling their cut tree home, self-hosted).
+// Same pass: SiriusXM REMOVED — its expires date (2026-11-30) has
+// passed. Standing entries re-checked: Starbucks/Krispy Kreme/
+// Baskin-Robbins/Lowe's/JCPenney/Michaels/Smoothie King/SiriusXM-url
+// answer 200; Panera answers 403 and Denny's timed out to curl (bot
+// protection / network, not a 404 — kept). Dunkin' free coffee skipped
+// (code had to be entered Nov 30, so a reader finding it now can't
+// get it). Next expiry is Smoothie King Dec 1 (today).
 const freebies = [
     {
         id: 1,
@@ -221,18 +242,6 @@ const freebies = [
         howTo: "Download the Smoothie King app and join Healthy Rewards free before December 1, then stop by a participating Smoothie King on Tuesday, December 1 and claim your free 12 oz. Vanilla Peppermint D-Lite smoothie — new and existing members both qualify, while supplies last."
     },
     {
-        id: 11,
-        ts: 1763684634000,
-        title: "Free SiriusXM In Your Car Through November 30",
-        store: "SiriusXM",
-        image: "img/freebie-siriusxm.jpg",
-        description: "SiriusXM's Listen Free Event switches on 100+ channels on inactive satellite radios — ad-free music, live sports, talk, news and holiday stations — free through November 30, with no subscription and nothing to sign up for.",
-        url: "https://www.siriusxm.com/offers/free-listen",
-        expires: "2026-11-30",
-        votes: { up: 0, down: 0 },
-        howTo: "Just turn on the satellite radio in your car — if it's inactive, the free channels should already be playing. The event runs November 19 through November 30, 2026, and covers 100+ channels including the holiday stations."
-    },
-    {
         id: 12,
         ts: 1763981268000,
         title: "Free Pet Photos With Santa At PetSmart",
@@ -245,15 +254,27 @@ const freebies = [
         howTo: "Just show up at a participating PetSmart store on Saturday, December 12 or Sunday, December 13, 2026, between 2 and 5 p.m. local time. You will get a numbered ticket at check-in, then listen for your pet's name to be called when Santa is ready. Pets must follow PetSmart's in-store pet policy."
     },
     {
-        id: 13,
-        ts: 1763981268000,
-        title: "Free Countdown To Craftsmas Advent Calendar At Michaels On Black Friday",
-        store: "Michaels",
-        image: "img/freebie-michaels-advent.jpg",
-        description: "Michaels is handing out free Countdown to Craftsmas advent calendars at checkout starting Black Friday, November 27 — 25 doors of screen-free holiday crafts, tips and surprises for every day of December, with no purchase necessary. Some calendars hide a $100 gift card, and one holds a $10,000 grand prize.",
-        url: "https://www.prnewswire.com/news-releases/michaels-launches-countdown-to-craftsmas-advent-calendar-with-25-days-of-screen-free-holiday-projects-and-a-10-000-grand-prize-302935458.html",
-        expires: "2026-11-27",
+        id: 14,
+        ts: 1795951986053,
+        title: "Free $10 Macy's Gift Card In The Red Envelope Scavenger Hunt",
+        store: "Macy's",
+        image: "img/freebie-macys-giftcard.jpg",
+        description: "Macy's is hiding red envelopes around its stores on December 5 and 6 — find one, take it to the Celebration Station, and walk out with a free $10 gift card. No purchase needed, one per person, while each store's envelopes last.",
+        url: "https://www.creator.anchor.store/a/Y4w7XklwAo",
+        expires: "2026-12-06",
         votes: { up: 0, down: 0 },
-        howTo: "Visit a Michaels store on Black Friday, November 27, 2026 and pick up a free Countdown to Craftsmas advent calendar at checkout — no purchase necessary. Each store has just 500, so get there early; then open a new door each day from December 1 through 25."
+        howTo: "Visit a participating Macy's store on Saturday, December 5 or Sunday, December 6, 2026, find a red Magical Weekends envelope hidden in the store, and bring it to the Celebration Station to claim your $10 gift card. Check the official rules first to confirm your store is participating — envelopes are limited per store."
+    },
+    {
+        id: 15,
+        ts: 1796124209338,
+        title: "Free Christmas Tree Permit For Fourth Graders With An Every Kid Outdoors Pass",
+        store: "Recreation.gov",
+        image: "img/freebie-christmas-tree-permit.jpg",
+        description: "Fourth graders can cut their own Christmas tree in a national forest for free. The Every Kid Outdoors pass covers the whole family for a year of free entry to federal lands, and pass holders can claim a free Christmas tree permit for a participating national forest — pick your tree, cut it, and bring home the holiday.",
+        url: "https://www.recreation.gov/articles/location-spotlight/cut-a-tree-for-the-holidays-from-your-national-forest/120",
+        expires: "2026-12-25",
+        votes: { up: 0, down: 0 },
+        howTo: "First get your child's free Every Kid Outdoors pass at everykidoutdoors.gov — every fourth grader qualifies, and it covers the whole family. Then go to Recreation.gov, find the Christmas tree permit for a participating national forest near you, and check the box that you have an Every Kid Outdoors pass, entering the pass or voucher number. The permit itself is free; a $2.50 reservation fee applies when claiming online, and there is no fee if you claim it in person at a Forest Service office. Print the permit and bring it with you when you cut your tree."
     }
 ];
