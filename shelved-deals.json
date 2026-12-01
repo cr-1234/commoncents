@@ -2647,5 +2647,27 @@
   "shelvedAt": "2026-12-01",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 13
+ },
+ {
+  "id": 1181,
+  "title": "LEGO Festive Gingerbread House 498-Piece Building Set (40809) For $27.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 27.99,
+  "originalPrice": 39.99,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/81GTIW2NJZL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G2T2Q1RH?tag=commoncents0050-20",
+  "description": "A 498-piece gingerbread house that opens up to reveal Santa's desk and bedroom, with a Santa minifigure and candy details throughout. At $27.99 it's 30% off the $39.99 list — a Christmas build for the mantel or under the tree.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796061061299,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-01",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
