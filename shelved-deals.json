@@ -2669,5 +2669,27 @@
   "shelvedAt": "2026-12-01",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1168,
+  "title": "FoodSaver FM2100 Vacuum Sealer Machine With Roll Storage And Cutter For $129.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 129.99,
+  "originalPrice": 146.98,
+  "discount": 12,
+  "image": "https://m.media-amazon.com/images/I/81EM9yPsagL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B00LUGK5QW?tag=commoncents0050-20",
+  "description": "One-touch vacuum sealing for dry and moist foods, with roll storage, a cutter and starter bags and roll included. At $129.99 it's 12% off the $146.98 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795965899316,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-01",
+  "shelvedReason": "Price rose to $160.50 — only about 5% off the $168.40 list (posted $129.99)",
+  "lastSeenPrice": 160.5
  }
 ]
