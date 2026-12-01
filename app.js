@@ -1381,27 +1381,10 @@ function renderDeals() {
     }
     const pageStart = (currentPage - 1) * DEALS_PER_PAGE;
     const pageItems = items.slice(pageStart, pageStart + DEALS_PER_PAGE);
-    // Sister-site ad card (owner, 2026-11-15). The Gifting Butler
-    // card sits inside the feed as one card among the deals — its
-    // only home; the rail/strip carries the sponsor ad alone.
-    // Browse views only (Saved
-    // and Free Stuff return earlier; search never carries it),
-    // page 1 only, closing the first row (owner: the right side
-    // of the page is what people see first), and only when the
-    // page shows at least 7 cards. It is NOT a deal or a freebie:
-    // `items` and the pagination math never see it, so page 1
-    // renders its 12 items PLUS the ad card and no count anywhere
-    // changes.
-    const showFeedAd = currentPage === 1 && !searchQuery && pageItems.length >= 7;
-    let feedAdAfter = 5;
-    if (showFeedAd) {
-        let cols = 3;
-        try { cols = (window.getComputedStyle(dealGrid).gridTemplateColumns || '').split(' ').filter(Boolean).length || 3; } catch (e) {}
-        feedAdAfter = cols >= 2 ? cols - 2 : 0;
-    }
-    pageItems.forEach((item, i) => {
+    // (The in-feed sister-site ad card that used to be spliced in
+    // here was removed 2026-11-30 — owner: take away all the ads.)
+    pageItems.forEach((item) => {
         dealGrid.appendChild(item.kind === 'deal' ? createDealCard(item.ref) : createFreebieCard(item.ref));
-        if (showFeedAd && i === feedAdAfter) dealGrid.appendChild(createFeedAdCard());
     });
     renderPagination(totalPages);
 }
@@ -1472,27 +1455,6 @@ function renderPagination(totalPages) {
     }
     if (winEnd < totalPages) makeGap();
     makeBtn('Next →', currentPage + 1, { nav: true, disabled: currentPage >= totalPages });
-}
-
-// The in-feed sister-site ad, as a designed card that fills its
-// cell like a deal card (owner, 2026-11-15: the earlier picture
-// version sat in a tall, mostly-empty card — "huge empty space
-// before and after it, looks very funny"). Since 2026-11-22 the
-// brand block is the full Giftingbutler script wordmark
-// (img/gb-wordmark.png, rendered from the site's vector logo) at
-// the top — the separate plum-G picture was dropped at the owner's
-// word because the wordmark already says the name — with the line
-// and text under it and the button pinned to the card's bottom.
-// Deliberately NOT
-// a .deal-card — no modal, no votes, no counts. This card is the
-// sister promo's ONLY home: never in the side rail or the bottom
-// strip (owner, 2026-11-15 — those carry the sponsor ad only).
-function createFeedAdCard() {
-    const article = document.createElement('article');
-    article.className = 'feed-ad-card gb-feed-card';
-    article.innerHTML = `
-        <a class="gb-feed-link" href="https://giftingbutler.com" target="_blank" rel="noopener noreferrer"><img class="gb-feed-wordmark" src="img/gb-wordmark.png" alt="Giftingbutler" loading="lazy"><span class="gb-feed-line">Looking for a gift, not just a deal?</span><span class="gb-feed-text">Hand-picked gifts, shareable wishlists and reminders for every occasion.</span><span class="gb-feed-btn">Browse gifts &#8594;</span></a>`;
-    return article;
 }
 
 function createDealCard(deal) {
