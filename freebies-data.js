@@ -120,6 +120,18 @@
 // Baskin-Robbins pages answer 200 with the birthday offer still carried;
 // Panera/Denny's answer 403/empty to curl (bot protection, not a 404 —
 // kept, both verified live Nov 16-18). Next expiry is SiriusXM Nov 30.
+// Added 2026-12-01 (morning batch): free Christmas tree permit for
+// fourth graders with an Every Kid Outdoors pass (through Dec 25,
+// verified against Recreation.gov's own article, which carries the
+// offer and the $2.50 online reservation fee; picture is a Forest
+// Service photo of a family hauling their cut tree home, self-hosted).
+// Same pass: SiriusXM REMOVED — its expires date (2026-11-30) has
+// passed. Standing entries re-checked: Starbucks/Krispy Kreme/
+// Baskin-Robbins/Lowe's/JCPenney/Michaels/Smoothie King/SiriusXM-url
+// answer 200; Panera answers 403 and Denny's timed out to curl (bot
+// protection / network, not a 404 — kept). Dunkin' free coffee skipped
+// (code had to be entered Nov 30, so a reader finding it now can't
+// get it). Next expiry is Smoothie King Dec 1 (today).
 const freebies = [
     {
         id: 1,
@@ -230,18 +242,6 @@ const freebies = [
         howTo: "Download the Smoothie King app and join Healthy Rewards free before December 1, then stop by a participating Smoothie King on Tuesday, December 1 and claim your free 12 oz. Vanilla Peppermint D-Lite smoothie — new and existing members both qualify, while supplies last."
     },
     {
-        id: 11,
-        ts: 1763684634000,
-        title: "Free SiriusXM In Your Car Through November 30",
-        store: "SiriusXM",
-        image: "img/freebie-siriusxm.jpg",
-        description: "SiriusXM's Listen Free Event switches on 100+ channels on inactive satellite radios — ad-free music, live sports, talk, news and holiday stations — free through November 30, with no subscription and nothing to sign up for.",
-        url: "https://www.siriusxm.com/offers/free-listen",
-        expires: "2026-11-30",
-        votes: { up: 0, down: 0 },
-        howTo: "Just turn on the satellite radio in your car — if it's inactive, the free channels should already be playing. The event runs November 19 through November 30, 2026, and covers 100+ channels including the holiday stations."
-    },
-    {
         id: 12,
         ts: 1763981268000,
         title: "Free Pet Photos With Santa At PetSmart",
@@ -264,5 +264,17 @@ const freebies = [
         expires: "2026-12-06",
         votes: { up: 0, down: 0 },
         howTo: "Visit a participating Macy's store on Saturday, December 5 or Sunday, December 6, 2026, find a red Magical Weekends envelope hidden in the store, and bring it to the Celebration Station to claim your $10 gift card. Check the official rules first to confirm your store is participating — envelopes are limited per store."
+    },
+    {
+        id: 15,
+        ts: 1796124209338,
+        title: "Free Christmas Tree Permit For Fourth Graders With An Every Kid Outdoors Pass",
+        store: "Recreation.gov",
+        image: "img/freebie-christmas-tree-permit.jpg",
+        description: "Fourth graders can cut their own Christmas tree in a national forest for free. The Every Kid Outdoors pass covers the whole family for a year of free entry to federal lands, and pass holders can claim a free Christmas tree permit for a participating national forest — pick your tree, cut it, and bring home the holiday.",
+        url: "https://www.recreation.gov/articles/location-spotlight/cut-a-tree-for-the-holidays-from-your-national-forest/120",
+        expires: "2026-12-25",
+        votes: { up: 0, down: 0 },
+        howTo: "First get your child's free Every Kid Outdoors pass at everykidoutdoors.gov — every fourth grader qualifies, and it covers the whole family. Then go to Recreation.gov, find the Christmas tree permit for a participating national forest near you, and check the box that you have an Every Kid Outdoors pass, entering the pass or voucher number. The permit itself is free; a $2.50 reservation fee applies when claiming online, and there is no fee if you claim it in person at a Forest Service office. Print the permit and bring it with you when you cut your tree."
     }
 ];
