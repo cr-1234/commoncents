@@ -2241,5 +2241,29 @@
   "shelvedAt": "2026-11-30",
   "shelvedReason": "Coupon gone — no coupon on the page and live base price $39.95 is at or above the $39.95 list price",
   "lastSeenPrice": 39.95
+ },
+ {
+  "id": 1163,
+  "title": "KEZKALS LED Flashlight Gloves For $12.91 From Amazon",
+  "category": "general",
+  "fc": "General",
+  "price": 12.91,
+  "originalPrice": 16.99,
+  "discount": 24,
+  "image": "https://m.media-amazon.com/images/I/71SZkxOrmBL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0B82ND59N?tag=commoncents0050-20",
+  "description": "Fingerless gloves with built-in LED lights on the fingers — hands-free light for repairs, camping, and night fishing, rechargeable over USB-C. At $12.91 they're 24% off the $16.99 list.",
+  "dealNote": "Plus, code 07A6YUXR takes it to $7.75 at checkout for Prime members.",
+  "bonusCode": "07A6YUXR",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795888388461,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-11-30",
+  "shelvedReason": "Price rose to $16.99 from $12.91 with no list price — jump over 25%",
+  "lastSeenPrice": 16.99
  }
 ]
