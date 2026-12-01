@@ -2691,5 +2691,28 @@
   "shelvedAt": "2026-12-01",
   "shelvedReason": "Price rose to $160.50 — only about 5% off the $168.40 list (posted $129.99)",
   "lastSeenPrice": 160.5
+ },
+ {
+  "id": 1129,
+  "title": "Frida Odor-Blocking Diaper Pail With One-Handed Disposal For $54.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 54.99,
+  "originalPrice": 79.99,
+  "discount": 31,
+  "image": "https://m.media-amazon.com/images/I/61d3KkzfrJL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJ6SDDYD?tag=commoncents0050-20",
+  "description": "A diaper pail with a double odor-blocking seal that you open and drop with one hand while holding the baby with the other. It takes standard kitchen bags, so there are no pricey refills to buy.",
+  "dealNote": "Clip the $5 coupon on the Amazon product page to get this price — without the coupon, it's $59.99.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795642332964,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-01",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $79.99 is at or above the $79.99 list price",
+  "lastSeenPrice": 79.99
  }
 ]
