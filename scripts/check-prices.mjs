@@ -191,7 +191,7 @@ function titleOverlap(dealTitle, recTitle) {
 const result = {
   ok: false, dryRun: DRY, gated: false, changed: false,
   runAtET: null, checkedCount: 0, liveCountBefore: 0, liveCountAfter: 0,
-  changedDeals: [], shelved: [], rotated: [], noInterest: [], purged: [], synced: [],
+  changedDeals: [], shelved: [], rotated: [], noInterest: [], purged: [], dropped: [], synced: [],
   needsReview: [], notes: [],
   bdCc2UsedThisRun: 0, bdOrigUsedThisRun: 0, tallyUsed: null, tallyWarning: false,
   decodoUsedThisRun: 0, apifyUsedThisRun: 0, nimbleUsedThisRun: 0,
@@ -220,9 +220,10 @@ function writeOutputs() {
     }
     for (const s of result.shelved) L.push(`Shelved: deal ${s.id} (${s.title}) — ${s.reason}${s.lastSeenPrice != null ? ` (last seen $${fmtPrice(s.lastSeenPrice)})` : ''}.`);
     for (const p of result.purged) L.push(`Removed for good (owner purge): deal ${p.id} (${p.title}).`);
+    for (const p of result.dropped) L.push(`Removed from the shelf (owner delete — can come back if it resurfaces): deal ${p.id} (${p.title}).`);
     for (const s of result.synced) L.push(`Landed on the live site: deal ${s.id} (${s.title}) — it was posted earlier and had been waiting on the preview only.`);
     for (const n of result.needsReview) L.push(`NEEDS EYES: deal ${n.id} (${n.title}) — Amazon's page title looks different: "${n.recordTitle}" (word overlap ${n.overlap}). ${n.action}`);
-    if (!result.changedDeals.length && !result.shelved.length && !result.purged.length && !result.synced.length) L.push('No price changes, no shelvings, no purges.');
+    if (!result.changedDeals.length && !result.shelved.length && !result.purged.length && !result.dropped.length && !result.synced.length) L.push('No price changes, no shelvings, no purges.');
     if (result.previewVerified) L.push('Verified on the preview site.');
     if (result.liveVerified) L.push('Verified on the live site (commoncentsdeals.com).');
     if (result.changed && !result.liveVerified && !DRY) L.push('WARNING: the change did NOT reach the live site — it is on the preview only.');
@@ -830,6 +831,26 @@ async function main() {
     }
   } catch (e) {
     result.notes.push(`Purge-list fetch failed (${String(e.message || e).slice(0, 120)}) — purge step skipped this run.`);
+  }
+
+  // 7b. owner plain-delete list (every run, no Bright Data): the shelf
+  // record goes, but the deal is NOT banned — it may be posted again
+  // if it resurfaces (owner redesign, 2026-12-01).
+  try {
+    const d = await fetchJson(`${API}/ccGetShelfDrops`);
+    const drops = d.drops || [];
+    if (drops.length) {
+      shelved = shelved.filter((s) => {
+        const hit = drops.find((x) => x.id === s.id && x.title === s.title);
+        if (hit) {
+          result.dropped.push({ id: s.id, title: s.title });
+          logLines.push(`CommonCents price check: DROPPED deal ${s.id} (${s.title}) — owner plain delete from admin (may be posted again if it resurfaces). (script)`);
+        }
+        return !hit;
+      });
+    }
+  } catch (e) {
+    result.notes.push(`Drop-list fetch failed (${String(e.message || e).slice(0, 120)}) — drop step skipped this run.`);
   }
 
   // 8. BD tally (records were really pulled, dry-run included)
