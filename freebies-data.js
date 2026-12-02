@@ -132,6 +132,7 @@
 // protection / network, not a 404 — kept). Dunkin' free coffee skipped
 // (code had to be entered Nov 30, so a reader finding it now can't
 // get it). Next expiry is Smoothie King Dec 1 (today).
+// Removed 2026-12-02 (morning batch): Smoothie King free peppermint smoothie — its expires date (2026-12-01) has passed. Same pass: all 10 remaining entries re-checked — Starbucks/Krispy Kreme/Baskin-Robbins/Lowe's/JCPenney/Michaels/PetSmart/Recreation.gov pages answer 200; Panera/Denny's answer 403 and Macy's rules link 403 to curl (bot protection, not a 404 — kept). No new freebies: both aggregator feeds failed to resolve this run (Hip2Save freebies feed empty, Hunt4Freebies 403).
 const freebies = [
     {
         id: 1,
@@ -228,18 +229,6 @@ const freebies = [
         expires: "2026-12-19",
         votes: { up: 0, down: 0 },
         howTo: "Just stop by a participating Michaels store on Saturday, December 5, 12 or 19 between 10 a.m. and noon — no registration needed. December 5 makes a sliding holiday card, December 12 paints wooden ornaments, and December 19 decorates cookies; supplies are included and kids should be there with a parent or guardian."
-    },
-    {
-        id: 10,
-        ts: 1763662942000,
-        title: "Free Vanilla Peppermint Smoothie At Smoothie King On December 1",
-        store: "Smoothie King",
-        image: "img/freebie-smoothieking-peppermint.jpg",
-        description: "Smoothie King is handing out a free 12-ounce Vanilla Peppermint D-Lite smoothie on Tuesday, December 1 — banana, vanilla frozen yogurt and peppermint, with 12 grams of protein — to Healthy Rewards members, no purchase needed.",
-        url: "https://www.smoothieking.com/rewards/",
-        expires: "2026-12-01",
-        votes: { up: 0, down: 0 },
-        howTo: "Download the Smoothie King app and join Healthy Rewards free before December 1, then stop by a participating Smoothie King on Tuesday, December 1 and claim your free 12 oz. Vanilla Peppermint D-Lite smoothie — new and existing members both qualify, while supplies last."
     },
     {
         id: 12,
