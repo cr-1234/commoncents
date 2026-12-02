@@ -433,7 +433,7 @@ function renderSubs() {
                 acts = '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-subact="posted" data-subid="' + esc(s.id) + '">Posted</button> ' +
                     '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-subact="passed" data-subid="' + esc(s.id) + '">Passed</button> ';
             }
-            acts += '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-subact="delete" data-subid="' + esc(s.id) + '">Delete</button>';
+            acts += '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete?" data-subact="delete" data-subid="' + esc(s.id) + '">Delete</button>';
             return '<tr><td>' + who + '</td>' +
                 '<td style="max-width:260px; word-break:break-all;">' + deal + '</td>' +
                 '<td>' + esc(s.priceSeen || '—') + '</td>' +
@@ -499,16 +499,17 @@ function renderSubs() {
         // arms the button ("Delete forever?"), a second tap within a
         // few seconds actually does it. Anything else resets it.
         function armConfirm(btn) {
+            if (!btn.getAttribute('data-orig')) btn.setAttribute('data-orig', btn.textContent);
             if (btn.getAttribute('data-armed') === '1') {
                 btn.removeAttribute('data-armed');
-                btn.textContent = 'Delete';
+                btn.textContent = btn.getAttribute('data-orig');
                 return true;
             }
             btn.setAttribute('data-armed', '1');
-            btn.textContent = 'Delete forever?';
+            btn.textContent = btn.getAttribute('data-confirm') || 'Are you sure?';
             setTimeout(function () {
                 btn.removeAttribute('data-armed');
-                btn.textContent = 'Delete';
+                btn.textContent = btn.getAttribute('data-orig');
             }, 10000);
             return false;
         }
@@ -576,7 +577,7 @@ function renderSubs() {
                 var purges = (res && res.purges) || [];
                 if (!purges.length) { box.innerHTML = '<p class="admin-note">The list is empty — nothing is banned from coming back.</p>'; return; }
                 box.innerHTML = purges.map(function (p) {
-                    return '<p style="margin:0.35rem 0;">' + esc(p.title) + ' <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-unpurge="' + p.id + '">Bring back</button></p>';
+                    return '<p style="margin:0.35rem 0;">' + esc(p.title) + ' <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Bring back?" data-unpurge="' + p.id + '">Bring back</button></p>';
                 }).join('');
             }).catch(function () { box.innerHTML = '<p class="admin-note">Could not load the list — hit Refresh.</p>'; });
         }
@@ -604,7 +605,7 @@ function renderMembers() {
                 '<td class="n">' + (m.ccVotes || 0) + '</td>' +
                 '<td class="n">' + (m.gbWishlist || 0) + '</td>' +
                 '<td class="n">' + (m.gbReminders || 0) + '</td>' +
-                '<td style="white-space:nowrap;">' + (String(m.email).toLowerCase() === OWNER_EMAIL ? '' : '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-memdel="' + esc(m.email).replace(/"/g, '&quot;') + '">Delete</button>') + '</td></tr>';
+                '<td style="white-space:nowrap;">' + (String(m.email).toLowerCase() === OWNER_EMAIL ? '' : '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete member?" data-memdel="' + esc(m.email).replace(/"/g, '&quot;') + '">Delete</button>') + '</td></tr>';
         }).join('');
             markSorted('memberRows', memberSort);
         }
@@ -661,7 +662,7 @@ function renderMembers() {
                 '<td class="n">' + r.total + '</td>' +
                 '<td class="n">' + r.today + '</td>' +
                 '<td>' + last + '</td>' +
-                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-shelfdrop="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete &amp; never bring back</button>' : '<span class="tag-live">Live</span>') + '</td></tr>';
+                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete deal?" data-shelfdrop="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete forever?" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete &amp; never bring back</button>' : '<span class="tag-live">Live</span>') + '</td></tr>';
         }).join('');
             markSorted('clickRows', dealSort);
         }
