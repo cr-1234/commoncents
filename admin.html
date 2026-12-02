@@ -116,7 +116,7 @@
 
             <div id="tab-deals">
             <h2 class="admin-h">Deal views &amp; clicks <button type="button" class="btn-refresh" id="adminRefresh">Refresh</button> <span class="admin-note" id="dashUpdated"></span></h2>
-            <p class="admin-note" style="margin-bottom:0.75rem;">Two different signals (counted since Nov 12, 2026 — views started a few hours after clicks): <strong>Views</strong> = someone opened the deal's window — pure interest; that's what decides whether a deal earns its place on the site. <strong>Clicks to Amazon</strong> = someone tapped "View Deal" / "Get This Deal" and went to the store — those are the ones that can turn into sales. Sorted by views at first — the deals at the bottom are the ones nobody's even opening. Click any column heading — Price, Views, Clicks, Status — to sort by it instead; click it again to flip the order. A shelved deal comes back on its own if its price returns — or you can remove it for good with its <strong>Delete</strong> button.</p>
+            <p class="admin-note" style="margin-bottom:0.75rem;">Two different signals (counted since Nov 12, 2026 — views started a few hours after clicks): <strong>Views</strong> = someone opened the deal's window — pure interest; that's what decides whether a deal earns its place on the site. <strong>Clicks to Amazon</strong> = someone tapped "View Deal" / "Get This Deal" and went to the store — those are the ones that can turn into sales. Sorted by views at first — the deals at the bottom are the ones nobody's even opening. Click any column heading — Price, Views, Clicks, Status — to sort by it instead; click it again to flip the order. A shelved deal comes back on its own if its price returns. Each shelved deal also has two delete buttons: <strong>Delete</strong> takes it off the shelf — it can still come back if it resurfaces — and <strong>Delete &amp; never bring back</strong> removes it for good.</p>
             <p class="admin-note" id="dealFilterNote" style="display:none; margin-bottom:0.5rem;"></p>
             <div style="overflow-x:auto;">
                 <table class="admin-table">
@@ -125,6 +125,9 @@
                 </table>
             </div>
             <p class="admin-note" id="dealMsg" style="margin-top:0.6rem;"></p>
+            <h3 class="admin-h" style="margin-top:1.6rem;">Deleted for good — the never-come-back list</h3>
+            <p class="admin-note" style="margin-bottom:0.6rem;">Deals you removed with <strong>Delete &amp; never bring back</strong> sit here. They can never be posted again, even if they show up on a deal site later. <strong>Bring back</strong> takes a deal off this list and makes it postable again — it starts fresh, because its saved clicks, views and comments were erased when it was deleted.</p>
+            <div id="purgeList"><p class="admin-note">Loading…</p></div>
             </div>
 
             <div id="tab-members" style="display:none;">
@@ -216,9 +219,18 @@
             if (armConfirm(b)) deleteMember(b.getAttribute('data-memdel'));
         });
         document.getElementById('clickRows').addEventListener('click', function (ev) {
-            var b = ev.target && ev.target.closest ? ev.target.closest('[data-shelfdel]') : null;
+            var t = ev.target && ev.target.closest ? ev.target : null;
+            if (!t || !t.closest) return;
+            var bd = t.closest('[data-shelfdrop]');
+            if (bd) { if (armConfirm(bd)) markShelfDrop(bd.getAttribute('data-shelfdrop'), bd.getAttribute('data-title'), bd); return; }
+            var b = t.closest('[data-shelfdel]');
             if (!b) return;
             if (armConfirm(b)) markShelfPurge(b.getAttribute('data-shelfdel'), b.getAttribute('data-title'), b);
+        });
+        document.getElementById('purgeList').addEventListener('click', function (ev) {
+            var b = ev.target && ev.target.closest ? ev.target.closest('[data-unpurge]') : null;
+            if (!b) return;
+            if (armConfirm(b)) removeShelfPurge(b.getAttribute('data-unpurge'));
         });
 
         auth.onAuthStateChanged(function (user) {
@@ -367,6 +379,7 @@
         }
 
         function loadDash() {
+            loadPurges();
             var live = (typeof deals !== 'undefined' ? deals : []).slice();
             document.getElementById('statLive').textContent = live.length;
 
@@ -534,11 +547,45 @@ function renderSubs() {
                     var sc = document.getElementById('statShelf');
                     var n = parseInt(sc.textContent, 10);
                     if (!isNaN(n) && n > 0) sc.textContent = n - 1;
-                    document.getElementById('dealMsg').textContent = '“' + title + '” is marked for permanent deletion — its saved clicks, views and comments are already erased, and the shelf record itself is removed on the next price check (within a few hours).';
+                    document.getElementById('dealMsg').textContent = '“' + title + '” is deleted for good — it is on the never-come-back list below and will never be posted again, even if it resurfaces. Its saved clicks, views and comments are already erased, and the shelf record itself is removed on the next price check (within a few hours).';
                 } else {
                     alert('That deal was not deleted — try again.');
                 }
             }).catch(function () { alert('That deal was not deleted — try again.'); });
+        }
+
+        function markShelfDrop(id, title, btn) {
+            ownerFetch('ccMarkShelfDrop', { id: id, title: title }).then(function (res) {
+                if (res && res.ok) {
+                    var tr = btn.closest ? btn.closest('tr') : null;
+                    if (tr) tr.remove();
+                    var sc = document.getElementById('statShelf');
+                    var n = parseInt(sc.textContent, 10);
+                    if (!isNaN(n) && n > 0) sc.textContent = n - 1;
+                    document.getElementById('dealMsg').textContent = '“' + title + '” will come off the shelf on the next price check (within a few hours), and its saved clicks, views and comments are erased now. It is NOT banned — if it shows up again as a deal, it can be posted again.';
+                } else {
+                    alert('That deal was not deleted — try again.');
+                }
+            }).catch(function () { alert('That deal was not deleted — try again.'); });
+        }
+
+        function loadPurges() {
+            var box = document.getElementById('purgeList');
+            if (!box) return;
+            fetch(FN + 'ccGetShelfPurges', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (res) {
+                var purges = (res && res.purges) || [];
+                if (!purges.length) { box.innerHTML = '<p class="admin-note">The list is empty — nothing is banned from coming back.</p>'; return; }
+                box.innerHTML = purges.map(function (p) {
+                    return '<p style="margin:0.35rem 0;">' + esc(p.title) + ' <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-unpurge="' + p.id + '">Bring back</button></p>';
+                }).join('');
+            }).catch(function () { box.innerHTML = '<p class="admin-note">Could not load the list — hit Refresh.</p>'; });
+        }
+
+        function removeShelfPurge(id) {
+            ownerFetch('ccRemoveShelfPurge', { id: id }).then(function (res) {
+                if (res && res.ok) loadPurges();
+                else alert('That deal is still on the list — try again.');
+            }).catch(function () { alert('That deal is still on the list — try again.'); });
         }
 
         function fmtDate(ms) {
@@ -614,7 +661,7 @@ function renderMembers() {
                 '<td class="n">' + r.total + '</td>' +
                 '<td class="n">' + r.today + '</td>' +
                 '<td>' + last + '</td>' +
-                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button>' : '<span class="tag-live">Live</span>') + '</td></tr>';
+                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-shelfdrop="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete &amp; never bring back</button>' : '<span class="tag-live">Live</span>') + '</td></tr>';
         }).join('');
             markSorted('clickRows', dealSort);
         }
