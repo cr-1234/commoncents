@@ -2714,5 +2714,28 @@
   "shelvedAt": "2026-12-01",
   "shelvedReason": "Coupon gone — no coupon on the page and live base price $79.99 is at or above the $79.99 list price",
   "lastSeenPrice": 79.99
+ },
+ {
+  "id": 1164,
+  "title": "medicube Kojic Brightening Essentials Starter Kit For $12.90 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 12.9,
+  "originalPrice": 21.9,
+  "discount": 41,
+  "image": "https://m.media-amazon.com/images/I/71Dxukj2NPL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0H1C2BCYM?tag=commoncents0050-20",
+  "description": "A mini 4-step kojic-acid routine — cleansing foam, resurfacing toner, niacinamide serum, and eye gel serum — sized for trying the line or tossing in a travel bag. At $12.90 it's 41% off the $21.90 list.",
+  "dealNote": "Opt for Subscribe & Save at checkout and it drops to about $12.25.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795933024052,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-01",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
