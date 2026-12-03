@@ -2856,5 +2856,27 @@
   "shelvedAt": "2026-12-03",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1197,
+  "title": "GreenPan Dover Healthy Ceramic Nonstick 12-Piece Cookware Set For $85.19 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 85.19,
+  "originalPrice": 199.99,
+  "discount": 57,
+  "image": "https://m.media-amazon.com/images/I/71z-oSyZcIL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DFWLLZ5Y?tag=commoncents0050-20",
+  "description": "A 12-piece ceramic nonstick set — fry pans, saucepans, a sauté pan, a stockpot, and utensils — PFAS-free with stay-cool handles and tempered glass lids. Half off the $199.99 list at $99.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796232727430,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-03",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
