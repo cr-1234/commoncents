@@ -2833,5 +2833,28 @@
   "shelvedAt": "2026-12-03",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 123
+ },
+ {
+  "id": 1183,
+  "title": "ChapStick Santa's Snacks Holiday Lip Balm 4-Pack Gift Set For $4 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 4,
+  "originalPrice": 6.99,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/817dXG1WPOL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HGGBL4ZQ?tag=commoncents0050-20",
+  "description": "Four holiday lip balms — Candy Cane, Gingerbread Cookie, Holiday Nog and Hot Chocolate — in a sweater-shaped gift pack. At $4 after the clip coupon, it's 43% off the $6.99 list and ready for a stocking.",
+  "dealNote": "Clip the $0.97 coupon on the Amazon product page to get this price — without the coupon, it's $4.97. Subscribe & Save takes another 5% off at checkout.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796124088524,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-03",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
