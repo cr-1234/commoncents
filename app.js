@@ -1544,12 +1544,19 @@ function handleVote(e, deal, type) {
         btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
     }
     saveMyVotes();
-    const upBtn = container.querySelector('.upvote-btn');
-    const downBtn = container.querySelector('.downvote-btn');
-    upBtn.classList.toggle('active', myVotes[deal.id] === 'up');
-    downBtn.classList.toggle('active', myVotes[deal.id] === 'down');
-    upBtn.querySelector('span').textContent = voteCount(deal, 'up');
-    downBtn.querySelector('span').textContent = voteCount(deal, 'down');
+    // Sync EVERY vote container for this deal, not just the one that was
+    // tapped: the feed card and the open deal window each render their own
+    // thumbs, and a vote cast inside the window must show on the card
+    // immediately — not only after a page refresh (owner report, 2026-12-02).
+    document.querySelectorAll(`.upvote-btn[data-id="${deal.id}"]`).forEach(upBtn => {
+        const box = upBtn.closest('.vote-container');
+        const downBtn = box ? box.querySelector('.downvote-btn') : null;
+        if (!downBtn) return;
+        upBtn.classList.toggle('active', myVotes[deal.id] === 'up');
+        downBtn.classList.toggle('active', myVotes[deal.id] === 'down');
+        upBtn.querySelector('span').textContent = voteCount(deal, 'up');
+        downBtn.querySelector('span').textContent = voteCount(deal, 'down');
+    });
 }
 
 // The freebie twin of handleVote: identical flip-my-vote behaviour,
@@ -1573,12 +1580,17 @@ function handleFreebieVote(e, f, type) {
         btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
     }
     saveMyVotes();
-    const upBtn = container.querySelector('.upvote-btn');
-    const downBtn = container.querySelector('.downvote-btn');
-    upBtn.classList.toggle('active', myVotes[key] === 'up');
-    downBtn.classList.toggle('active', myVotes[key] === 'down');
-    upBtn.querySelector('span').textContent = freebieVoteCount(f, 'up');
-    downBtn.querySelector('span').textContent = freebieVoteCount(f, 'down');
+    // Same cross-container sync as deals: the freebie card and the freebie
+    // window each render their own thumbs and must stay in step.
+    document.querySelectorAll(`.upvote-btn[data-fid="${f.id}"]`).forEach(upBtn => {
+        const box = upBtn.closest('.vote-container');
+        const downBtn = box ? box.querySelector('.downvote-btn') : null;
+        if (!downBtn) return;
+        upBtn.classList.toggle('active', myVotes[key] === 'up');
+        downBtn.classList.toggle('active', myVotes[key] === 'down');
+        upBtn.querySelector('span').textContent = freebieVoteCount(f, 'up');
+        downBtn.querySelector('span').textContent = freebieVoteCount(f, 'down');
+    });
 }
 
 
@@ -2078,11 +2090,11 @@ function openModal(deal) {
         ${!deal.code && deal.bonusCode ? `<div class="code-warning-box"><strong>⚠ Heads up:</strong> the price above doesn't need a code. The bonus code below takes extra off — but promo codes change all the time and can stop working at any moment.</div>` : ''}
         ${!deal.code && deal.bonusCode ? `<div class="deal-code" role="button" tabindex="0" title="Tap to copy the code"><span class="code-clip-icon">✂</span><span class="code-main">Bonus code <strong>${deal.bonusCode}</strong></span><span class="code-action">TAP TO COPY</span></div><p class="code-helper">Copy the code, then tap Get This Deal and paste it at checkout for the extra discount.</p>` : ''}
         <div class="vote-container" style="margin-bottom:0.25rem;">
-            <button class="vote-btn upvote-btn ${myVotes[deal.id] === 'up' ? 'active' : ''}">
+            <button class="vote-btn upvote-btn ${myVotes[deal.id] === 'up' ? 'active' : ''}" data-id="${deal.id}">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
             <span>${voteCount(deal, 'up')}</span>
             </button>
-            <button class="vote-btn downvote-btn ${myVotes[deal.id] === 'down' ? 'active' : ''}">
+            <button class="vote-btn downvote-btn ${myVotes[deal.id] === 'down' ? 'active' : ''}" data-id="${deal.id}">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1 2.33 2H17"></path></svg>
             <span>${voteCount(deal, 'down')}</span>
             </button>
