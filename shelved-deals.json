@@ -2788,5 +2788,50 @@
   "shelvedAt": "2026-12-02",
   "shelvedReason": "Coupon gone — no coupon on the page and live base price $7.29 is at or above the $7.29 list price",
   "lastSeenPrice": 7.29
+ },
+ {
+  "id": 1111,
+  "title": "Physician’s Choice Fiber Gummies 60-Count For $8.53 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 8.53,
+  "originalPrice": 19.97,
+  "discount": 57,
+  "image": "https://m.media-amazon.com/images/I/711Nc7qrX+L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FYZ9QQ9Z?tag=commoncents0050-20",
+  "description": "Raspberry-lemon fiber gummies with 5g of prebiotic fiber per serving — a tasty way to hit your daily fiber without the sugar. Subscribe & Save drops the price to $7.68.",
+  "dealNote": "Subscribe & Save brings it to $7.68 or less at checkout.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795476330876,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-03",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 8.53
+ },
+ {
+  "id": 1118,
+  "title": "DEWALT 20V MAX XR Cordless Brushless Jig Saw (Tool Only) For $123 From Amazon",
+  "category": "tools",
+  "fc": "Tools",
+  "price": 123,
+  "originalPrice": 239,
+  "discount": 49,
+  "image": "https://m.media-amazon.com/images/I/61cIUPtEqDL._AC_SL1000_.jpg",
+  "url": "https://www.amazon.com/dp/B07JPFHQKG?tag=commoncents0050-20",
+  "description": "A brushless 20V MAX jig saw with 3,200 strokes a minute, four-position orbital action, and an LED work light. Half off its $239 list — bare tool, so it pairs with the 20V MAX batteries you already own.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795476330876,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-03",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 123
  }
 ]
