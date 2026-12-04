@@ -2903,5 +2903,27 @@
   "shelvedAt": "2026-12-03",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1207,
+  "title": "Ninja HyperHeat 9-in-1 Pressure Cooker 6.5-Qt (Blue Macaron) For $119.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 119.99,
+  "originalPrice": 169.99,
+  "discount": 29,
+  "image": "https://m.media-amazon.com/images/I/71aF3mMZZ7L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FJ9YL548?tag=commoncents0050-20",
+  "description": "A 6.5-quart, 9-in-1 multi-cooker that pressure cooks, slow cooks, sears, sous vides and more — up to twice as fast as slow cooking, with a serve-from-the-pot insert. At $119.99 it's 29% off the $169.99 list, its lowest price yet.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796319060822,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-12-03",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
