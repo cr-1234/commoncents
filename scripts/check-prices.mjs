@@ -76,9 +76,11 @@ const PROVIDER_TALLY_FILE = path.join(HIDDEN, 'provider-usage.json');
 const STRETCH_STATE_FILE = path.join(HIDDEN, 'coupon-stretch.json');
 const STRETCH_UNTIL = '2026-12-01';
 // Monthly caps for the free plans, set under the tested real volumes
-// (Decodo ~3,750, Apify ~3,000, Nimble ~2,500 checks/mo) so a provider
-// stops being assigned new deals before its plan actually runs dry.
-const PROVIDER_CAPS = { decodo: 3500, apify: 2800, nimble: 2300, scrapedo: 900, serpapi: 200, zenrows: 180 };
+// (Decodo ~3,750, Nimble ~2,500 checks/mo) so a provider stops being
+// assigned new deals before its plan actually runs dry. Apify ~900
+// (repriced Dec 2026: $4.99/1,000 results + $0.003/Actor Start against
+// the $5/mo free credit — owner approved the 2,800 -> 900 cut 2026-12-03).
+const PROVIDER_CAPS = { decodo: 3500, apify: 900, nimble: 2300, scrapedo: 900, serpapi: 200, zenrows: 180 };
 const PROVIDER_NAMES = { decodo: 'Decodo', apify: 'Apify', nimble: 'Nimble', scrapedo: 'Scrape.do', serpapi: 'SerpApi', zenrows: 'ZenRows' };
 // Round-robin tier for regular deals, then the reserve tier in order.
 const ROTATION = ['decodo', 'apify', 'nimble', 'scrapedo'];
