@@ -3120,5 +3120,79 @@
   "shelvedAt": "2026-12-04",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1202,
+  "title": "Apple iPad Pro 13″ M5 256GB Wi-Fi With Ultra Retina XDR Display For $1,149 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 1084.05,
+  "originalPrice": 1499,
+  "discount": 28,
+  "image": "https://m.media-amazon.com/images/I/71W1m-Bj9sL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FWD1MS82?tag=commoncents0050-20",
+  "description": "Apple's 13-inch iPad Pro with the M5 chip, Ultra Retina XDR display and 256GB of storage — the fastest iPad ever, at its lowest price ever. At $1,149 it's 28% off the $1,499 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297432134,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/713m9wwWtHL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71EmofT75mL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-05",
+  "shelvedReason": "Price rose to $1339.99 — only about 11% off the $1499 list (posted $1084.05)",
+  "lastSeenPrice": 1339.99
+ },
+ {
+  "id": 1211,
+  "title": "Ring Battery Doorbell 2K (Newest Model) For $39.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 39.99,
+  "originalPrice": 99.99,
+  "discount": 60,
+  "image": "https://m.media-amazon.com/images/I/616Leg1GwuL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FHJ7TKZM?tag=commoncents0050-20",
+  "description": "Ring's newest battery doorbell with sharp 2K video, motion detection and two-way talk — no wiring needed. At $39.99 it's 60% off the $99.99 list, back to its Black Friday price.",
+  "dealNote": "Add a Ring Window & Door Sensor for $5 at checkout.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796384056364,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-05",
+  "shelvedReason": "Price rose to $99.99 from $39.99 with no list price — jump over 25%",
+  "lastSeenPrice": 99.99
+ },
+ {
+  "id": 1135,
+  "title": "Apple iPad mini (A20 Pro) With OLED Display For $599 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 599,
+  "originalPrice": 699,
+  "discount": 14,
+  "image": "https://m.media-amazon.com/images/I/7150sJxvTBL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HPC1JLCQ?tag=commoncents0050-20",
+  "description": "Apple's brand-new iPad mini with an 8.5-inch OLED display and the A20 Pro chip, $100 off its $699 list at $599. The Midnight model is still in stock, but the Starlight colorway already sold out.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796406815912,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71v1Yv7YJiL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-05",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
