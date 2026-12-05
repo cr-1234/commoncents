@@ -3044,5 +3044,81 @@
   "shelvedAt": "2026-12-04",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 15.01
+ },
+ {
+  "id": 1136,
+  "title": "Apple M5 MacBook Air 13-Inch 16GB/1TB For $1,299 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 1199.99,
+  "originalPrice": 1599,
+  "discount": 25,
+  "image": "https://m.media-amazon.com/images/I/71pkfQGcMKL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GR1FSY63?tag=commoncents0050-20",
+  "description": "The latest 13-inch MacBook Air with the M5 chip, 16GB of memory, and a 1TB drive for $1,299 — $300 off its $1,599 list. The best price on this configuration in nearly six months.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795642332964,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61vTpa27UiL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-04",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1190,
+  "title": "Apple 2026 MacBook Air 13-Inch M5 16GB/1TB For $1,199.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 1199.99,
+  "originalPrice": 1599,
+  "discount": 25,
+  "image": "https://m.media-amazon.com/images/I/71pkfQGcMKL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GR1FSY63?tag=commoncents0050-20",
+  "description": "Apple's newest 13-inch Air with the M5 chip, 16GB of memory and a 1TB drive — the thin-and-light that handles real work and still lasts all day on a charge. At $1,199.99 it's $400 off the $1,599 list, the Black Friday price, still live.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796211016014,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61vTpa27UiL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-04",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1214,
+  "title": "Yankee Candle Autumn Leaves Scented Candle, 20-Oz Large Tumbler For $13.30 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 13.3,
+  "originalPrice": 34.99,
+  "discount": 62,
+  "image": "https://m.media-amazon.com/images/I/715hTr-G2+L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B09BZYYTKP?tag=commoncents0050-20",
+  "description": "A big 20-ounce Yankee Candle tumbler in Autumn Leaves — a warm fall scent of spiced apple and maple. At $13.30 it's 62% off the $34.99 list.",
+  "dealNote": "Subscribe & Save price — $14.00 without it.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796384056364,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81hVQJ3qJ5L._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-04",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
