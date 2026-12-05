@@ -3194,5 +3194,59 @@
   "shelvedAt": "2026-12-05",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1179,
+  "title": "Dyson Ball Animal 2 Plus Corded Vacuum For $279.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 279.99,
+  "originalPrice": 449.99,
+  "discount": 38,
+  "image": "https://m.media-amazon.com/images/I/61P80+rUiXL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GTBQQ9YK?tag=commoncents0050-20",
+  "description": "Dyson's corded Ball Animal 2 brings serious pet-hair suction to carpets and hard floors, with a self-adjusting cleaner head and a whole set of tools. At $279.99 it's 38% off the $449.99 list.",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/7174V9AJ6+L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71d1HXtPxRL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81DXdM0LO2L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81uhhYiN3NL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71viuX8J+qL._AC_SL1500_.jpg"
+  ],
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796038124459,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-05",
+  "shelvedReason": "Price rose to $426 — only about 5% off the $449.99 list (posted $279.99)",
+  "lastSeenPrice": 426
+ },
+ {
+  "id": 1210,
+  "title": "Apple AirPods 5 Wireless Earbuds With Active Noise Cancellation For $99.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 99.99,
+  "originalPrice": 129,
+  "discount": 22,
+  "image": "https://m.media-amazon.com/images/I/618C8GA55KL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJB69GJL?tag=commoncents0050-20",
+  "description": "Apple's newest entry earbuds with active noise cancellation, Adaptive Audio and Live Translation, in the ultra-compact USB-C case. At $99.99 it's the lowest price yet, 22% off the $129 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796384056364,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/617I3Pv+AIL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-05",
+  "shelvedReason": "Price rose to $129 from $99.99 with no list price — jump over 25%",
+  "lastSeenPrice": 129
  }
 ]
