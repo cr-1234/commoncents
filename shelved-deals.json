@@ -3427,5 +3427,30 @@
   "shelvedAt": "2026-12-06",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 80.99
+ },
+ {
+  "id": 1220,
+  "title": "Rayman: 30th Anniversary Edition (PS5) For $19.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 19.99,
+  "originalPrice": 29.99,
+  "discount": 33,
+  "image": "https://m.media-amazon.com/images/I/81GmaIHhaFL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GNC9T5KX?tag=commoncents0050-20",
+  "description": "Five versions of the 1995 original plus 120 bonus levels, a reimagined soundtrack, and a 50-minute documentary — with a sticker sheet, postcards, and reversible cover in the box. At $19.99 it's a third off the $29.99 list for the PS5 physical edition.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796471454754,
+  "source": "bensbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81kc9Xma0rL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-06",
+  "shelvedReason": "Price rose to $29.90 — only about 0% off the $29.99 list (posted $19.99)",
+  "lastSeenPrice": 29.9
  }
 ]
