@@ -3599,5 +3599,27 @@
   "shelvedAt": "2026-12-07",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 7.89
+ },
+ {
+  "id": 1232,
+  "title": "LEGO Star Wars SMART Play Mos Eisley Cantina Set For $55.24 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 55.24,
+  "originalPrice": 79.99,
+  "discount": 31,
+  "image": "https://m.media-amazon.com/images/I/81HKRzHXcCL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FMYX7GPG?tag=commoncents0050-20",
+  "description": "Build the Mos Eisley Cantina with 666 pieces, two SMART minifigures that talk and react, and a dewback to ride to the bar. At $55.24 it’s 31% off the $79.99 list — a solid price for a set this size.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796644406876,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
