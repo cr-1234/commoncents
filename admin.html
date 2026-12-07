@@ -82,6 +82,7 @@
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViews">–</div><div class="lbl">Total deal views</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div></div>
+                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTodayBots">–</div><div class="lbl">Visits today — incl. bots</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statMemberToday">–</div><div class="lbl">Visits today — members</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statGuestToday">–</div><div class="lbl">Visits today — not signed in</div></div>
@@ -723,6 +724,7 @@ function renderMembers() {
                     week += days[fmt.format(new Date(Date.now() - i * 86400000))] || 0;
                 }
                 document.getElementById('statVisitsToday').textContent = days[todayEt()] || 0;
+                document.getElementById('statVisitsTodayBots').textContent = (days[todayEt()] || 0) + ((v.botDays && v.botDays[todayEt()]) || 0);
                 document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
                 document.getElementById('statVisitsWeek').textContent = week;
                 var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
