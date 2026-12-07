@@ -60,6 +60,7 @@
         <div class="admin-head">
             <h1>CommonCents Admin</h1>
             <div style="display:flex; gap:0.5rem;">
+                <button type="button" class="btn-refresh" id="adminRefresh" style="margin-left:0;">Refresh</button>
                 <a class="btn" href="index.html" style="text-decoration:none;">Go to site</a>
                 <button type="button" class="btn" id="adminSignOut" style="display:none;">Sign out</button>
             </div>
@@ -116,7 +117,7 @@
             </div>
 
             <div id="tab-deals">
-            <h2 class="admin-h">Deal views &amp; clicks <button type="button" class="btn-refresh" id="adminRefresh">Refresh</button> <span class="admin-note" id="dashUpdated"></span></h2>
+            <h2 class="admin-h">Deal views &amp; clicks <span class="admin-note" id="dashUpdated"></span></h2>
             <p class="admin-note" style="margin-bottom:0.75rem;">Two different signals (counted since Nov 12, 2026 — views started a few hours after clicks): <strong>Views</strong> = someone opened the deal's window — pure interest; that's what decides whether a deal earns its place on the site. <strong>Clicks to Amazon</strong> = someone tapped "View Deal" / "Get This Deal" and went to the store — those are the ones that can turn into sales. Sorted by views at first — the deals at the bottom are the ones nobody's even opening. Click any column heading — Price, Views, Clicks, Status — to sort by it instead; click it again to flip the order. A shelved deal comes back on its own if its price returns. Each shelved deal also has two delete buttons: <strong>Delete</strong> takes it off the shelf — it can still come back if it resurfaces — and <strong>Delete &amp; never bring back</strong> removes it for good.</p>
             <p class="admin-note" id="dealFilterNote" style="display:none; margin-bottom:0.5rem;"></p>
             <div style="overflow-x:auto;">
