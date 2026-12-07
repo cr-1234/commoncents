@@ -3599,5 +3599,52 @@
   "shelvedAt": "2026-12-07",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1200,
+  "title": "Shark VACMOP Cordless Hard Floor Vacuum And Spray Mop Set For $59.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 59.99,
+  "originalPrice": 99.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/71OdExAb8gL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B084BS1J9K?tag=commoncents0050-20",
+  "description": "A cordless vacuum and spray mop in one — it sucks up dry debris, then spray-mops the mess, all in a disposable pad you toss without touching it. At $59.99 it's 40% off the $99.99 list, the lowest price in two years.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297434134,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81JF-NRnS1L._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Price rose to $99 — only about 1% off the $99.99 list (posted $59.99)",
+  "lastSeenPrice": 99
+ },
+ {
+  "id": 1229,
+  "title": "Dyson V9 Motorbar Cordless Vacuum For $242.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 242.99,
+  "originalPrice": 599.99,
+  "discount": 60,
+  "image": "https://m.media-amazon.com/images/I/515niTkdgGL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HGNPTSMT?tag=commoncents0050-20",
+  "description": "Dyson’s newest cordless stick vacuum — 33% lighter than the V15, with up to 40 minutes of fade-free suction, a Motorbar head that de-tangles hair as it cleans, and whole-machine filtration. At $242.99 it’s the lowest price ever from Amazon, $357 under its $599.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796588565371,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
