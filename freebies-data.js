@@ -243,18 +243,6 @@ const freebies = [
         howTo: "Just show up at a participating PetSmart store on Saturday, December 12 or Sunday, December 13, 2026, between 2 and 5 p.m. local time. You will get a numbered ticket at check-in, then listen for your pet's name to be called when Santa is ready. Pets must follow PetSmart's in-store pet policy."
     },
     {
-        id: 14,
-        ts: 1795951986053,
-        title: "Free $10 Macy's Gift Card In The Red Envelope Scavenger Hunt",
-        store: "Macy's",
-        image: "img/freebie-macys-giftcard.jpg",
-        description: "Macy's is hiding red envelopes around its stores on December 5 and 6 — find one, take it to the Celebration Station, and walk out with a free $10 gift card. No purchase needed, one per person, while each store's envelopes last.",
-        url: "https://www.creator.anchor.store/a/Y4w7XklwAo",
-        expires: "2026-12-06",
-        votes: { up: 0, down: 0 },
-        howTo: "Visit a participating Macy's store on Saturday, December 5 or Sunday, December 6, 2026, find a red Magical Weekends envelope hidden in the store, and bring it to the Celebration Station to claim your $10 gift card. Check the official rules first to confirm your store is participating — envelopes are limited per store."
-    },
-    {
         id: 15,
         ts: 1796124209338,
         title: "Free Christmas Tree Permit For Fourth Graders With An Every Kid Outdoors Pass",
@@ -265,5 +253,17 @@ const freebies = [
         expires: "2026-12-25",
         votes: { up: 0, down: 0 },
         howTo: "First get your child's free Every Kid Outdoors pass at everykidoutdoors.gov — every fourth grader qualifies, and it covers the whole family. Then go to Recreation.gov, find the Christmas tree permit for a participating national forest near you, and check the box that you have an Every Kid Outdoors pass, entering the pass or voucher number. The permit itself is free; a $2.50 reservation fee applies when claiming online, and there is no fee if you claim it in person at a Forest Service office. Print the permit and bring it with you when you cut your tree."
+    },
+    {
+        id: 16,
+        ts: 1796644406876,
+        title: "Free 3 Months Of SiriusXM Platinum (Car + App)",
+        store: "SiriusXM",
+        image: "img/freebie-siriusxm.jpg",
+        description: "New subscribers get three free months of SiriusXM Platinum — ad-free music, live sports play-by-play, talk, comedy, news and podcasts, in the car and on the app. No credit card is needed to start, and the trial simply stops when the three months are up unless you decide to buy a plan.",
+        url: "https://www.siriusxm.com/offers/sxm-try-sports",
+        expires: null,
+        votes: { up: 0, down: 0 },
+        howTo: "Go to the SiriusXM offers page and start the Platinum trial on a qualifying inactive radio — no credit card is required. The trial ends automatically after three months unless you choose to buy a plan, so there is nothing to cancel."
     }
 ];
