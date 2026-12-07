@@ -3452,5 +3452,152 @@
   "shelvedAt": "2026-12-06",
   "shelvedReason": "Price rose to $29.90 — only about 0% off the $29.99 list (posted $19.99)",
   "lastSeenPrice": 29.9
+ },
+ {
+  "id": 1152,
+  "title": "Hanes Men's EcoSmart Full-Zip Hoodie (Various Colors) For $13 From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 13,
+  "originalPrice": 28,
+  "discount": 54,
+  "image": "https://m.media-amazon.com/images/I/7196SkjkWqL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B07YP5KGKG?tag=commoncents0050-20",
+  "description": "The everyday full-zip hoodie in soft EcoSmart fleece — kangaroo pocket, drawstring hood, and a fit that layers over anything. A shade under $11 in a bunch of colors and sizes.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795803895649,
+  "source": "slickdeals",
+  "aud": "men",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71+WfDGZYKL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61H0ltlsslL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81sFx-myPXL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 13
+ },
+ {
+  "id": 1155,
+  "title": "CeraVe Skin Renewing Night Cream With Peptides & Niacinamide 1.7oz For $15.44 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 15.44,
+  "originalPrice": 21.99,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/51iSKxoJt+L._SL1080_.jpg",
+  "url": "https://www.amazon.com/dp/B00SNPCSUY?tag=commoncents0050-20",
+  "description": "A dermatologist-developed night cream with peptides, niacinamide and three ceramides that works while you sleep — a little jar that punches well above its price. Half off its $21.99 list at $10.84.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795810329749,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 15.44
+ },
+ {
+  "id": 1157,
+  "title": "Blue Buffalo Health Bars Pumpkin & Cinnamon Dog Biscuits 16-Oz Bag For $3.49 From Amazon",
+  "category": "pets",
+  "fc": "Pets",
+  "price": 3.49,
+  "originalPrice": 4.98,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/814imhI+jML._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B003P9XG68?tag=commoncents0050-20",
+  "description": "Oven-baked pumpkin and cinnamon biscuits dogs get excited about, in a resealable 16-ounce bag. Clip the $1.49 coupon and one bag is $3.49 — half the $4.98 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795866711383,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/51HcpSDHTbL._AC_.jpg",
+   "https://m.media-amazon.com/images/I/51X24tBxCSL._AC_.jpg"
+  ],
+  "dealNote": "Clip the $1.49 coupon on the Amazon product page to get this price — without the coupon, it's $4.98.",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 3.49
+ },
+ {
+  "id": 1158,
+  "title": "Fairlife Core Power 26g Protein Milk Shakes 12-Pack For $25.13 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 25.13,
+  "originalPrice": 41.88,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/81KZXt0rGoL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B07LD7B766?tag=commoncents0050-20",
+  "description": "A dozen 14-ounce Core Power shakes with 26 grams of protein each — grab-and-go fuel for workouts, busy mornings, and lunchboxes. Clip the 40% coupon and the 12-pack is $25.13, down from $41.88.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795866711383,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Clip the 40% off coupon on the Amazon product page to get this price — without the coupon, it's $41.88. Opt for Subscribe & Save at checkout for a further 5-15% off.",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 25.13
+ },
+ {
+  "id": 1165,
+  "title": "LEGO Christmas Table Decoration 40743 For $24.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 24.99,
+  "originalPrice": 39.99,
+  "discount": 38,
+  "image": "https://m.media-amazon.com/images/I/81Qh++ychUL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DRW88QG9?tag=commoncents0050-20",
+  "description": "A 433-piece Christmas centerpiece build — a red candle ringed with green foliage, red berries, gold snowflakes and a bow. At $24.99 it's 38% off the $39.99 list, and it doubles as table decor once built.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795965899315,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81zO4hAYejL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 24.99
+ },
+ {
+  "id": 1123,
+  "title": "Ruffles Original Potato Chips 40-Pack For $7.89 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 7.89,
+  "originalPrice": 19.98,
+  "discount": 61,
+  "image": "https://m.media-amazon.com/images/I/71WtxFMhfCL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B074N8ZYLX?tag=commoncents0050-20",
+  "description": "Forty single-serve bags of the ridged original — the chip that actually holds up to dip. At $7.89 after the coupon, that's about 20 cents a bag for lunchboxes and game day.",
+  "dealNote": "Clip the 30% coupon on the Amazon product page to get this price — without the coupon, it's $11.27. Subscribe & Save takes it lower still.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795642332964,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 7.89
  }
 ]
