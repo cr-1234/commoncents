@@ -3866,5 +3866,57 @@
   "shelvedAt": "2026-12-08",
   "shelvedReason": "Price rose to $29.99 from $23.99 with no list price — jump over 25%",
   "lastSeenPrice": 29.99
+ },
+ {
+  "id": 1240,
+  "title": "Café Bustelo Espresso Ground Coffee 12-Pack 10-Oz Bricks For $33.50 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 33.5,
+  "originalPrice": 59.6,
+  "discount": 44,
+  "image": "https://m.media-amazon.com/images/I/81mD8NcXpCL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CGVS8BTH?tag=commoncents0050-20",
+  "description": "Twelve 10-ounce bricks of Café Bustelo’s dark roast espresso ground coffee — the bold Latin-style brew that stands up to milk and sugar, brick by brick. At $33.50 with the clipped coupon, it’s 44% off the $59.60 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796730769833,
+  "source": "bensbargains",
+  "aud": "all",
+  "dealNote": "Clip the 20% coupon ($8.38 off) on the Amazon product page to get this price — without the coupon, it’s $41.88. Subscribe & Save takes another 5% off at checkout.",
+  "shelvedAt": "2026-12-08",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1244,
+  "title": "Assassin’s Creed Black Flag Resynced (PS5) For $29.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 29.99,
+  "originalPrice": 59.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/81tL1fXfG6L._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GY5YZC4P?tag=commoncents0050-20",
+  "description": "The rebuilt pirate epic — sail the Caribbean as Edward Kenway with overhauled combat, stealth and naval battles, plus new story content. At $29.99 it’s half off the $59.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796730769833,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81-gqu1ThTL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/91KaknviNWL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/816WOkb4gNL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81xWhwGQiwL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81Z4Zkh8nlL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-08",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
