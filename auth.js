@@ -134,6 +134,40 @@
     // across devices. While muted the server creates nothing, and
     // here the badge stays off and the menu shows the quiet off state.
     var notesMuted = false;
+    // Deal alerts (2026-12-08): the member's alert choices, loaded
+    // from ccGetProfile and saved through ccSaveAlertPrefs. Defaults
+    // are all-off until the member turns something on.
+    var alertPrefs = { emailMode: 'off', glitch: false, priceDrops: false };
+    function paintAlertPrefs() {
+        var mode = document.getElementById('alertEmailMode');
+        if (mode) mode.value = alertPrefs.emailMode;
+        var glitch = document.getElementById('alertGlitch');
+        if (glitch) glitch.checked = !!alertPrefs.glitch;
+        var drops = document.getElementById('alertDrops');
+        if (drops) drops.checked = !!alertPrefs.priceDrops;
+    }
+    function saveAlertPrefs() {
+        if (!currentUser) return;
+        var mode = document.getElementById('alertEmailMode');
+        var glitch = document.getElementById('alertGlitch');
+        var drops = document.getElementById('alertDrops');
+        alertPrefs = {
+            emailMode: mode ? mode.value : 'off',
+            glitch: !!(glitch && glitch.checked),
+            priceDrops: !!(drops && drops.checked)
+        };
+        var msg = document.getElementById('alertPrefsMsg');
+        currentUser.getIdToken().then(function (token) {
+            return postFn('ccSaveAlertPrefs', alertPrefs, token);
+        }).then(function (res) {
+            if (msg) {
+                msg.style.display = '';
+                msg.textContent = (res && res.ok) ? 'Deal alerts saved.' : 'Could not save — try again.';
+            }
+        }).catch(function () {
+            if (msg) { msg.style.display = ''; msg.textContent = 'Could not save — try again.'; }
+        });
+    }
     function escNote(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -208,6 +242,12 @@
             var site = n.site === 'gb' ? 'Gifting Butler' : 'CommonCents';
             var what = n.type === 'reply'
                 ? '<strong>' + escNote(n.fromName || 'Someone') + '</strong> replied to your comment'
+                : n.type === 'price_drop'
+                ? '<strong>Price drop on a saved deal</strong>'
+                : n.type === 'glitch'
+                ? '<strong>Glitch-level deal</strong>'
+                : n.type === 'deal_alert'
+                ? '<strong>New deal in your picks</strong>'
                 : '<strong>Your submission is live</strong>';
             var txt = n.text ? ' <span class="an-text">&ldquo;' + escNote(n.text) + '&rdquo;</span>' : '';
             var when = n.ts ? ' <span class="an-when">&middot; ' + noteWhen(n.ts) + '</span>' : '';
@@ -425,6 +465,14 @@
         }).then(function (res) {
             if (!res || res.error) return;
             profileUsername = typeof res.username === 'string' ? res.username : '';
+            if (res.alerts && typeof res.alerts === 'object') {
+                alertPrefs = {
+                    emailMode: ['off', 'instant', 'daily'].indexOf(res.alerts.emailMode) !== -1 ? res.alerts.emailMode : 'off',
+                    glitch: res.alerts.glitch === true,
+                    priceDrops: res.alerts.priceDrops === true
+                };
+                paintAlertPrefs();
+            }
             // Submitter rewards (engagement plan B): this week's
             // submission bonus from the profile, painted into the
             // giveaway modal by app.js when it's positive.
@@ -631,6 +679,12 @@
     }
 
     function wireUi() {
+        // Deal alerts controls (2026-12-08): any change saves at once.
+        ['alertEmailMode', 'alertGlitch', 'alertDrops'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.addEventListener('change', saveAlertPrefs);
+        });
+        paintAlertPrefs();
         var modal = document.getElementById('authModal');
         var inBtn = document.getElementById('signInBtn');
         var closeBtn = document.getElementById('authClose');

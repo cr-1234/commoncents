@@ -1294,6 +1294,10 @@ body.dark-mode .amazon-browse-btn { color: #000; }
 }
 .picker-x:hover { background: #E1D1F8; }
 .auth-menu-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.35rem; }
+.auth-menu-alerts { border-top: 1px solid var(--border, #e5e7eb); margin-top: 0.6rem; padding-top: 0.7rem; }
+.auth-menu-alert-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; padding: 0.3rem 0; cursor: pointer; }
+.auth-menu-alert-row select { margin-left: auto; font: inherit; font-size: 0.85rem; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); color: inherit; }
+.auth-menu-alert-row input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: #5B2D8E; flex: none; }
 .auth-menu input {
     width: 100%; box-sizing: border-box; padding: 0.55rem 0.9rem; border-radius: 999px;
     border: 1px solid var(--border-color); background: var(--bg-card);

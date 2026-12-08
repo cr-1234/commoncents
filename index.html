@@ -151,6 +151,19 @@
                         <button type="button" class="auth-menu-cancel" id="authMenuNameCancel">Cancel</button>
                         <p class="auth-menu-msg" id="authMenuNameMsg" style="display:none;"></p>
                     </div>
+                    <div class="auth-menu-alerts" id="authMenuAlerts">
+                        <p class="auth-menu-label">Deal alerts</p>
+                        <label class="auth-menu-alert-row" for="alertEmailMode"><span>Email me new deals in my feed picks</span>
+                            <select id="alertEmailMode">
+                                <option value="off">Off</option>
+                                <option value="instant">Right away</option>
+                                <option value="daily">One roundup a day (8 AM)</option>
+                            </select>
+                        </label>
+                        <label class="auth-menu-alert-row"><input type="checkbox" id="alertGlitch"> <span>Glitch alerts — email me instantly for ~70%+ off deals</span></label>
+                        <label class="auth-menu-alert-row"><input type="checkbox" id="alertDrops"> <span>Tell me when a deal I saved drops in price</span></label>
+                        <p class="auth-menu-msg" id="alertPrefsMsg" style="display:none;"></p>
+                    </div>
                     <p class="auth-menu-note" id="authMenuCurrent" style="display:none;"></p>
                     <div class="auth-menu-links">
                         <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuFeed"><span class="auth-menu-link-label">My feed picks</span><span class="auth-menu-link-count auth-menu-change-chip">Change</span></button>
