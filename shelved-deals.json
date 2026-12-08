@@ -3646,5 +3646,34 @@
   "shelvedAt": "2026-12-07",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1227,
+  "title": "Ticket To Ride Rails & Sails Board Game For $49.49 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 49.49,
+  "originalPrice": 89.99,
+  "discount": 45,
+  "image": "https://m.media-amazon.com/images/I/81VBtTD5tWL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B01IHOV8ME?tag=commoncents0050-20",
+  "description": "The world-tour edition of Ticket to Ride — claim train routes and sail ship lines across a double-sided world map, for 2 to 5 players ages 10 and up. At $49.49 it's 45% off the $89.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796559891532,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81fvv5erH7L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71mIdMOBSbL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71oI1xw15aL._AC_SL1123_.jpg",
+   "https://m.media-amazon.com/images/I/81W-eFfHAsL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61xl0l+Q8xL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-07",
+  "shelvedReason": "Price rose to $88.94 — only about 1% off the $89.99 list (posted $49.49)",
+  "lastSeenPrice": 88.94
  }
 ]
