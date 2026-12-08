@@ -397,6 +397,12 @@
         if (gw) gw.style.display = show ? '' : 'none';
         var sv = document.getElementById('authMenuSaved');
         if (sv) sv.style.display = show ? '' : 'none';
+        // The drawer's own Notifications row (mobileNotesRow) does
+        // this job in the drawer — the menu's row showing too put
+        // two "Notifications" rows in one drawer (owner's screen
+        // recording, 2026-12-08).
+        var nr = document.getElementById('authMenuNotesRow');
+        if (nr) nr.style.display = show ? '' : 'none';
     }
     function applyPhoneLayout() {
         if (phoneLayout) return;
