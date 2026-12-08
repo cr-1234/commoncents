@@ -134,6 +134,49 @@
     // across devices. While muted the server creates nothing, and
     // here the badge stays off and the menu shows the quiet off state.
     var notesMuted = false;
+    // Deal alerts (2026-12-08): the member's alert choices, loaded
+    // from ccGetProfile and saved through ccSaveAlertPrefs. Defaults
+    // are all-off until the member turns something on.
+    var alertPrefs = { emailMode: 'off', glitch: false, priceDrops: false };
+    // Only the saved-deal price-drop alert is offered (owner,
+    // 2026-12-08: the email-me-new-deals control and the glitch
+    // switch came out — the menu had too much going on). The other
+    // prefs keep whatever value they already hold; nothing in the
+    // UI changes them any more.
+    function paintAlertPrefs() {
+        var drops = document.getElementById('alertDrops');
+        if (drops) drops.checked = !!alertPrefs.priceDrops;
+    }
+    function saveAlertPrefs() {
+        if (!currentUser) return;
+        var drops = document.getElementById('alertDrops');
+        alertPrefs = {
+            emailMode: alertPrefs.emailMode,
+            glitch: alertPrefs.glitch,
+            priceDrops: !!(drops && drops.checked)
+        };
+        var msg = document.getElementById('alertPrefsMsg');
+        function showMsg(ok) {
+            if (msg) {
+                msg.style.display = '';
+                msg.textContent = ok ? 'Deal alerts saved.' : 'Could not save — try again.';
+            }
+        }
+        currentUser.getIdToken().then(function (token) {
+            return postFn('ccSaveAlertPrefs', alertPrefs, token).then(function (res) {
+                if (res && res.ok) return res;
+                throw new Error('prefs endpoint not ready');
+            }).catch(function () {
+                // Fallback (2026-12-08): the dedicated endpoint is new
+                // and new functions can deploy without public access —
+                // the long-public interests endpoint accepts the same
+                // prefs riding along with the member's current picks.
+                var keys = (window.CC_FEED && CC_FEED.getInterests) ? CC_FEED.getInterests() : [];
+                return postFn('ccSaveInterests', { interests: keys, alerts: alertPrefs }, token);
+            });
+        }).then(function (res) { showMsg(!!(res && res.ok)); })
+        .catch(function () { showMsg(false); });
+    }
     function escNote(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -208,6 +251,12 @@
             var site = n.site === 'gb' ? 'Gifting Butler' : 'CommonCents';
             var what = n.type === 'reply'
                 ? '<strong>' + escNote(n.fromName || 'Someone') + '</strong> replied to your comment'
+                : n.type === 'price_drop'
+                ? '<strong>Price drop on a saved deal</strong>'
+                : n.type === 'glitch'
+                ? '<strong>Glitch-level deal</strong>'
+                : n.type === 'deal_alert'
+                ? '<strong>New deal in your picks</strong>'
                 : '<strong>Your submission is live</strong>';
             var txt = n.text ? ' <span class="an-text">&ldquo;' + escNote(n.text) + '&rdquo;</span>' : '';
             var when = n.ts ? ' <span class="an-when">&middot; ' + noteWhen(n.ts) + '</span>' : '';
@@ -344,6 +393,12 @@
         if (gw) gw.style.display = show ? '' : 'none';
         var sv = document.getElementById('authMenuSaved');
         if (sv) sv.style.display = show ? '' : 'none';
+        // The drawer's own Notifications row (mobileNotesRow) does
+        // this job in the drawer — the menu's row showing too put
+        // two "Notifications" rows in one drawer (owner's screen
+        // recording, 2026-12-08).
+        var nr = document.getElementById('authMenuNotesRow');
+        if (nr) nr.style.display = show ? '' : 'none';
     }
     function applyPhoneLayout() {
         if (phoneLayout) return;
@@ -426,6 +481,14 @@
         }).then(function (res) {
             if (!res || res.error) return;
             profileUsername = typeof res.username === 'string' ? res.username : '';
+            if (res.alerts && typeof res.alerts === 'object') {
+                alertPrefs = {
+                    emailMode: ['off', 'instant', 'daily'].indexOf(res.alerts.emailMode) !== -1 ? res.alerts.emailMode : 'off',
+                    glitch: res.alerts.glitch === true,
+                    priceDrops: res.alerts.priceDrops === true
+                };
+                paintAlertPrefs();
+            }
             // Submitter rewards (engagement plan B): this week's
             // submission bonus from the profile, painted into the
             // giveaway modal by app.js when it's positive.
@@ -632,6 +695,12 @@
     }
 
     function wireUi() {
+        // Deal alerts control (2026-12-08): the one switch saves at
+        // once. (The email-mode and glitch controls were removed the
+        // same day at the owner's word — too much going on.)
+        var alertDropsEl = document.getElementById('alertDrops');
+        if (alertDropsEl) alertDropsEl.addEventListener('change', saveAlertPrefs);
+        paintAlertPrefs();
         var modal = document.getElementById('authModal');
         var inBtn = document.getElementById('signInBtn');
         var closeBtn = document.getElementById('authClose');
@@ -666,7 +735,13 @@
         // and mark the notes read. Bell and menu never show at once.
         var bellEl = document.getElementById('notesBell');
         var panelEl = document.getElementById('notesPanel');
-        function closePanel() { if (panelEl) panelEl.style.display = 'none'; }
+        function closePanel() {
+            if (panelEl) panelEl.style.display = 'none';
+            ['authMenuNotesRow', 'mobileNotesRow'].forEach(function (id) {
+                var r = document.getElementById(id);
+                if (r) r.setAttribute('aria-expanded', 'false');
+            });
+        }
         // The phone menu panel (app.js) is the third header popover:
         // one at a time, so opening the menu or the notes closes it.
         function closeMobileNav() {
@@ -682,7 +757,19 @@
             paintNotesList();
             markNotesRead();
             panelEl.style.display = '';
+            ['authMenuNotesRow', 'mobileNotesRow'].forEach(function (id) {
+                var r = document.getElementById(id);
+                if (r) r.setAttribute('aria-expanded', 'true');
+            });
         }
+        // The panel's own way out (owner, 2026-12-08: "there's no
+        // going back button") — an ✕ in the panel corner, same round
+        // lavender style as the account menu's.
+        var notesCloseBtn = document.getElementById('notesPanelClose');
+        if (notesCloseBtn) notesCloseBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closePanel();
+        });
         // The comment-name setting lives behind a closed row ("Comment
         // name: X" + Change): the editor opens only when asked and
         // collapses back after a save or a Cancel. Every fresh menu open
@@ -804,6 +891,7 @@
             paintNotesList();
             markNotesRead();
             panelEl.style.display = '';
+            mNotesRow.setAttribute('aria-expanded', 'true');
         });
         var mSignInBtn = document.getElementById('mobileSignInBtn');
         if (mSignInBtn) mSignInBtn.addEventListener('click', function () {
@@ -971,7 +1059,6 @@
             if (window.CC_MOBILE_NAV) window.CC_MOBILE_NAV.close();
             if (auth) auth.signOut();
         });
-
         // Delete account (owner request, 2026-11-19): two taps — the
         // first arms the button with the full warning, the second
         // calls the shared deleteMyAccount endpoint, which erases
@@ -1004,6 +1091,7 @@
                 if (window.CC_TOAST) window.CC_TOAST('That could not be deleted — try again.');
             });
         });
+
         toggle.addEventListener('click', function () { setMode(mode === 'signin' ? 'signup' : 'signin'); });
 
         if (googleBtn) googleBtn.addEventListener('click', function () {
