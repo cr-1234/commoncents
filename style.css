@@ -1294,12 +1294,15 @@ body.dark-mode .amazon-browse-btn { color: #000; }
 }
 .picker-x:hover { background: #E1D1F8; }
 .auth-menu-label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.35rem; }
-.auth-menu-alerts { border-top: 1px solid var(--border, #e5e7eb); margin-top: 0.6rem; padding-top: 0.7rem; }
-.auth-menu-alert-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; padding: 0.3rem 0; cursor: pointer; }
-.auth-menu-alert-row select { margin-left: auto; font: inherit; font-size: 0.85rem; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border, #d1d5db); background: var(--surface, #fff); color: inherit; }
-.auth-menu-alert-mode { flex-direction: column; align-items: stretch; gap: 0.35rem; }
-.auth-menu-alert-mode select { margin-left: 0; width: 100%; }
-.auth-menu-alert-row input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: #5B2D8E; flex: none; }
+.auth-menu-alerts { border-top: 1px solid var(--border-color); margin-top: 0.6rem; padding-top: 0.7rem; }
+/* Alert rows wear the menu's own clothes (owner, 2026-12-08: the
+   first cut "doesn't match the site") — the same lavender pill fill,
+   plum semibold text and padding as .auth-menu-link, with a softer
+   18px radius so a row whose text wraps to two lines still reads as
+   one neat bar instead of a lopsided pill. */
+.auth-menu-alert-row { display: flex; align-items: center; gap: 0.55rem; background: #EDE5F8; color: var(--highlight); font-size: 0.82rem; font-weight: 600; padding: 0.55rem 0.9rem; border-radius: 18px; cursor: pointer; margin-top: 0.45rem; }
+.auth-menu-alert-row select { margin-left: auto; flex: none; font: inherit; font-size: 0.82rem; font-weight: 700; color: var(--highlight); padding: 0.2rem 0.3rem; border: none; border-radius: 8px; background: transparent; cursor: pointer; }
+.auth-menu-alert-row input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: #5B2D8E; flex: none; margin: 0; }
 .auth-menu input {
     width: 100%; box-sizing: border-box; padding: 0.55rem 0.9rem; border-radius: 999px;
     border: 1px solid var(--border-color); background: var(--bg-card);
@@ -1757,4 +1760,21 @@ body.dark-mode .amazon-browse-btn { color: #000; }
         background: #FDECEC; color: #B3261E; justify-content: center;
     }
     .mobile-nav-panel .auth-menu-link.auth-menu-signout:hover { background: #FAD9D9; }
+    /* Deal alerts in the drawer wear the drawer's clothes, like every
+       other row: no pill fill, 48px, the same 0.98rem plum semibold.
+       The email-mode row stacks — its label on the row line, the
+       select as a full-width lavender control under it. */
+    .mobile-nav-panel .auth-menu-alerts { border-top: none; margin-top: 0.25rem; padding-top: 0.25rem; }
+    .mobile-nav-panel .auth-menu-label { padding-left: 0.9rem; }
+    .mobile-nav-panel .auth-menu-alert-row {
+        background: transparent; color: var(--highlight);
+        font-size: 0.98rem; font-weight: 600;
+        min-height: 48px; padding: 0.5rem 0.9rem; border-radius: 0; margin-top: 0;
+    }
+    .mobile-nav-panel .auth-menu-alert-mode { flex-direction: column; align-items: stretch; min-height: 0; gap: 0.35rem; }
+    .mobile-nav-panel .auth-menu-alert-mode select {
+        margin-left: 0; width: 100%; background: #EDE5F8; border-radius: 12px;
+        font-size: 0.98rem; font-weight: 600; color: var(--highlight); padding: 0.6rem 0.9rem;
+    }
+    .mobile-nav-panel .auth-menu-alert-row input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
 }
