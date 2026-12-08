@@ -350,6 +350,27 @@ const categoryLinks = document.querySelectorAll('.category-list a');
 // next to it... my feed could have the numbers next to it") —
 // paintCategoryCounts paints both lists from the same tally.
 const panelCategoryLinks = document.querySelectorAll('#mobileDealsSection a[data-category]');
+// Collapsible sidebar Categories (preview mock, owner idea
+// 2026-12-08): starts tucked — My Feed + All Deals stay visible,
+// the rest hide — and remembers the visitor's choice on the device.
+(function () {
+    var list = document.getElementById('sidebarCats');
+    var btn = document.getElementById('catsToggle');
+    if (!list || !btn) return;
+    var open = false;
+    try { open = localStorage.getItem('ccCatsOpen') === '1'; } catch (e) { /* private mode: stay tucked */ }
+    function paintCats() {
+        list.classList.toggle('cats-collapsed', !open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Hide categories' : 'Show all categories');
+    }
+    btn.addEventListener('click', function () {
+        open = !open;
+        try { localStorage.setItem('ccCatsOpen', open ? '1' : '0'); } catch (e) { /* ignore */ }
+        paintCats();
+    });
+    paintCats();
+})();
 const modal         = document.getElementById('dealModal');
 const modalBody     = document.getElementById('modalBody');
 const closeModal    = document.querySelector('.close-modal');

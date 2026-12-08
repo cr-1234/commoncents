@@ -354,6 +354,17 @@ body:not(.dark-mode) .glass {
 }
 
 /* ── Category List with Liquid Glass Hover ──────────────────── */
+/* Collapsible Categories (preview mock, owner idea 2026-12-08):
+   the widget starts tucked — My Feed (when it exists) and All
+   Deals stay, the rest hide behind the round arrow button — so
+   the giveaway and Your Feed widgets below it rise into view
+   without scrolling. The visitor's choice sticks on the device. */
+.sidebar-widget > h3.cats-head { display: flex; align-items: center; }
+.cats-toggle { margin-left: auto; flex: none; width: 28px; height: 28px; border: none; border-radius: 50%; background: #EDE5F8; color: var(--highlight); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.cats-toggle:hover { background: #E1D1F8; }
+.cats-toggle .mnav-arrow { margin-left: 0; }
+.cats-toggle[aria-expanded="true"] .mnav-arrow { transform: rotate(180deg); }
+.category-list.cats-collapsed li:nth-child(n+3) { display: none; }
 .category-list li { margin-bottom: 0.25rem; }
 .category-list a {
     color: var(--text-secondary);
