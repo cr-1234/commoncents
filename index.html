@@ -154,13 +154,6 @@
                     </div>
                     <div class="auth-menu-alerts" id="authMenuAlerts">
                         <p class="auth-menu-label">Deal alerts</p>
-                        <p class="auth-menu-alert-line">Email me new deals in my feed picks</p>
-                        <div class="alert-seg" id="alertEmailSeg" role="radiogroup" aria-label="Email me new deals in my feed picks">
-                            <button type="button" data-mode="off" role="radio" aria-checked="true">Off</button>
-                            <button type="button" data-mode="instant" role="radio" aria-checked="false">Right away</button>
-                            <button type="button" data-mode="daily" role="radio" aria-checked="false">Daily 8 AM</button>
-                        </div>
-                        <label class="auth-menu-alert-row"><span class="auth-menu-alert-text">Glitch alerts — email me instantly for ~70%+ off deals</span><span class="alert-switch"><input type="checkbox" id="alertGlitch"><span class="alert-track"></span></span></label>
                         <label class="auth-menu-alert-row"><span class="auth-menu-alert-text">Tell me when a deal I saved drops in price</span><span class="alert-switch"><input type="checkbox" id="alertDrops"><span class="alert-track"></span></span></label>
                         <p class="auth-menu-msg" id="alertPrefsMsg" style="display:none;"></p>
                     </div>
@@ -315,8 +308,8 @@
     <div class="container main-content">
         <aside class="sidebar">
             <div class="sidebar-widget">
-                <h3 class="cats-head">Categories <button type="button" class="cats-toggle" id="catsToggle" aria-expanded="false" aria-label="Show all categories"><span class="mnav-arrow" aria-hidden="true">▾</span></button></h3>
-                <ul class="category-list cats-collapsed" id="sidebarCats">
+                <h3>Categories</h3>
+                <ul class="category-list">
                     <li style="display:none;"><a href="#" data-myfeed="1">My Feed</a></li>
                     <li><a href="#" data-category="all" class="active">All Deals</a></li>
                     <li><a href="#" data-category="tech">Tech</a></li>

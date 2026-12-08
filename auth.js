@@ -138,25 +138,21 @@
     // from ccGetProfile and saved through ccSaveAlertPrefs. Defaults
     // are all-off until the member turns something on.
     var alertPrefs = { emailMode: 'off', glitch: false, priceDrops: false };
+    // Only the saved-deal price-drop alert is offered (owner,
+    // 2026-12-08: the email-me-new-deals control and the glitch
+    // switch came out — the menu had too much going on). The other
+    // prefs keep whatever value they already hold; nothing in the
+    // UI changes them any more.
     function paintAlertPrefs() {
-        var seg = document.getElementById('alertEmailSeg');
-        if (seg) seg.querySelectorAll('button[data-mode]').forEach(function (b) {
-            var on = b.getAttribute('data-mode') === alertPrefs.emailMode;
-            b.classList.toggle('active', on);
-            b.setAttribute('aria-checked', on ? 'true' : 'false');
-        });
-        var glitch = document.getElementById('alertGlitch');
-        if (glitch) glitch.checked = !!alertPrefs.glitch;
         var drops = document.getElementById('alertDrops');
         if (drops) drops.checked = !!alertPrefs.priceDrops;
     }
     function saveAlertPrefs() {
         if (!currentUser) return;
-        var glitch = document.getElementById('alertGlitch');
         var drops = document.getElementById('alertDrops');
         alertPrefs = {
             emailMode: alertPrefs.emailMode,
-            glitch: !!(glitch && glitch.checked),
+            glitch: alertPrefs.glitch,
             priceDrops: !!(drops && drops.checked)
         };
         var msg = document.getElementById('alertPrefsMsg');
@@ -698,22 +694,11 @@
     }
 
     function wireUi() {
-        // Deal alerts controls (2026-12-08): any change saves at once.
-        // The email mode is a segmented pill control, not a native
-        // <select> — the dropdown popup ignored the site's theme and
-        // overflowed the phone screen (owner, 2026-12-08).
-        ['alertGlitch', 'alertDrops'].forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) el.addEventListener('change', saveAlertPrefs);
-        });
-        var alertSeg = document.getElementById('alertEmailSeg');
-        if (alertSeg) alertSeg.querySelectorAll('button[data-mode]').forEach(function (b) {
-            b.addEventListener('click', function () {
-                alertPrefs.emailMode = b.getAttribute('data-mode');
-                paintAlertPrefs();
-                saveAlertPrefs();
-            });
-        });
+        // Deal alerts control (2026-12-08): the one switch saves at
+        // once. (The email-mode and glitch controls were removed the
+        // same day at the owner's word — too much going on.)
+        var alertDropsEl = document.getElementById('alertDrops');
+        if (alertDropsEl) alertDropsEl.addEventListener('change', saveAlertPrefs);
         paintAlertPrefs();
         var modal = document.getElementById('authModal');
         var inBtn = document.getElementById('signInBtn');
