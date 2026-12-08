@@ -157,16 +157,26 @@
             priceDrops: !!(drops && drops.checked)
         };
         var msg = document.getElementById('alertPrefsMsg');
-        currentUser.getIdToken().then(function (token) {
-            return postFn('ccSaveAlertPrefs', alertPrefs, token);
-        }).then(function (res) {
+        function showMsg(ok) {
             if (msg) {
                 msg.style.display = '';
-                msg.textContent = (res && res.ok) ? 'Deal alerts saved.' : 'Could not save — try again.';
+                msg.textContent = ok ? 'Deal alerts saved.' : 'Could not save — try again.';
             }
-        }).catch(function () {
-            if (msg) { msg.style.display = ''; msg.textContent = 'Could not save — try again.'; }
-        });
+        }
+        currentUser.getIdToken().then(function (token) {
+            return postFn('ccSaveAlertPrefs', alertPrefs, token).then(function (res) {
+                if (res && res.ok) return res;
+                throw new Error('prefs endpoint not ready');
+            }).catch(function () {
+                // Fallback (2026-12-08): the dedicated endpoint is new
+                // and new functions can deploy without public access —
+                // the long-public interests endpoint accepts the same
+                // prefs riding along with the member's current picks.
+                var keys = (window.CC_FEED && CC_FEED.getInterests) ? CC_FEED.getInterests() : [];
+                return postFn('ccSaveInterests', { interests: keys, alerts: alertPrefs }, token);
+            });
+        }).then(function (res) { showMsg(!!(res && res.ok)); })
+        .catch(function () { showMsg(false); });
     }
     function escNote(s) {
         return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
