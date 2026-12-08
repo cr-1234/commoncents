@@ -135,6 +135,7 @@
                 </div>
                 <button type="button" class="auth-btn" id="signInBtn">Sign in</button>
                 <div class="notes-panel" id="notesPanel" style="display:none;">
+                    <button type="button" class="auth-menu-close" id="notesPanelClose" aria-label="Close notifications">✕</button>
                     <p class="auth-menu-notes-head">Notifications</p>
                     <button type="button" class="auth-menu-link auth-menu-link-row auth-menu-notes-toggle" id="notesPanelToggle"><span class="auth-menu-link-label">Notifications on</span><span class="auth-menu-link-count auth-menu-change-chip">Turn off</span></button>
                     <div id="notesPanelList"></div>
@@ -142,7 +143,7 @@
                 <div class="auth-menu" id="authMenu" style="display:none;">
                     <button type="button" class="auth-menu-close" id="authMenuClose" aria-label="Close menu">✕</button>
                     <div class="auth-menu-email" id="authMenuEmail"></div>
-                    <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuNotesRow"><span class="auth-menu-link-label">Notifications</span><span class="auth-menu-link-count" id="authMenuNotesCount"></span></button>
+                    <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuNotesRow" aria-expanded="false"><span class="auth-menu-link-label">Notifications</span><span class="auth-menu-link-count" id="authMenuNotesCount"></span><span class="mnav-arrow" aria-hidden="true">▾</span></button>
                     <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuNameRow"><span class="auth-menu-link-label" id="authMenuNameLabel">Comment name</span><span class="auth-menu-link-count auth-menu-change-chip">Change</span></button>
                     <div id="authMenuNameEditor" style="display:none;">
                         <label class="auth-menu-label" for="authMenuNameInput">Comment name</label>
@@ -153,22 +154,20 @@
                     </div>
                     <div class="auth-menu-alerts" id="authMenuAlerts">
                         <p class="auth-menu-label">Deal alerts</p>
-                        <label class="auth-menu-alert-row auth-menu-alert-mode" for="alertEmailMode"><span>Email me new deals in my feed picks</span>
-                            <select id="alertEmailMode">
-                                <option value="off">Off</option>
-                                <option value="instant">Right away</option>
-                                <option value="daily">Daily 8 AM</option>
-                            </select>
-                        </label>
-                        <label class="auth-menu-alert-row"><input type="checkbox" id="alertGlitch"> <span>Glitch alerts — email me instantly for ~70%+ off deals</span></label>
-                        <label class="auth-menu-alert-row"><input type="checkbox" id="alertDrops"> <span>Tell me when a deal I saved drops in price</span></label>
+                        <p class="auth-menu-alert-line">Email me new deals in my feed picks</p>
+                        <div class="alert-seg" id="alertEmailSeg" role="radiogroup" aria-label="Email me new deals in my feed picks">
+                            <button type="button" data-mode="off" role="radio" aria-checked="true">Off</button>
+                            <button type="button" data-mode="instant" role="radio" aria-checked="false">Right away</button>
+                            <button type="button" data-mode="daily" role="radio" aria-checked="false">Daily 8 AM</button>
+                        </div>
+                        <label class="auth-menu-alert-row"><span class="auth-menu-alert-text">Glitch alerts — email me instantly for ~70%+ off deals</span><span class="alert-switch"><input type="checkbox" id="alertGlitch"><span class="alert-track"></span></span></label>
+                        <label class="auth-menu-alert-row"><span class="auth-menu-alert-text">Tell me when a deal I saved drops in price</span><span class="alert-switch"><input type="checkbox" id="alertDrops"><span class="alert-track"></span></span></label>
                         <p class="auth-menu-msg" id="alertPrefsMsg" style="display:none;"></p>
                     </div>
                     <p class="auth-menu-note" id="authMenuCurrent" style="display:none;"></p>
                     <div class="auth-menu-links">
                         <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuFeed"><span class="auth-menu-link-label">My feed picks</span><span class="auth-menu-link-count auth-menu-change-chip">Change</span></button>
                         <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuGiveaway"><span class="auth-menu-link-label" id="authMenuGiveawayLabel">Giveaway</span><span class="auth-menu-link-count" id="authMenuGiveawayCount"></span></button>
-                        <button type="button" class="auth-menu-link auth-menu-link-row" id="authMenuSaved"><span class="auth-menu-link-label">Saved deals</span><span class="auth-menu-link-count" id="authMenuSavedCount"></span></button>
                     </div>
                     <button type="button" class="auth-menu-link" id="authMenuRestore">Restore my account</button>
                     <p class="auth-menu-msg" id="authMenuRestoreMsg" style="display:none;"></p>
@@ -279,9 +278,10 @@
                  unread count; tapping it opens the notes panel in
                  the slot right under it (auth.js moves the real
                  #notesPanel there on phones). -->
-            <button type="button" class="mnav-row" id="mobileNotesRow" style="display:none;">
+            <button type="button" class="mnav-row" id="mobileNotesRow" style="display:none;" aria-expanded="false">
                 <span class="mnav-row-label">Notifications</span>
                 <span class="mnav-count" id="mobileNotesCount"></span>
+                <span class="mnav-arrow" aria-hidden="true">▾</span>
             </button>
             <div class="mnav-notes-slot" id="mobileNotesSlot"></div>
             <!-- Account group: signed out, just a Sign in row (it

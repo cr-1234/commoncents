@@ -139,8 +139,12 @@
     // are all-off until the member turns something on.
     var alertPrefs = { emailMode: 'off', glitch: false, priceDrops: false };
     function paintAlertPrefs() {
-        var mode = document.getElementById('alertEmailMode');
-        if (mode) mode.value = alertPrefs.emailMode;
+        var seg = document.getElementById('alertEmailSeg');
+        if (seg) seg.querySelectorAll('button[data-mode]').forEach(function (b) {
+            var on = b.getAttribute('data-mode') === alertPrefs.emailMode;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-checked', on ? 'true' : 'false');
+        });
         var glitch = document.getElementById('alertGlitch');
         if (glitch) glitch.checked = !!alertPrefs.glitch;
         var drops = document.getElementById('alertDrops');
@@ -148,11 +152,10 @@
     }
     function saveAlertPrefs() {
         if (!currentUser) return;
-        var mode = document.getElementById('alertEmailMode');
         var glitch = document.getElementById('alertGlitch');
         var drops = document.getElementById('alertDrops');
         alertPrefs = {
-            emailMode: mode ? mode.value : 'off',
+            emailMode: alertPrefs.emailMode,
             glitch: !!(glitch && glitch.checked),
             priceDrops: !!(drops && drops.checked)
         };
@@ -690,9 +693,20 @@
 
     function wireUi() {
         // Deal alerts controls (2026-12-08): any change saves at once.
-        ['alertEmailMode', 'alertGlitch', 'alertDrops'].forEach(function (id) {
+        // The email mode is a segmented pill control, not a native
+        // <select> — the dropdown popup ignored the site's theme and
+        // overflowed the phone screen (owner, 2026-12-08).
+        ['alertGlitch', 'alertDrops'].forEach(function (id) {
             var el = document.getElementById(id);
             if (el) el.addEventListener('change', saveAlertPrefs);
+        });
+        var alertSeg = document.getElementById('alertEmailSeg');
+        if (alertSeg) alertSeg.querySelectorAll('button[data-mode]').forEach(function (b) {
+            b.addEventListener('click', function () {
+                alertPrefs.emailMode = b.getAttribute('data-mode');
+                paintAlertPrefs();
+                saveAlertPrefs();
+            });
         });
         paintAlertPrefs();
         var modal = document.getElementById('authModal');
@@ -729,7 +743,13 @@
         // and mark the notes read. Bell and menu never show at once.
         var bellEl = document.getElementById('notesBell');
         var panelEl = document.getElementById('notesPanel');
-        function closePanel() { if (panelEl) panelEl.style.display = 'none'; }
+        function closePanel() {
+            if (panelEl) panelEl.style.display = 'none';
+            ['authMenuNotesRow', 'mobileNotesRow'].forEach(function (id) {
+                var r = document.getElementById(id);
+                if (r) r.setAttribute('aria-expanded', 'false');
+            });
+        }
         // The phone menu panel (app.js) is the third header popover:
         // one at a time, so opening the menu or the notes closes it.
         function closeMobileNav() {
@@ -745,7 +765,19 @@
             paintNotesList();
             markNotesRead();
             panelEl.style.display = '';
+            ['authMenuNotesRow', 'mobileNotesRow'].forEach(function (id) {
+                var r = document.getElementById(id);
+                if (r) r.setAttribute('aria-expanded', 'true');
+            });
         }
+        // The panel's own way out (owner, 2026-12-08: "there's no
+        // going back button") — an ✕ in the panel corner, same round
+        // lavender style as the account menu's.
+        var notesCloseBtn = document.getElementById('notesPanelClose');
+        if (notesCloseBtn) notesCloseBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closePanel();
+        });
         // The comment-name setting lives behind a closed row ("Comment
         // name: X" + Change): the editor opens only when asked and
         // collapses back after a save or a Cancel. Every fresh menu open
@@ -867,6 +899,7 @@
             paintNotesList();
             markNotesRead();
             panelEl.style.display = '';
+            mNotesRow.setAttribute('aria-expanded', 'true');
         });
         var mSignInBtn = document.getElementById('mobileSignInBtn');
         if (mSignInBtn) mSignInBtn.addEventListener('click', function () {
