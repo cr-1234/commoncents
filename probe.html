@@ -9,7 +9,11 @@ var w = parseInt(new URLSearchParams(location.search).get('w') || '452', 10);
 var f = document.getElementById('f');
 f.style.width = w + 'px';
 f.style.height = '700px';
-f.src = 'index.html';
+// GitHub Pages caches style.css for 10 minutes — force a fresh copy
+// into the cache first, or the iframe measures yesterday's layout.
+fetch('style.css', { cache: 'reload' }).catch(function () {}).then(function () {
+    f.src = 'index.html';
+});
 f.onload = function () {
     setTimeout(function () {
         try {
@@ -26,6 +30,8 @@ f.onload = function () {
                 'doc scrollWidth: ' + d.documentElement.scrollWidth,
                 'body scrollWidth: ' + (d.body ? d.body.scrollWidth : '?'),
                 'grid columns: ' + (grid ? win.getComputedStyle(grid).gridTemplateColumns : '?'),
+                'main-content class: ' + (main ? main.className : '?'),
+                'main-content columns: ' + (main ? win.getComputedStyle(main).gridTemplateColumns : '?'),
                 'main-content: ' + r(main),
                 'feed-section: ' + r(feed),
                 'dealGrid: ' + r(grid),
