@@ -3847,5 +3847,49 @@
   "shelvedAt": "2026-12-08",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 29.95
+ },
+ {
+  "id": 1185,
+  "title": "Ninja Air Fryer Pro 5-Qt. With 4-In-1 Functions For $51.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 51.99,
+  "originalPrice": 129.99,
+  "discount": 60,
+  "image": "https://m.media-amazon.com/images/I/71jfzcXideL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CSZ7WBYW?tag=commoncents0050-20",
+  "description": "A 5-quart basket that air fries, roasts, reheats and dehydrates, cooking frozen food crisp at up to 400°F with little to no oil. At $51.99 it's 60% off the $129.99 list — a workhorse size for family dinners.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796124088524,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-08",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1243,
+  "title": "LEGO Jurassic World Young T. rex Transport Truck Building Set (77978) For $23.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 23.99,
+  "originalPrice": 29.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/81KUo-o3zlL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G2T5K2MZ?tag=commoncents0050-20",
+  "description": "A 115-piece Jurassic World set for ages 4 and up: a transport truck and ATV, a young green T. rex, and two minifigures for dino-rescue role play. At $23.99 it’s 20% off the $29.99 list — the lowest Amazon has had it.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796730769833,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-12-08",
+  "shelvedReason": "Price rose to $29.99 from $23.99 with no list price — jump over 25%",
+  "lastSeenPrice": 29.99
  }
 ]
