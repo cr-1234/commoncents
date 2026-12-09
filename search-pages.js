@@ -127,4 +127,20 @@
 
     grid.innerHTML = html || '<p style="grid-column:1/-1;text-align:center;padding:2rem 0;">Nothing here right now — check back soon, new finds land every day.</p>';
     if (countEl) countEl.textContent = count;
+
+    // SEO (2026-12-09 audit): give the page an ItemList of exactly
+    // what it shows, so search engines see the deals as structured
+    // data, not just cards. Built from the same arrays as the grid.
+    try {
+        var shown = (mode === 'freebies' ? list : picked) || [];
+        var items = shown.slice(0, 50).map(function (x, i) {
+            return { '@type': 'ListItem', position: i + 1, name: x.title, url: x.url };
+        });
+        if (items.length) {
+            var ld = document.createElement('script');
+            ld.type = 'application/ld+json';
+            ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items });
+            document.head.appendChild(ld);
+        }
+    } catch (e) { /* schema is an enhancement; never break the page for it */ }
 })();
