@@ -53,6 +53,39 @@
         .admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.1rem 0 0.25rem; }
         .admin-tab { font: inherit; font-size: 0.9rem; font-weight: 700; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(91,45,142,0.35); background: #fff; color: #5B2D8E; cursor: pointer; }
         .admin-tab.active { background: #5B2D8E; border-color: #5B2D8E; color: #fff; }
+        /* Rework (owner, 2026-12-09): the numbers he checks first get a
+           hero row; the rest stays a quieter second row. */
+        .admin-hero { margin-bottom: 1.25rem; }
+        .admin-hero-title { font-size: 1.15rem; color: var(--text-primary); margin: 0 0 0.75rem; }
+        .admin-hero-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .hero-card { background: var(--bg-card); border: 2.5px solid #5B2D8E; border-radius: 16px; padding: 1.2rem 1.35rem; box-shadow: 0 4px 14px rgba(91,45,142,0.13); }
+        .hero-card .num { font-size: 2.5rem; font-weight: 800; color: #5B2D8E; line-height: 1.05; }
+        .hero-card .lbl { color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.3rem; font-weight: 600; }
+        .hero-card[data-goto] { cursor: pointer; }
+        .hero-card[data-goto]:hover { border-color: #7C3AED; }
+        .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 0.8rem; }
+        .hero-mini { background: rgba(91,45,142,0.05); border: 1.5px solid rgba(91,45,142,0.25); border-radius: 10px; padding: 0.45rem 0.7rem; text-align: center; }
+        .hero-mini .mini-num { font-size: 1.35rem; font-weight: 800; color: #5B2D8E; line-height: 1.1; }
+        .hero-mini .mini-lbl { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; margin-top: 0.15rem; }
+        .hero-mini-guest { border-color: rgba(220,38,38,0.55); background: rgba(220,38,38,0.05); }
+        .hero-mini-guest .mini-num { color: #dc2626; }
+        .hero-mini-guest .mini-lbl { color: #b91c1c; }
+        .hero-card.hero-alert { border-color: #dc2626; box-shadow: 0 4px 14px rgba(220,38,38,0.13); }
+        .hero-card.hero-alert .num { color: #dc2626; }
+        .hero-card.hero-alert .lbl { color: #b91c1c; }
+        .admin-cards .admin-card .num { font-size: 1.55rem; }
+        .gw-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.9rem 1.25rem; margin-bottom: 1.75rem; }
+        .gw-card .admin-note { margin: 0; font-size: 0.95rem; }
+        .admin-tabs { position: sticky; top: 0; background: #F7F7F7; padding: 0.6rem 0; z-index: 40; align-items: center; }
+        .admin-nav-link { font-size: 0.9rem; font-weight: 700; padding: 0.5rem 1.1rem; border-radius: 999px; border: 1.5px dashed rgba(91,45,142,0.5); background: transparent; color: #5B2D8E; text-decoration: none; }
+        .admin-table tbody tr:nth-child(even) td { background: rgba(91,45,142,0.03); }
+        .btn-mini { font-size: 0.78rem !important; padding: 0.25rem 0.7rem !important; }
+        .row-actions { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.45rem; min-width: 172px; }
+        .row-actions .btn { font-size: 0.8rem; padding: 0.38rem 0.7rem; border-radius: 8px; width: 100%; box-sizing: border-box; }
+        .btn-del { background: #fff; border: 1.5px solid #9ca3af; color: #374151; font-weight: 600; }
+        .btn-del:hover { border-color: #5B2D8E; color: #5B2D8E; }
+        .btn-del-forever { background: #fff; border: 1.5px solid #dc2626; color: #b91c1c; font-weight: 700; }
+        .btn-del-forever:hover { background: #fef2f2; }
     </style>
 </head>
 <body>
@@ -76,21 +109,30 @@
         </div>
 
         <div id="adminDash" style="display:none;">
+            <div class="admin-hero" id="todayTop">
+                <h2 class="admin-hero-title">Today — the numbers you check first</h2>
+                <div class="admin-hero-cards">
+                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div>
+                        <div class="hero-split">
+                            <div class="hero-mini hero-mini-guest"><div class="mini-num" id="statGuestToday">–</div><div class="mini-lbl">Not signed in</div></div>
+                            <div class="hero-mini"><div class="mini-num" id="statMemberToday">–</div><div class="mini-lbl">Members</div></div>
+                        </div>
+                    </div>
+                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTodayBots">–</div><div class="lbl">Visits today — incl. bots</div></div>
+                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
+                </div>
+            </div>
             <div class="admin-cards">
                 <div class="admin-card" data-goto="deals" data-filter="live" title="Show the live deals"><div class="num" id="statLive">–</div><div class="lbl">Live deals</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="shelved" title="Show the shelved deals"><div class="num" id="statShelf">–</div><div class="lbl">On the shelf (dead deals)</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicks">–</div><div class="lbl">Total clicks to Amazon</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViews">–</div><div class="lbl">Total deal views</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTodayBots">–</div><div class="lbl">Visits today — incl. bots</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statMemberToday">–</div><div class="lbl">Visits today — members</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statGuestToday">–</div><div class="lbl">Visits today — not signed in</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
+                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsMonth">–</div><div class="lbl">Site visits — last 30 days</div></div>
             </div>
-            <p class="admin-note">Site visits count every visit to the site, signed in or not (counted since Nov 30, 2026). "Separate visitors" counts each phone or computer once per day — the same person visiting twice in a day is 2 visits but 1 visitor. A visit counts as a member visit when the visitor is signed in as they arrive; the member/not-signed-in split started counting on Nov 30, 2026, so earlier visits today sit in the not-signed-in number. No names or personal details are recorded.</p>
-            <div class="visits-panel">
+            <p class="admin-note">Visits count every arrival, signed in or not (since Nov 30, 2026). "Separate visitors" counts each phone or computer once a day. A visit counts as a member visit when the visitor arrives signed in. No names or personal details are recorded.</p>
+            <div class="visits-panel" id="visitsPanel">
                 <div class="visits-head">
                     <h3 class="visits-title">Site visits by day</h3>
                     <div>
@@ -108,9 +150,11 @@
                 </div>
             </div>
 
-            <p class="admin-note" id="gwStatus">Giveaway: checking…</p>
+            <div class="gw-card"><p class="admin-note" id="gwStatus">Giveaway: checking…</p></div>
 
             <div class="admin-tabs">
+                <a class="admin-nav-link" href="#todayTop">Today</a>
+                <a class="admin-nav-link" href="#visitsPanel">Visits by day</a>
                 <button type="button" class="admin-tab active" data-tab="deals">Deals</button>
                 <button type="button" class="admin-tab" data-tab="subs">Deal submissions</button>
                 <button type="button" class="admin-tab" data-tab="members">Members</button>
@@ -118,7 +162,7 @@
 
             <div id="tab-deals">
             <h2 class="admin-h">Deal views &amp; clicks <span class="admin-note" id="dashUpdated"></span></h2>
-            <p class="admin-note" style="margin-bottom:0.75rem;">Two different signals (counted since Nov 12, 2026 — views started a few hours after clicks): <strong>Views</strong> = someone opened the deal's window — pure interest; that's what decides whether a deal earns its place on the site. <strong>Clicks to Amazon</strong> = someone tapped "View Deal" / "Get This Deal" and went to the store — those are the ones that can turn into sales. Sorted by views at first — the deals at the bottom are the ones nobody's even opening. Click any column heading — Price, Views, Clicks, Status — to sort by it instead; click it again to flip the order. A shelved deal comes back on its own if its price returns. Each shelved deal also has two delete buttons: <strong>Delete</strong> takes it off the shelf — it can still come back if it resurfaces — and <strong>Delete &amp; never bring back</strong> removes it for good.</p>
+            <p class="admin-note" style="margin-bottom:0.75rem;"><strong>Views</strong> = someone opened the deal's window (pure interest — decides whether a deal earns its place). <strong>Clicks to Amazon</strong> = someone went through to the store (those can turn into sales). Click a column heading to sort by it. On a shelved deal: <strong>Delete</strong> takes it off the shelf (it can come back); <strong>Delete &amp; never bring back</strong> removes it for good.</p>
             <p class="admin-note" id="dealFilterNote" style="display:none; margin-bottom:0.5rem;"></p>
             <div style="overflow-x:auto;">
                 <table class="admin-table">
@@ -435,7 +479,7 @@ function renderSubs() {
                 acts = '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-subact="posted" data-subid="' + esc(s.id) + '">Posted</button> ' +
                     '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-subact="passed" data-subid="' + esc(s.id) + '">Passed</button> ';
             }
-            acts += '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete?" data-subact="delete" data-subid="' + esc(s.id) + '">Delete</button>';
+            acts += '<button type="button" class="btn btn-mini" data-confirm="Delete?" data-subact="delete" data-subid="' + esc(s.id) + '">Delete</button>';
             return '<tr><td>' + who + '</td>' +
                 '<td style="max-width:260px; word-break:break-all;">' + deal + '</td>' +
                 '<td>' + esc(s.priceSeen || '—') + '</td>' +
@@ -579,7 +623,7 @@ function renderSubs() {
                 var purges = (res && res.purges) || [];
                 if (!purges.length) { box.innerHTML = '<p class="admin-note">The list is empty — nothing is banned from coming back.</p>'; return; }
                 box.innerHTML = purges.map(function (p) {
-                    return '<p style="margin:0.35rem 0;">' + esc(p.title) + ' <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Bring back?" data-unpurge="' + p.id + '">Bring back</button></p>';
+                    return '<p style="margin:0.35rem 0;">' + esc(p.title) + ' <button type="button" class="btn btn-mini" data-confirm="Bring back?" data-unpurge="' + p.id + '">Bring back</button></p>';
                 }).join('');
             }).catch(function () { box.innerHTML = '<p class="admin-note">Could not load the list — hit Refresh.</p>'; });
         }
@@ -607,7 +651,7 @@ function renderMembers() {
                 '<td class="n">' + (m.ccVotes || 0) + '</td>' +
                 '<td class="n">' + (m.gbWishlist || 0) + '</td>' +
                 '<td class="n">' + (m.gbReminders || 0) + '</td>' +
-                '<td style="white-space:nowrap;">' + (String(m.email).toLowerCase() === OWNER_EMAIL ? '' : '<button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete member?" data-memdel="' + esc(m.email).replace(/"/g, '&quot;') + '">Delete</button>') + '</td></tr>';
+                '<td style="white-space:nowrap;">' + (String(m.email).toLowerCase() === OWNER_EMAIL ? '' : '<button type="button" class="btn btn-mini" data-confirm="Delete member?" data-memdel="' + esc(m.email).replace(/"/g, '&quot;') + '">Delete</button>') + '</td></tr>';
         }).join('');
             markSorted('memberRows', memberSort);
         }
@@ -664,7 +708,7 @@ function renderMembers() {
                 '<td class="n">' + r.total + '</td>' +
                 '<td class="n">' + r.today + '</td>' +
                 '<td>' + last + '</td>' +
-                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete deal?" data-shelfdrop="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button> <button type="button" class="btn" style="font-size:0.78rem; padding:0.25rem 0.7rem;" data-confirm="Delete forever?" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete &amp; never bring back</button>' : '<span class="tag-live">Live</span>') + '</td></tr>';
+                '<td>' + (r.shelved ? '<span class="tag-shelved">Shelved</span><div class="row-actions"><button type="button" class="btn btn-del" data-confirm="Delete deal?" data-shelfdrop="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete</button><button type="button" class="btn btn-del-forever" data-confirm="Delete forever?" data-shelfdel="' + r.deal.id + '" data-title="' + esc(r.deal.title).replace(/"/g, '&quot;') + '">Delete &amp; never bring back</button></div>' : '<span class="tag-live">Live</span>') + '</td></tr>';
         }).join('');
             markSorted('clickRows', dealSort);
         }
@@ -720,14 +764,17 @@ function renderMembers() {
                 if (!v || !v.ok) return;
                 var days = v.days || {}, uniques = v.uniques || {};
                 var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
-                var week = 0;
-                for (var i = 0; i < 7; i++) {
-                    week += days[fmt.format(new Date(Date.now() - i * 86400000))] || 0;
+                var week = 0, month = 0;
+                for (var i = 0; i < 30; i++) {
+                    var dk = fmt.format(new Date(Date.now() - i * 86400000));
+                    if (i < 7) week += days[dk] || 0;
+                    month += days[dk] || 0;
                 }
                 document.getElementById('statVisitsToday').textContent = days[todayEt()] || 0;
                 document.getElementById('statVisitsTodayBots').textContent = (days[todayEt()] || 0) + ((v.botDays && v.botDays[todayEt()]) || 0);
                 document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
                 document.getElementById('statVisitsWeek').textContent = week;
+                document.getElementById('statVisitsMonth').textContent = month;
                 var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
                 document.getElementById('statMemberToday').textContent = memberToday;
                 document.getElementById('statGuestToday').textContent = Math.max(0, (days[todayEt()] || 0) - memberToday);
