@@ -1180,6 +1180,21 @@ body.dark-mode .amazon-browse-btn { color: #000; }
 @media (min-width: 901px) {
     .mobile-nav-panel { display: none !important; }
 }
+/* No backdrop blur on phone widths (owner, 2026-12-08: words smear
+   into a double image while scrolling). The sticky header's
+   blur(28px) saturate(200%) and the deal window's full-screen blur
+   force the browser to re-blur everything scrolling underneath on
+   every frame — a known ghosting source on phones and many PC
+   GPUs. The header's background is 88% opaque and nearly the
+   body's own colour, so dropping the blur changes nothing you can
+   see; the deal window keeps its dark dim, just unblurred. */
+@media (max-width: 900px) {
+    .site-header, .modal, .search-bar input, .theme-btn, .glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+    .search-bar input { background: #FFFFFF; }
+}
 .mobile-nav-list { list-style: none; margin: 0; padding: 0; }
 .mobile-nav-list a {
     display: flex; align-items: center; min-height: 48px;
