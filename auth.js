@@ -281,7 +281,7 @@
                 // call fails the note simply comes back on the next load.
                 dismissNote(n);
                 if (n.site === 'gb') {
-                    window.open('https://giftingbutler.com', '_blank', 'noopener');
+                    window.open('https://giftingbutler-74395.web.app', '_blank', 'noopener');
                     return;
                 }
                 var panel = document.getElementById('notesPanel');
@@ -409,7 +409,6 @@
         moveEl(menu, slot);
         moveEl(document.getElementById('notesPanel'), document.getElementById('mobileNotesSlot'));
         moveEl(document.getElementById('authMenuSignOut'), document.getElementById('mobileSignOutSlot'));
-        moveEl(document.getElementById('authMenuDelete'), document.getElementById('mobileSignOutSlot'));
         setDrawerDupRows(false);
         document.body.classList.add('cc-phone-layout');
         syncPhoneChrome();
@@ -709,6 +708,7 @@
         var pwIn = document.getElementById('authPasswordInput');
         var submitBtn = document.getElementById('authSubmitBtn');
         var toggle = document.getElementById('authToggleMode');
+        var forgotBtn = document.getElementById('authForgotBtn');
         var title = document.getElementById('authTitle');
         var errEl = document.getElementById('authError');
         var googleBtn = document.getElementById('authGoogleBtn');
@@ -975,11 +975,18 @@
             toggle.textContent = m === 'signin'
                 ? "New here? Create an account"
                 : 'Already have an account? Sign in';
+            if (forgotBtn) forgotBtn.style.display = m === 'signin' ? '' : 'none';
             errEl.style.display = 'none';
         }
         function showErr(msg) {
             if (!msg) { errEl.style.display = 'none'; return; }
             errEl.textContent = msg;
+            errEl.style.color = '#ef4444';
+            errEl.style.display = 'block';
+        }
+        function showOk(msg) {
+            errEl.textContent = msg;
+            errEl.style.color = '#16a34a';
             errEl.style.display = 'block';
         }
         function openModal() { setMode('signin'); modal.style.display = 'flex'; }
@@ -1059,40 +1066,21 @@
             if (window.CC_MOBILE_NAV) window.CC_MOBILE_NAV.close();
             if (auth) auth.signOut();
         });
-        // Delete account (owner request, 2026-11-19): two taps — the
-        // first arms the button with the full warning, the second
-        // calls the shared deleteMyAccount endpoint, which erases
-        // the member's data on BOTH sites and the sign-in itself.
-        var menuDelBtn = document.getElementById('authMenuDelete');
-        if (menuDelBtn) menuDelBtn.addEventListener('click', function () {
-            if (!auth || !auth.currentUser) return;
-            if (!menuDelBtn.dataset.armed) {
-                menuDelBtn.dataset.armed = '1';
-                menuDelBtn.textContent = 'Tap again to permanently delete your account and everything saved with it';
-                setTimeout(function () {
-                    if (menuDelBtn.dataset.armed) { delete menuDelBtn.dataset.armed; menuDelBtn.textContent = 'Delete account'; }
-                }, 15000);
-                return;
-            }
-            menuDelBtn.disabled = true;
-            menuDelBtn.textContent = 'Deleting\u2026';
-            auth.currentUser.getIdToken().then(function (token) {
-                return postFn('deleteMyAccount', {}, token);
-            }).then(function (res) {
-                if (!res || !res.ok) throw new Error('bad');
-                closeMenu();
-                if (window.CC_MOBILE_NAV) window.CC_MOBILE_NAV.close();
-                if (auth) auth.signOut();
-                if (window.CC_TOAST) window.CC_TOAST('Your account has been deleted.');
-            }).catch(function () {
-                menuDelBtn.disabled = false;
-                delete menuDelBtn.dataset.armed;
-                menuDelBtn.textContent = 'Delete account';
-                if (window.CC_TOAST) window.CC_TOAST('That could not be deleted — try again.');
-            });
-        });
-
         toggle.addEventListener('click', function () { setMode(mode === 'signin' ? 'signup' : 'signin'); });
+
+        // Password reset (audit 2026-12-09: members who forgot their
+        // password had no self-serve path at all). Firebase sends the
+        // reset email; we never see or handle the password itself.
+        if (forgotBtn) forgotBtn.addEventListener('click', function () {
+            if (!auth) { showErr('Password reset is unavailable right now — please try again later.'); return; }
+            var email = (emailIn.value || '').trim().toLowerCase();
+            if (!email) { showErr('Type your email above first, then tap “Forgot your password?”'); return; }
+            forgotBtn.disabled = true;
+            auth.sendPasswordResetEmail(email)
+                .then(function () { showOk('Password reset email sent to ' + email + ' — check your inbox.'); })
+                .catch(function (err) { showErr(friendlyError(err)); })
+                .then(function () { forgotBtn.disabled = false; });
+        });
 
         if (googleBtn) googleBtn.addEventListener('click', function () {
             if (!auth) return;

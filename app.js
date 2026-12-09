@@ -1286,6 +1286,10 @@ function renderSaved() {
 
 function renderDeals() {
     dealGrid.innerHTML = '';
+    // The static deal snapshot (for search crawlers / no-JS) is
+    // replaced by the live feed the moment it first renders.
+    var snapEl = document.getElementById('dealSnapshot');
+    if (snapEl) snapEl.remove();
     // On phones every browsing view renders compact list rows while
     // the Saved view keeps the big cards (owner, 2026-11-15);
     // style.css keys the row layout off this class.
@@ -2083,6 +2087,7 @@ function openModal(deal) {
                 <button type="button" class="btn save-modal-btn ${hasSave(deal.id) ? 'saved' : ''}" data-save-id="${deal.id}" aria-pressed="${hasSave(deal.id) ? 'true' : 'false'}"><span style="vertical-align:-3px; margin-right:0.35rem; display:inline-block;">${SAVE_BOOKMARK_SVG}</span><span class="save-label">${hasSave(deal.id) ? 'Saved' : 'Save'}</span></button>
             </div>
         </div>
+        <p style="font-size:0.78rem; color:var(--text-secondary); margin:-0.25rem 0 1rem;">As an Amazon Associate, CommonCents earns from qualifying purchases — at no extra cost to you.</p>
         <p style="color:var(--text-secondary); margin-bottom:1.25rem; line-height:1.7;">${deal.description}</p>
         ${deal.dealNote ? `<div class="deal-note"><strong>How to get this price:</strong> ${deal.dealNote}</div>` : ''}
         ${deal.code ? `<div class="code-warning-box"><strong>⚠ Heads up:</strong> promo codes change all the time and can stop working at any moment. If this code doesn't work, Amazon will charge its regular price instead of the price above.</div>` : ''}
