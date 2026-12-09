@@ -708,6 +708,7 @@
         var pwIn = document.getElementById('authPasswordInput');
         var submitBtn = document.getElementById('authSubmitBtn');
         var toggle = document.getElementById('authToggleMode');
+        var forgotBtn = document.getElementById('authForgotBtn');
         var title = document.getElementById('authTitle');
         var errEl = document.getElementById('authError');
         var googleBtn = document.getElementById('authGoogleBtn');
@@ -974,11 +975,18 @@
             toggle.textContent = m === 'signin'
                 ? "New here? Create an account"
                 : 'Already have an account? Sign in';
+            if (forgotBtn) forgotBtn.style.display = m === 'signin' ? '' : 'none';
             errEl.style.display = 'none';
         }
         function showErr(msg) {
             if (!msg) { errEl.style.display = 'none'; return; }
             errEl.textContent = msg;
+            errEl.style.color = '#ef4444';
+            errEl.style.display = 'block';
+        }
+        function showOk(msg) {
+            errEl.textContent = msg;
+            errEl.style.color = '#16a34a';
             errEl.style.display = 'block';
         }
         function openModal() { setMode('signin'); modal.style.display = 'flex'; }
@@ -1059,6 +1067,20 @@
             if (auth) auth.signOut();
         });
         toggle.addEventListener('click', function () { setMode(mode === 'signin' ? 'signup' : 'signin'); });
+
+        // Password reset (audit 2026-12-09: members who forgot their
+        // password had no self-serve path at all). Firebase sends the
+        // reset email; we never see or handle the password itself.
+        if (forgotBtn) forgotBtn.addEventListener('click', function () {
+            if (!auth) { showErr('Password reset is unavailable right now — please try again later.'); return; }
+            var email = (emailIn.value || '').trim().toLowerCase();
+            if (!email) { showErr('Type your email above first, then tap “Forgot your password?”'); return; }
+            forgotBtn.disabled = true;
+            auth.sendPasswordResetEmail(email)
+                .then(function () { showOk('Password reset email sent to ' + email + ' — check your inbox.'); })
+                .catch(function (err) { showErr(friendlyError(err)); })
+                .then(function () { forgotBtn.disabled = false; });
+        });
 
         if (googleBtn) googleBtn.addEventListener('click', function () {
             if (!auth) return;
