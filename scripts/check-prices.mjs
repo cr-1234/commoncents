@@ -123,14 +123,25 @@ function fmtPrice(n) {
   if (Number.isInteger(n)) return String(n);
   return n.toFixed(2);
 }
+// A price's comma spelling ("1,199.99" / "1,299") — the one titles
+// use for $1,000+ prices. replacePriceToken previously only tried
+// the plain spellings, so it could never match "$1,199.99" in a
+// title: the 2026-12-09 04:24 run raised the MacBook 1225 to $1,299
+// while its title kept saying $1,199.99. The replacement also
+// keeps the comma style so the new figure reads like the old one.
+function commaPrice(n) {
+  return Number.isInteger(n)
+    ? n.toLocaleString('en-US')
+    : n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 function replacePriceToken(text, oldN, newN) {
   if (!text || oldN == null || newN == null || cents(oldN) === cents(newN)) return text;
-  const variants = [...new Set([fmtPrice(oldN), oldN.toFixed(2), String(oldN)])]
+  const variants = [...new Set([fmtPrice(oldN), oldN.toFixed(2), String(oldN), commaPrice(oldN)])]
     .sort((a, b) => b.length - a.length);
   let out = text;
   for (const v of variants) {
     const esc = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    out = out.replace(new RegExp('\\$' + esc + '(?![0-9.])', 'g'), '$' + fmtPrice(newN));
+    out = out.replace(new RegExp('\\$' + esc + '(?![0-9.])', 'g'), '$' + commaPrice(newN));
   }
   return out;
 }
@@ -902,6 +913,12 @@ async function main() {
   const survivors = entries.filter((e) => byId.has(e.obj.id));
   result.liveCountAfter = survivors.length;
   result.changed = result.changedDeals.length > 0 || result.shelved.length > 0 || result.purged.length > 0 || result.synced.length > 0;
+  // Re-scan titles AFTER this run's price changes: the pre-run scan
+  // cannot see a mismatch a price change just created (the 2026-12-09
+  // 04:24 run raised the MacBook 1225 to $1,299 while its title kept
+  // saying $1,199.99). This post-change scan is the authoritative
+  // one for what is about to go live.
+  result.titleMismatches = titlePriceMismatches(survivors.map((e) => e.obj));
   const newFeed = serializeFeed(header, survivors);
   const shelvedChanged = result.shelved.length > 0 || result.purged.length > 0 || shelvedStranded > 0;
   const newShelved = shelvedChanged ? JSON.stringify(shelved, null, 1) + '\n' : null;
