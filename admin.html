@@ -63,6 +63,13 @@
         .hero-card .lbl { color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.3rem; font-weight: 600; }
         .hero-card[data-goto] { cursor: pointer; }
         .hero-card[data-goto]:hover { border-color: #7C3AED; }
+        .hero-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.9rem; border-top: 1px solid var(--border-color); padding-top: 0.8rem; }
+        .hero-mini { background: rgba(91,45,142,0.05); border: 1.5px solid rgba(91,45,142,0.25); border-radius: 10px; padding: 0.45rem 0.7rem; text-align: center; }
+        .hero-mini .mini-num { font-size: 1.35rem; font-weight: 800; color: #5B2D8E; line-height: 1.1; }
+        .hero-mini .mini-lbl { font-size: 0.78rem; color: var(--text-secondary); font-weight: 600; margin-top: 0.15rem; }
+        .hero-mini-guest { border-color: rgba(220,38,38,0.55); background: rgba(220,38,38,0.05); }
+        .hero-mini-guest .mini-num { color: #dc2626; }
+        .hero-mini-guest .mini-lbl { color: #b91c1c; }
         .hero-card.hero-alert { border-color: #dc2626; box-shadow: 0 4px 14px rgba(220,38,38,0.13); }
         .hero-card.hero-alert .num { color: #dc2626; }
         .hero-card.hero-alert .lbl { color: #b91c1c; }
@@ -105,10 +112,14 @@
             <div class="admin-hero" id="todayTop">
                 <h2 class="admin-hero-title">Today — the numbers you check first</h2>
                 <div class="admin-hero-cards">
-                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div></div>
+                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div>
+                        <div class="hero-split">
+                            <div class="hero-mini hero-mini-guest"><div class="mini-num" id="statGuestToday">–</div><div class="mini-lbl">Not signed in</div></div>
+                            <div class="hero-mini"><div class="mini-num" id="statMemberToday">–</div><div class="mini-lbl">Members</div></div>
+                        </div>
+                    </div>
                     <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTodayBots">–</div><div class="lbl">Visits today — incl. bots</div></div>
                     <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
-                    <div class="hero-card hero-alert" data-goto="visits" title="Go to site visits by day"><div class="num" id="statGuestToday">–</div><div class="lbl">Visits today — not signed in</div></div>
                 </div>
             </div>
             <div class="admin-cards">
@@ -117,8 +128,8 @@
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicks">–</div><div class="lbl">Total clicks to Amazon</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViews">–</div><div class="lbl">Total deal views</div></div>
                 <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statMemberToday">–</div><div class="lbl">Visits today — members</div></div>
                 <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
+                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsMonth">–</div><div class="lbl">Site visits — last 30 days</div></div>
             </div>
             <p class="admin-note">Visits count every arrival, signed in or not (since Nov 30, 2026). "Separate visitors" counts each phone or computer once a day. A visit counts as a member visit when the visitor arrives signed in. No names or personal details are recorded.</p>
             <div class="visits-panel" id="visitsPanel">
@@ -753,14 +764,17 @@ function renderMembers() {
                 if (!v || !v.ok) return;
                 var days = v.days || {}, uniques = v.uniques || {};
                 var fmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
-                var week = 0;
-                for (var i = 0; i < 7; i++) {
-                    week += days[fmt.format(new Date(Date.now() - i * 86400000))] || 0;
+                var week = 0, month = 0;
+                for (var i = 0; i < 30; i++) {
+                    var dk = fmt.format(new Date(Date.now() - i * 86400000));
+                    if (i < 7) week += days[dk] || 0;
+                    month += days[dk] || 0;
                 }
                 document.getElementById('statVisitsToday').textContent = days[todayEt()] || 0;
                 document.getElementById('statVisitsTodayBots').textContent = (days[todayEt()] || 0) + ((v.botDays && v.botDays[todayEt()]) || 0);
                 document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
                 document.getElementById('statVisitsWeek').textContent = week;
+                document.getElementById('statVisitsMonth').textContent = month;
                 var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
                 document.getElementById('statMemberToday').textContent = memberToday;
                 document.getElementById('statGuestToday').textContent = Math.max(0, (days[todayEt()] || 0) - memberToday);
