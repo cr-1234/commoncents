@@ -3918,5 +3918,120 @@
   "shelvedAt": "2026-12-08",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1210,
+  "title": "Apple AirPods 5 Wireless Earbuds With Active Noise Cancellation For $89 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 89,
+  "originalPrice": 129,
+  "discount": 31,
+  "image": "https://m.media-amazon.com/images/I/618C8GA55KL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJB69GJL?tag=commoncents0050-20",
+  "description": "Apple's newest entry earbuds with active noise cancellation, Adaptive Audio and Live Translation, in the ultra-compact USB-C case. At $89 it's the lowest price ever, 31% off the $129 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796559891532,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/617I3Pv+AIL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-09",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1184,
+  "title": "BEAKEY Makeup Sponge 5-Pack For $6.49 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 6.49,
+  "originalPrice": 7.99,
+  "discount": 19,
+  "image": "https://m.media-amazon.com/images/I/61eRS4IVy+L._SL1100_.jpg",
+  "url": "https://www.amazon.com/dp/B01F36JEXE?tag=commoncents0050-20",
+  "description": "Five soft teardrop blenders in bright colors for liquid, cream and powder makeup, wet or dry. At $6.49 it's 19% off the $7.99 list — a stocking-stuffer price for a 5-pack.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796124088524,
+  "source": "hip2save",
+  "aud": "women",
+  "shelvedAt": "2026-12-09",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 6.49
+ },
+ {
+  "id": 1188,
+  "title": "Smartfood White Cheddar Popcorn 40-Count Box For $10.98 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 10.98,
+  "originalPrice": 21.96,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/91JqlN5OeOL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B01KQLULJW?tag=commoncents0050-20",
+  "description": "A 40-count box of Smartfood white cheddar popcorn, 100 calories a bag — the lunchbox and movie-night staple that disappears fast. At $10.98 with the clipped coupon it's half the $21.96 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796157009546,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Clip the 30% coupon on the Amazon product page to get this price — without the coupon, it's $15.68. Subscribe & Save takes it lower still.",
+  "shelvedAt": "2026-12-09",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 10.98
+ },
+ {
+  "id": 1189,
+  "title": "Logitech Litra Glow Streaming Light For $54.31 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 54.31,
+  "originalPrice": 69.99,
+  "discount": 22,
+  "image": "https://m.media-amazon.com/images/I/519wXP-d9DL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B097QZGRCQ?tag=commoncents0050-20",
+  "description": "A compact LED light that sits on top of your monitor and makes video calls look properly lit, with adjustable brightness and color temperature. At $54.31 it's 22% off the $69.99 list — the Black Friday price, back again.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796157009546,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-09",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 54.31
+ },
+ {
+  "id": 1176,
+  "title": "Arlo Essential 2K Pan/Tilt Indoor Security Camera For $22.26 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 22.26,
+  "originalPrice": 49.99,
+  "discount": 55,
+  "image": "https://m.media-amazon.com/images/I/61Id+k-brzL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FLLM4GBC?tag=commoncents0050-20",
+  "description": "A 2K pan-and-tilt indoor camera that follows motion around the room, with two-way audio and night vision — plus a month of Arlo Secure to try. Seventy percent off for Prime members.",
+  "dealNote": "Prime members — a 1-month Arlo Secure trial is included at checkout.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796038124456,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-09",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 22.26
  }
 ]
