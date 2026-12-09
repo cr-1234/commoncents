@@ -86,6 +86,13 @@
         .btn-del:hover { border-color: #5B2D8E; color: #5B2D8E; }
         .btn-del-forever { background: #fff; border: 1.5px solid #dc2626; color: #b91c1c; font-weight: 700; }
         .btn-del-forever:hover { background: #fef2f2; }
+        /* Round 3 (owner, 2026-12-09): labeled stat rows under the hero,
+           and the per-visitor math under Separate visitors today. */
+        .stat-row { margin-bottom: 1.3rem; }
+        .stat-row-title { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #5B2D8E; margin-bottom: 0.55rem; }
+        .stat-row .admin-cards { margin-bottom: 0; }
+        .visitor-split { margin-top: 0.7rem; font-size: 0.85rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); padding-top: 0.6rem; }
+        .mini-sub { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.12rem; min-height: 0.9em; }
     </style>
 </head>
 <body>
@@ -114,22 +121,46 @@
                 <div class="admin-hero-cards">
                     <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsToday">–</div><div class="lbl">Site visits today</div>
                         <div class="hero-split">
-                            <div class="hero-mini hero-mini-guest"><div class="mini-num" id="statGuestToday">–</div><div class="mini-lbl">Not signed in</div></div>
-                            <div class="hero-mini"><div class="mini-num" id="statMemberToday">–</div><div class="mini-lbl">Members</div></div>
+                            <div class="hero-mini hero-mini-guest"><div class="mini-num" id="statGuestToday">–</div><div class="mini-lbl">Not signed in</div><div class="mini-sub" id="statGuestVisitors"></div></div>
+                            <div class="hero-mini"><div class="mini-num" id="statMemberToday">–</div><div class="mini-lbl">Members</div><div class="mini-sub" id="statMemberVisitors"></div></div>
                         </div>
                     </div>
                     <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTodayBots">–</div><div class="lbl">Visits today — incl. bots</div></div>
-                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div></div>
+                    <div class="hero-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitorsToday">–</div><div class="lbl">Separate visitors today</div><div class="visitor-split" id="statVisitorSplit">Visits each: counting starts today</div></div>
                 </div>
             </div>
-            <div class="admin-cards">
-                <div class="admin-card" data-goto="deals" data-filter="live" title="Show the live deals"><div class="num" id="statLive">–</div><div class="lbl">Live deals</div></div>
-                <div class="admin-card" data-goto="deals" data-filter="shelved" title="Show the shelved deals"><div class="num" id="statShelf">–</div><div class="lbl">On the shelf (dead deals)</div></div>
-                <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicks">–</div><div class="lbl">Total clicks to Amazon</div></div>
-                <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViews">–</div><div class="lbl">Total deal views</div></div>
-                <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statToday">–</div><div class="lbl">Amazon clicks today</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Site visits — last 7 days</div></div>
-                <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsMonth">–</div><div class="lbl">Site visits — last 30 days</div></div>
+            <div class="stat-row">
+                <div class="stat-row-title">Site visits</div>
+                <div class="admin-cards">
+                    <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsWeek">–</div><div class="lbl">Last 7 days</div></div>
+                    <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsMonth">–</div><div class="lbl">Last 30 days</div></div>
+                    <div class="admin-card" data-goto="visits" title="Go to site visits by day"><div class="num" id="statVisitsTotal">–</div><div class="lbl">All time</div></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-row-title">Clicks to Amazon</div>
+                <div class="admin-cards">
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicks">–</div><div class="lbl">All time</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statToday">–</div><div class="lbl">Today</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicksWeek">–</div><div class="lbl">Last 7 days</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statClicksMonth">–</div><div class="lbl">Last 30 days</div></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-row-title">Deal views</div>
+                <div class="admin-cards">
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViews">–</div><div class="lbl">All time</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViewsToday">–</div><div class="lbl">Today</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViewsWeek">–</div><div class="lbl">Last 7 days</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="all" title="Go to the deals list"><div class="num" id="statViewsMonth">–</div><div class="lbl">Last 30 days</div></div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-row-title">On the site</div>
+                <div class="admin-cards">
+                    <div class="admin-card" data-goto="deals" data-filter="live" title="Show the live deals"><div class="num" id="statLive">–</div><div class="lbl">Live deals</div></div>
+                    <div class="admin-card" data-goto="deals" data-filter="shelved" title="Show the shelved deals"><div class="num" id="statShelf">–</div><div class="lbl">On the shelf (dead deals)</div></div>
+                </div>
             </div>
             <p class="admin-note">Visits count every arrival, signed in or not (since Nov 30, 2026). "Separate visitors" counts each phone or computer once a day. A visit counts as a member visit when the visitor arrives signed in. No names or personal details are recorded.</p>
             <div class="visits-panel" id="visitsPanel">
@@ -775,9 +806,22 @@ function renderMembers() {
                 document.getElementById('statVisitorsToday').textContent = uniques[todayEt()] || 0;
                 document.getElementById('statVisitsWeek').textContent = week;
                 document.getElementById('statVisitsMonth').textContent = month;
+                document.getElementById('statVisitsTotal').textContent = v.total || 0;
                 var memberToday = (v.memberDays && v.memberDays[todayEt()]) || 0;
                 document.getElementById('statMemberToday').textContent = memberToday;
                 document.getElementById('statGuestToday').textContent = Math.max(0, (days[todayEt()] || 0) - memberToday);
+                // Per-visitor math (backend counts start 2026-12-09):
+                // "Visits each: 5 · 1" under Separate visitors, and a
+                // "from N visitors" line inside each split mini.
+                var vt = v.visitorToday || [];
+                var each = vt.map(function (x) { return (x.g || 0) + (x.m || 0); }).sort(function (a, b) { return b - a; });
+                document.getElementById('statVisitorSplit').textContent = each.length
+                    ? 'Visits each: ' + each.join(' · ')
+                    : 'Visits each: per-visitor counting started today';
+                var gv = vt.filter(function (x) { return (x.g || 0) > 0; }).length;
+                var mv = vt.filter(function (x) { return (x.m || 0) > 0; }).length;
+                document.getElementById('statGuestVisitors').textContent = gv ? 'from ' + gv + (gv === 1 ? ' visitor' : ' visitors') : '';
+                document.getElementById('statMemberVisitors').textContent = mv ? 'from ' + mv + (mv === 1 ? ' visitor' : ' visitors') : '';
                 window._ccVisits = v;
                 renderVisitsPanel();
             }).catch(function () {});
@@ -792,19 +836,34 @@ function renderMembers() {
                 var clicks = (both[0] && both[0].clicks) || {};
                 var views = (both[1] && both[1].views) || {};
                 var today = todayEt();
+                var fmtD = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' });
+                var in7 = {}, in30 = {};
+                for (var di = 0; di < 30; di++) { var dk2 = fmtD.format(new Date(Date.now() - di * 86400000)); in30[dk2] = true; if (di < 7) in7[dk2] = true; }
+                function sumIn(map, set) { var sm = 0; Object.keys(map || {}).forEach(function (k) { if (set[k]) sm += map[k] || 0; }); return sm; }
                 var total = 0, todayTotal = 0, viewTotal = 0;
+                var clicksWeek = 0, clicksMonth = 0, viewsToday = 0, viewsWeek = 0, viewsMonth = 0;
                 Object.keys(clicks).forEach(function (id) {
                     if (id === '999999') return; // backend test id
                     total += clicks[id].total || 0;
                     todayTotal += (clicks[id].days && clicks[id].days[today]) || 0;
+                    clicksWeek += sumIn(clicks[id].days, in7);
+                    clicksMonth += sumIn(clicks[id].days, in30);
                 });
                 Object.keys(views).forEach(function (id) {
                     if (id === '999999') return; // backend test id
                     viewTotal += views[id].total || 0;
+                    viewsToday += (views[id].days && views[id].days[today]) || 0;
+                    viewsWeek += sumIn(views[id].days, in7);
+                    viewsMonth += sumIn(views[id].days, in30);
                 });
                 document.getElementById('statClicks').textContent = total;
                 document.getElementById('statViews').textContent = viewTotal;
                 document.getElementById('statToday').textContent = todayTotal;
+                document.getElementById('statClicksWeek').textContent = clicksWeek;
+                document.getElementById('statClicksMonth').textContent = clicksMonth;
+                document.getElementById('statViewsToday').textContent = viewsToday;
+                document.getElementById('statViewsWeek').textContent = viewsWeek;
+                document.getElementById('statViewsMonth').textContent = viewsMonth;
 
                 var byId = {};
                 live.forEach(function (d) { byId[d.id] = { deal: d, shelved: false }; });
