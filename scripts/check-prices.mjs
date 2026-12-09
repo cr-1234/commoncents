@@ -221,6 +221,80 @@ function titlePriceMismatches(deals) {
   return out;
 }
 
+// ---------- homepage deal snapshot (SEO, owner go 2026-12-09) ----------
+// index.html on main carries a static list of every live deal +
+// freebie between DEAL-SNAPSHOT markers, so crawlers and no-JS
+// visitors see real deal text (the app removes it on first render).
+// Refreshed here, in the main-landing worktree, from the final live
+// data — so it can never drift from the feed it mirrors. If the
+// markers are ever missing from index.html this quietly no-ops.
+function escHtmlS(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function buildSnapshotBlock(dealsArr, freebiesArr) {
+  const deals = (dealsArr || []).slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const today = new Date().toISOString().slice(0, 10);
+  const freebies = (freebiesArr || []).filter((f) => !f.expires || f.expires >= today)
+    .slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  const L = [];
+  L.push('<!-- DEAL-SNAPSHOT:START -->');
+  L.push('<section id="dealSnapshot" aria-label="Today\'s deals at a glance" style="max-width:1100px;margin:0 auto;padding:0 20px 2.5rem;">');
+  L.push('<h2 style="font-size:1.3rem;margin:0 0 0.75rem;">Today\'s deals</h2>');
+  L.push('<p style="color:var(--text-secondary);line-height:1.6;margin:0 0 1rem;">Every deal on CommonCents right now — hand-checked prices, updated through the day. Tap any deal for pictures, details, and the store link.</p>');
+  L.push('<ul style="line-height:1.9;margin:0;padding-left:1.2rem;">');
+  for (const d of deals) {
+    if (!d.title || !d.url) continue;
+    let line = '<li><a href="' + escHtmlS(d.url) + '">' + escHtmlS(d.title) + '</a> — $' + commaPrice(Number(d.price));
+    if (d.originalPrice && Number(d.originalPrice) > Number(d.price)) {
+      line += ' (was $' + commaPrice(Number(d.originalPrice)) + (d.discount ? ', ' + d.discount + '% off' : '') + ')';
+    }
+    L.push(line + '</li>');
+  }
+  L.push('</ul>');
+  if (freebies.length) {
+    L.push('<h2 style="font-size:1.3rem;margin:1.75rem 0 0.75rem;">Free stuff</h2>');
+    L.push('<ul style="line-height:1.9;margin:0;padding-left:1.2rem;">');
+    for (const f of freebies) {
+      if (!f.title || !f.url) continue;
+      L.push('<li><a href="' + escHtmlS(f.url) + '">' + escHtmlS(f.title) + '</a> — Free</li>');
+    }
+    L.push('</ul>');
+  }
+  L.push('</section>');
+  L.push('<!-- DEAL-SNAPSHOT:END -->');
+  return L.join('\n');
+}
+function loadDealsFromText(text) {
+  const deals = [];
+  const stub = { push: (...a) => deals.push(...a) };
+  eval(text.replace('deals.push', 'stub.push'));
+  return deals;
+}
+function loadFreebiesFromText(text) {
+  let freebies = [];
+  eval(text.replace('const freebies =', 'freebies ='));
+  return freebies;
+}
+// Regenerate the snapshot inside a main worktree. Returns true when
+// index.html changed (caller commits it before pushing).
+function regenSnapshotInWorktree(wtDir) {
+  const idxPath = path.join(wtDir, 'index.html');
+  if (!fs.existsSync(idxPath)) return false;
+  let html = fs.readFileSync(idxPath, 'utf8');
+  const START = '<!-- DEAL-SNAPSHOT:START -->', END = '<!-- DEAL-SNAPSHOT:END -->';
+  const i = html.indexOf(START), j = html.indexOf(END);
+  if (i < 0 || j < 0 || j < i) return false;
+  const deals = loadDealsFromText(fs.readFileSync(path.join(wtDir, 'feed-data.js'), 'utf8'));
+  let freebies = [];
+  try { freebies = loadFreebiesFromText(fs.readFileSync(path.join(wtDir, 'freebies-data.js'), 'utf8')); } catch {}
+  const block = buildSnapshotBlock(deals, freebies);
+  const next = html.slice(0, i) + block + html.slice(j + END.length);
+  if (next === html) return false;
+  fs.writeFileSync(idxPath, next);
+  return true;
+}
+
 // ---------- result / report plumbing ----------
 const result = {
   ok: false, dryRun: DRY, gated: false, changed: false,
@@ -1032,6 +1106,18 @@ async function main() {
       }
       await sh('git', ['add', ...changedFiles], { cwd: wt });
       await sh('git', ['commit', '-m', commitMsg], { cwd: wt });
+    }
+    // Refresh the homepage deal snapshot from the worktree's final
+    // data files (the SEO block in main's index.html; helpers above).
+    // A failure here must never block the price landing itself.
+    try {
+      if (regenSnapshotInWorktree(wt)) {
+        await sh('git', ['add', 'index.html'], { cwd: wt });
+        await sh('git', ['commit', '-m', 'Refresh the homepage deal snapshot (script)'], { cwd: wt });
+        result.notes.push('Homepage deal snapshot refreshed.');
+      }
+    } catch (e) {
+      result.notes.push('Deal snapshot refresh skipped: ' + (e && e.message ? e.message : e));
     }
     await gitNet(['push', 'origin', 'HEAD:main'], { cwd: wt });
   } finally {

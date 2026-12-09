@@ -1286,6 +1286,10 @@ function renderSaved() {
 
 function renderDeals() {
     dealGrid.innerHTML = '';
+    // The static deal snapshot (for search crawlers / no-JS) is
+    // replaced by the live feed the moment it first renders.
+    var snapEl = document.getElementById('dealSnapshot');
+    if (snapEl) snapEl.remove();
     // On phones every browsing view renders compact list rows while
     // the Saved view keeps the big cards (owner, 2026-11-15);
     // style.css keys the row layout off this class.
