@@ -189,12 +189,33 @@ function titleOverlap(dealTitle, recTitle) {
   };
 }
 
+// ---------- title-price guard ----------
+// Owner rule, 2026-12-09, after the Hisense 1091 title sat wrong
+// for two days: this checker verifies the price FIELD against
+// Amazon, so a stale price written inside the title text
+// ("...For $1,297.99 From Amazon") is invisible to it. Every $
+// figure in a deal title is meant to be the deal price — flag any
+// that is not. The scan is local and free, so it runs on every
+// run, overnight-gated ones included. Report-only here: the run's
+// report carries it and the title is corrected the same run (the
+// cron job body holds that fix step).
+function titlePriceMismatches(deals) {
+  const out = [];
+  for (const d of deals) {
+    const amounts = [...String(d.title || '').matchAll(/\$\s?([0-9][0-9,]*\.?[0-9]*)/g)]
+      .map((m) => parseFloat(m[1].replace(/,/g, '')));
+    const bad = amounts.filter((p) => Math.abs(p - Number(d.price)) > 0.005);
+    if (bad.length) out.push({ id: d.id, title: d.title, price: d.price, titlePrices: bad });
+  }
+  return out;
+}
+
 // ---------- result / report plumbing ----------
 const result = {
   ok: false, dryRun: DRY, gated: false, changed: false,
   runAtET: null, checkedCount: 0, liveCountBefore: 0, liveCountAfter: 0,
   changedDeals: [], shelved: [], rotated: [], noInterest: [], purged: [], dropped: [], synced: [],
-  needsReview: [], notes: [],
+  needsReview: [], titleMismatches: [], notes: [],
   bdCc2UsedThisRun: 0, bdOrigUsedThisRun: 0, tallyUsed: null, tallyWarning: false,
   decodoUsedThisRun: 0, apifyUsedThisRun: 0, nimbleUsedThisRun: 0,
   scrapedoUsedThisRun: 0, serpapiUsedThisRun: 0, zenrowsUsedThisRun: 0,
@@ -230,6 +251,7 @@ function writeOutputs() {
     if (result.liveVerified) L.push('Verified on the live site (commoncentsdeals.com).');
     if (result.changed && !result.liveVerified && !DRY) L.push('WARNING: the change did NOT reach the live site — it is on the preview only.');
   }
+  for (const t of result.titleMismatches) L.push(`TITLE PRICE WRONG: deal ${t.id} (${t.title}) — the title says $${fmtPrice(t.titlePrices[0])} but the deal price is $${fmtPrice(t.price)}. The title text needs correcting to match.`);
   if (result.tallyWarning) L.push(`Heads-up: the new Bright Data account (the commoncents.help one) has used about ${result.tallyUsed} of its 5,000 free checks this month, so at the current pace it will run out soon and it is time to open the next account.`);
   for (const n of result.notes) L.push(`Note: ${n}`);
   fs.writeFileSync(REPORT_FILE, L.join('\n') + '\n');
@@ -537,6 +559,12 @@ async function main() {
   // 6 full checks a day, same Bright Data spend.)
   if ((et.hour === 1 || et.hour === 22) && !IGNORE_GATE) {
     result.ok = true; result.gated = true;
+    // The title-price scan is local and free — it runs even on
+    // gated runs so a wrong title price surfaces within 3 hours.
+    try {
+      const g = parseFeed(fs.readFileSync(FEED_FILE, 'utf8'));
+      result.titleMismatches = titlePriceMismatches(g.deals.map((e) => e.obj));
+    } catch (e) { /* the scan never breaks the gate path */ }
     appendDailyLog([`CommonCents price check ${et.hhmm} ET: overnight gate (hour ${et.hour}) — skipped, no Bright Data used. (script)`]);
     writeOutputs();
     console.log('GATED');
@@ -553,6 +581,7 @@ async function main() {
   const { header, deals: entries } = parseFeed(feedText);
   let shelved = JSON.parse(fs.readFileSync(SHELVED_FILE, 'utf8'));
   result.liveCountBefore = entries.length;
+  result.titleMismatches = titlePriceMismatches(entries.map((e) => e.obj));
   const byId = new Map(entries.map((e) => [e.obj.id, e]));
   const checkDeals = entries.filter((e) => e.obj.id !== EXEMPT_ID).map((e) => e.obj);
 
