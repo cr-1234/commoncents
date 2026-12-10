@@ -4253,5 +4253,28 @@
   "shelvedAt": "2026-12-10",
   "shelvedReason": "Price rose to $304.11 — only about 8% off the $329.99 list (posted $263.99)",
   "lastSeenPrice": 304.11
+ },
+ {
+  "id": 1146,
+  "title": "Mr. Sketch Scented Markers Chisel Tip 12-Count For $5.98 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 5.98,
+  "originalPrice": 15.73,
+  "discount": 62,
+  "image": "https://m.media-amazon.com/images/I/81Gi6uW9L6L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B00006IFH0?tag=commoncents0050-20",
+  "description": "Twelve chisel-tip markers that smell like the fruit on the label — raspberry, watermelon, cherry and nine more. A classic for the coloring table, and a natural stocking stuffer at this price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795777989568,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Subscribe & Save takes it to $5.68 at checkout.",
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
