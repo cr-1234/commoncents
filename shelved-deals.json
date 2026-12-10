@@ -4231,5 +4231,27 @@
   "shelvedAt": "2026-12-10",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 99.99
+ },
+ {
+  "id": 1257,
+  "title": "LEGO ONE PIECE The Baratie Floating Restaurant Building Set (75640) For $263.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 263.99,
+  "originalPrice": 329.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/815BEBAxvSL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DRW5PX4B?tag=commoncents0050-20",
+  "description": "The 3,402-piece Baratie floating restaurant from Netflix's ONE PIECE, with ten minifigures including Luffy, Zoro, Nami and Sanji and a fully detailed interior. At $263.99 it's 20% off the $329.99 list — the lowest price yet for this adult display set.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796903418567,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "Price rose to $304.11 — only about 8% off the $329.99 list (posted $263.99)",
+  "lastSeenPrice": 304.11
  }
 ]
