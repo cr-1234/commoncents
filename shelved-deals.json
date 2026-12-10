@@ -4103,5 +4103,106 @@
   "shelvedAt": "2026-12-09",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1198,
+  "title": "LEGO Sunflowers Building Set 40524 For $8.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 8.99,
+  "originalPrice": 14.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/71RUAdpRlQL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FNRXHL41?tag=commoncents0050-20",
+  "description": "Three brick-built sunflowers with bendable green stems — a cheerful little build for a desk, shelf or windowsill, and a gift that never wilts. At $8.99 it's 40% off the $14.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796289893847,
+  "source": "bensbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81PS7WX3qhL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71-1J-4PtHL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/719a+KagIKL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81U+DUEmtPL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71aTXdAEZ5L._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 8.99
+ },
+ {
+  "id": 1199,
+  "title": "Alienware 34″ 240Hz QD-OLED Curved Gaming Monitor AW3425DW For $559.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 559.99,
+  "originalPrice": 799.99,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/71Qi5OrmPWL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0F6724X5N?tag=commoncents0050-20",
+  "description": "A 34-inch QD-OLED ultrawide with a 240Hz refresh, 0.03ms response and an 1800R curve — the big-screen gaming upgrade, with DisplayHDR TrueBlack 400. At $559.99 it's 30% off the $799.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796289893847,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81TmjWgmoyL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71J+iEmgYNL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71M+48bfMCL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71cP+jufLyL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 559.99
+ },
+ {
+  "id": 1187,
+  "title": "Nanit Smart Baby Video Monitor Pro Edition With Floor Stand And 2-Way Audio For $231.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 231.99,
+  "originalPrice": 289.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/61cqkZ6CHoL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FTSL4FXJ?tag=commoncents0050-20",
+  "description": "A 1080p Wi-Fi baby camera on an adjustable floor stand with a bird's-eye view, two-way audio and sleep tracking in the app. At $231.99 it's 20% off the $289.99 list — the holiday gift new parents actually use every night.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796124088524,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 231.99
+ },
+ {
+  "id": 1195,
+  "title": "Greenworks 1900 PSI Electric Pressure Washer For $99.99 From Amazon",
+  "category": "tools",
+  "fc": "Tools",
+  "price": 99.99,
+  "originalPrice": 179.99,
+  "discount": 44,
+  "image": "https://m.media-amazon.com/images/I/71mNJ7xNuzL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DC11BZKC?tag=commoncents0050-20",
+  "description": "A compact 1,900 PSI electric pressure washer with a 20-foot hose and a 35-foot cord — enough punch for driveways, decks and siding without the gas hassle. At $99.99 it's 44% off the $179.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796211011014,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-10",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 99.99
  }
 ]
