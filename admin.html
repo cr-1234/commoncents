@@ -101,6 +101,7 @@
             <h1>CommonCents Admin</h1>
             <div style="display:flex; gap:0.5rem;">
                 <button type="button" class="btn-refresh" id="adminRefresh" style="margin-left:0;">Refresh</button>
+                <span class="admin-note" id="headerUpdated" style="align-self:center;"></span>
                 <a class="btn" href="index.html" style="text-decoration:none;">Go to site</a>
                 <button type="button" class="btn" id="adminSignOut" style="display:none;">Sign out</button>
             </div>
@@ -436,9 +437,9 @@
             });
         }
 
-        function stampUpdated(id) {
+        function stampUpdated(id, prefix) {
             var el = document.getElementById(id);
-            if (el) el.textContent = '· Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+            if (el) el.textContent = (prefix === undefined ? '· ' : prefix) + 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
         }
 
         // Refresh must reload the deal list itself, not just the
@@ -877,6 +878,7 @@ function renderMembers() {
                 dealRowsCache = rows;
                 renderDeals();
                 stampUpdated('dashUpdated');
+                stampUpdated('headerUpdated', '');
             }).catch(function () {
                 document.getElementById('clickRows').innerHTML = '<tr><td colspan="8">Could not load click counts.</td></tr>';
             });
