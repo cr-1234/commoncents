@@ -4224,5 +4224,190 @@
   "shelvedAt": "2026-12-10",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1180,
+  "title": "NIIMBOT B1 Label Maker For $26.99 From Amazon",
+  "category": "general",
+  "fc": "General",
+  "price": 26.99,
+  "originalPrice": 34.99,
+  "discount": 23,
+  "image": "https://m.media-amazon.com/images/I/71RX6GaRysL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0BCW4YMR8?tag=commoncents0050-20",
+  "description": "A pocket-size Bluetooth label printer that prints 2-inch labels from your phone — pantry jars, cords, toy bins, small-business packaging. At $26.99 it's 23% off the $34.99 list.",
+  "dealNote": "Plus, code E24FTB6U takes another $7.80 off at checkout, dropping it to $14.99 — the $26.99 price above doesn't need a code.",
+  "bonusCode": "E24FTB6U",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796061061299,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Price rose to $34.99 from $26.99 with no list price — jump over 25%",
+  "lastSeenPrice": 34.99
+ },
+ {
+  "id": 1253,
+  "title": "Ferrero Rocher 16-Count Hazelnut Milk Chocolate Gift Box For $5.99 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 5.99,
+  "originalPrice": 9.17,
+  "discount": 35,
+  "image": "https://m.media-amazon.com/images/I/81+RYDxZMnL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0002XO5W4?tag=commoncents0050-20",
+  "description": "The classic gold-wrapped hazelnut chocolates — a whole hazelnut in creamy filling, crisp wafer, and milk chocolate — for $5.99 a box, 35% off the $9.17 list. Stocking-stuffer gold, literally.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796819094112,
+  "source": "slickdeals",
+  "aud": "all",
+  "dealNote": "Buying 3 with Subscribe & Save stacks a 15% multi-buy discount on top of the $5.99 single-box price.",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $9.17 is at or above the $9.17 list price",
+  "lastSeenPrice": 9.17
+ },
+ {
+  "id": 1252,
+  "title": "Goodal Vitamin C Dark Spot Brightening Routine Set For $18.90 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 18.9,
+  "originalPrice": 19.9,
+  "discount": 5,
+  "image": "https://m.media-amazon.com/images/I/71NnM4mGMtL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0H74VZ1CC?tag=commoncents0050-20",
+  "description": "A full K-beauty brightening routine — vitamin C serum, cream, and eye cream with 5% niacinamide and green tangerine — for $18.90, down from $29.93. Rated 4.8 stars.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796819094112,
+  "source": "slickdeals",
+  "aud": "women",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Discount under 12%",
+  "lastSeenPrice": 18.9
+ },
+ {
+  "id": 1203,
+  "title": "LEGO Star Wars The Mandalorian & Grogu's Speeder Bike Building Set (75436) For $6.64 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 6.64,
+  "originalPrice": 9.99,
+  "discount": 34,
+  "image": "https://m.media-amazon.com/images/I/71vwxzRPaIL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FMS521QK?tag=commoncents0050-20",
+  "description": "A 58-piece LEGO Star Wars set with The Mandalorian minifigure and Grogu riding along in the satchel — a quick build and an easy stocking stuffer. At $6.64 it's 34% off the $9.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297431134,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 6.64
+ },
+ {
+  "id": 1204,
+  "title": "Garmin Venu 3 45mm Fitness GPS Smartwatch (Black) For $292.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 292.99,
+  "originalPrice": 449.99,
+  "discount": 35,
+  "image": "https://m.media-amazon.com/images/I/710KBjTYCeL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CDC6H66Y?tag=commoncents0050-20",
+  "description": "Garmin's flagship health smartwatch with a bright AMOLED display, up to 14 days of battery, sleep coaching and Body Battery energy monitoring. At $292.99 it's 35% off the $449.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297430134,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 292.99
+ },
+ {
+  "id": 1205,
+  "title": "WavyTalk Blown Away Ionic Hair Dryer With Diffuser For $33.21 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 33.21,
+  "originalPrice": 49.99,
+  "discount": 34,
+  "image": "https://m.media-amazon.com/images/I/61SQTwMX9UL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0C5R836QJ?tag=commoncents0050-20",
+  "description": "The #1 best-selling hair dryer on Amazon — 1875W of ionic, ceramic drying with a diffuser, concentrator and comb nozzle included. At $33.21 it's 34% off the $49.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297429134,
+  "source": "hip2save",
+  "aud": "women",
+  "dealNote": "Plus, code BI3GQ3CW takes it down to $19.99 at checkout.",
+  "bonusCode": "BI3GQ3CW",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 33.21
+ },
+ {
+  "id": 1208,
+  "title": "Samsung 25″ Odyssey G4 (G40H) 300Hz FHD Gaming Monitor For $144.48 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 144.48,
+  "originalPrice": 169.99,
+  "discount": 15,
+  "image": "https://m.media-amazon.com/images/I/81DhrXElQIL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GVZ837Q3?tag=commoncents0050-20",
+  "description": "A 25-inch 300Hz Fast IPS panel with a 1ms response time and FreeSync Premium — the quickest screen in its price class. At $144.48 it’s the lowest price ever tracked for this monitor, 15% off its $169.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796333098455,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61ZOZA-p1sL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51GamRALPpL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 144.48
+ },
+ {
+  "id": 1201,
+  "title": "LEGO Marvel The Fantastic Four H.E.R.B.I.E. Building Set (76339) For $44.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 44.99,
+  "originalPrice": 74.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/81HAKPvd7mL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G2T3J4M3?tag=commoncents0050-20",
+  "description": "The Fantastic Four's robot sidekick as a 747-piece LEGO build, with turning tape-recorder eyes and articulated arms and fingers. At $44.99 it's 40% off the $74.99 list — the lowest price ever from Amazon.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796297433134,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 44.99
  }
 ]
