@@ -4409,5 +4409,30 @@
   "shelvedAt": "2026-12-11",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 44.99
+ },
+ {
+  "id": 1210,
+  "title": "Apple AirPods 5 Wireless Earbuds With Active Noise Cancellation For $89 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 89,
+  "originalPrice": 129,
+  "discount": 31,
+  "image": "https://m.media-amazon.com/images/I/618C8GA55KL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJB69GJL?tag=commoncents0050-20",
+  "description": "Apple's newest entry earbuds with active noise cancellation, Adaptive Audio and Live Translation, in the ultra-compact USB-C case. At $89 it's the lowest price ever, 31% off the $129 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796903420567,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/617I3Pv+AIL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
