@@ -4434,5 +4434,53 @@
   "shelvedAt": "2026-12-11",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1262,
+  "title": "LEGO Speed Champions Oracle Red Bull Racing RB20 F1 Race Car (77243) For $15.39 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 15.39,
+  "originalPrice": 26.99,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/81b1HRYwziL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DHLFGNMM?tag=commoncents0050-20",
+  "description": "A 251-piece build of Red Bull's RB20 Formula 1 car, complete with rear wing, halo bar, Pirelli-marked tires, and a driver minifigure in team gear. At $15.39 it's 43% off the $26.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796924954389,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1264,
+  "title": "Bluey Cruise Ship Playset With Slide And 15+ Accessories For $24.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 24.99,
+  "originalPrice": 64.99,
+  "discount": 62,
+  "image": "https://m.media-amazon.com/images/I/71iCE-uOicL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GFXMLVWS?tag=commoncents0050-20",
+  "description": "Bluey and Bingo's cruise ship folds open into five play areas — bunk beds, a dining table, a rock-climbing wall, a parasail, and a waterslide into the pool — with a detachable boat and 15-plus accessories. At $24.99 it's 62% off the $64.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796935762891,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71iSXBhjUzL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71B9bXC1gAL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-11",
+  "shelvedReason": "Price rose to $64.99 from $24.99 with no list price — jump over 25%",
+  "lastSeenPrice": 64.99
  }
 ]
