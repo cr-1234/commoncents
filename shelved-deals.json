@@ -4750,5 +4750,28 @@
   "shelvedAt": "2026-12-13",
   "shelvedReason": "Price rose to $39.88 — only about 0% off the $39.99 list (posted $19.99)",
   "lastSeenPrice": 39.88
+ },
+ {
+  "id": 1194,
+  "title": "Orgain Organic Vegan Protein Powder Vanilla Bean 1.02 Lb For $14.99 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 14.99,
+  "originalPrice": 19.98,
+  "discount": 25,
+  "image": "https://m.media-amazon.com/images/I/71VRK8odj7L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B01BGQ1HMQ?tag=commoncents0050-20",
+  "description": "A tub of Orgain's plant-based protein — 21 grams a serving, 150 calories, under a gram of sugar, in creamy vanilla bean. At $14.99 with the clipped coupon it's 25% off the $19.98 list.",
+  "dealNote": "Clip the 25% coupon on the Amazon product page to get this price — without the coupon, it's $19.98. Subscribe & Save takes it lower still.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796211012014,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-13",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $19.98 is at or above the $19.98 list price",
+  "lastSeenPrice": 19.98
  }
 ]
