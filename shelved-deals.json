@@ -4751,5 +4751,30 @@
   "shelvedAt": "2026-12-13",
   "shelvedReason": "Coupon gone — no coupon on the page and live base price $19.98 is at or above the $19.98 list price",
   "lastSeenPrice": 19.98
+ },
+ {
+  "id": 1274,
+  "title": "Apple AirPods 5 With Active Noise Cancellation And Wireless Charging Case For $104 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 104,
+  "originalPrice": 149,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/61UysjAXuXL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJB76H2V?tag=commoncents0050-20",
+  "description": "Apple's newest open-fit AirPods with active noise cancellation, personalized spatial audio, live translation and the upgraded wireless charging case with Find My. At $104 it's the best price yet — 30% under the $149 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797076502108,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/616xwwyE7zL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-13",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
