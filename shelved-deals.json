@@ -4775,5 +4775,32 @@
   "shelvedAt": "2026-12-13",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 14.26
+ },
+ {
+  "id": 1278,
+  "title": "Final Fantasy VII Remake Intergrade For Nintendo Switch 2 (Game-Key Card) For $19.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 19.99,
+  "originalPrice": 39.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/71NFLuRBUZL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FR6937TP?tag=commoncents0050-20",
+  "description": "The expanded remake of the Midgar chapter, with the Yuffie INTERmission episode included, on a Switch 2 game-key card. At $19.99 it's half the $39.99 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797162793111,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71bw7Tc+4rL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71iL7MIXDUL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71obUO2kqkL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-13",
+  "shelvedReason": "Price rose to $39.88 — only about 0% off the $39.99 list (posted $19.99)",
+  "lastSeenPrice": 39.88
  }
 ]
