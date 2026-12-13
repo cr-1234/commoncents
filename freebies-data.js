@@ -133,6 +133,7 @@
 // (code had to be entered Nov 30, so a reader finding it now can't
 // get it). Next expiry is Smoothie King Dec 1 (today).
 // Removed 2026-12-02 (morning batch): Smoothie King free peppermint smoothie — its expires date (2026-12-01) has passed. Same pass: all 10 remaining entries re-checked — Starbucks/Krispy Kreme/Baskin-Robbins/Lowe's/JCPenney/Michaels/PetSmart/Recreation.gov pages answer 200; Panera/Denny's answer 403 and Macy's rules link 403 to curl (bot protection, not a 404 — kept). No new freebies: both aggregator feeds failed to resolve this run (Hip2Save freebies feed empty, Hunt4Freebies 403).
+// Pruned 2026-12-13 (morning batch): freebies 6 (Lowe's trolley workshop) and 8 (JCPenney LEGO snowman) — both expired 2026-12-12. Standing entries re-checked: Starbucks/Krispy Kreme/Baskin-Robbins/SiriusXM answer 200; Panera/Denny's 403 (bot protection, not 404 — kept). No new freebies added this batch.
 const freebies = [
     {
         id: 1,
@@ -193,30 +194,6 @@ const freebies = [
         expires: null,
         votes: { up: 0, down: 0 },
         howTo: "Join Denny's Rewards free and add your birthday to your account; the free Everyday Value Slam birthday reward is added for members to use around their birthday."
-    },
-    {
-        id: 6,
-        ts: 1763225298000,
-        title: "Free Holiday Trolley Car Kids Workshop At Lowe's",
-        store: "Lowe's",
-        image: "img/freebie-lowes-trolley.jpg",
-        description: "Lowe's free monthly kids workshop turns festive in December: little builders assemble and decorate a classic holiday trolley car, with all supplies included, and take their finished trolley home.",
-        url: "https://www.lowes.com/diy-projects-and-ideas/workshops",
-        expires: "2026-12-12",
-        votes: { up: 0, down: 0 },
-        howTo: "Join MyLowe's Rewards free, create a Kids Profile, then reserve a spot for Saturday, December 12, 2026 (10 a.m. to 1 p.m., in-store) on Lowe's workshops page — registration opened November 14 and spots go fast. Built for kids ages 4 to 11, with a parent or guardian along."
-    },
-    {
-        id: 8,
-        ts: 1763596528000,
-        title: "Free LEGO Snowman Ornament Build At JCPenney",
-        store: "JCPenney",
-        image: "img/freebie-jcpenney-snowman.jpg",
-        description: "JCPenney's free Kids Zone event on Saturday, December 12 lets kids build their own LEGO snowman ornament from real LEGO bricks and take it home — plus a craft ID badge with lanyard and a collector's pin, all free while supplies last.",
-        url: "https://www.jcpenney.com/m/kids-club",
-        expires: "2026-12-12",
-        votes: { up: 0, down: 0 },
-        howTo: "Just visit a participating JCPenney store on Saturday, December 12, 2026, between 11 a.m. and noon local time. Kids must be there in person with a parent or guardian, and crafts are first come, first served while supplies last."
     },
     {
         id: 9,
