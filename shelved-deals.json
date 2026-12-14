@@ -4776,5 +4776,32 @@
   "shelvedAt": "2026-12-13",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1271,
+  "title": "Mattel Minecraft 12-Inch Posable Steve Action Figure For $11.14 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 11.14,
+  "originalPrice": 16.99,
+  "discount": 34,
+  "image": "https://m.media-amazon.com/images/I/81iDatJVxyL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0D9R8GPTM?tag=commoncents0050-20",
+  "description": "A big 12-inch Steve figure from A Minecraft Movie with posable head and legs and his pixel sword included. At $11.14 it's 34% under its $16.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797076502105,
+  "source": "bensbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81mn0yhpY9L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/717tEggGJNL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71oi9RThmOL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-13",
+  "shelvedReason": "Price rose to $16.99 from $11.14 with no list price — jump over 25%",
+  "lastSeenPrice": 16.99
  }
 ]
