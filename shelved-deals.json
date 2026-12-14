@@ -5024,5 +5024,34 @@
   "shelvedAt": "2026-12-14",
   "shelvedReason": "Coupon gone — no coupon on the page and live base price $58 is at or above the $58 list price",
   "lastSeenPrice": 58
+ },
+ {
+  "id": 1276,
+  "title": "PowerA Enhanced Wireless Controller For Nintendo Switch/Switch 2 (Pokémon Blossom) For $30.29 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 30.29,
+  "originalPrice": 69.99,
+  "discount": 57,
+  "image": "https://m.media-amazon.com/images/I/713p8hdGyML._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0D79G8K7K?tag=commoncents0050-20",
+  "description": "PowerA's officially licensed Pokémon Blossom wireless controller for Switch and Switch 2, with Bluetooth, two mappable back buttons and up to 30 hours per charge. At $30.29 it's 57% off the $69.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797108571675,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/714umpC9PcL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71qC9fmPduL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61YH-eLSD7L._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71zs4VfCNaL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61wqN3QBv9L._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-14",
+  "shelvedReason": "Price rose to $67.86 — only about 3% off the $69.99 list (posted $30.29)",
+  "lastSeenPrice": 67.86
  }
 ]
