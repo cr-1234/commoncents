@@ -208,18 +208,6 @@ const freebies = [
         howTo: "Just stop by a participating Michaels store on Saturday, December 5, 12 or 19 between 10 a.m. and noon — no registration needed. December 5 makes a sliding holiday card, December 12 paints wooden ornaments, and December 19 decorates cookies; supplies are included and kids should be there with a parent or guardian."
     },
     {
-        id: 12,
-        ts: 1763981268000,
-        title: "Free Pet Photos With Santa At PetSmart",
-        store: "PetSmart",
-        image: "img/freebie-petsmart-santa.jpg",
-        description: "PetSmart is bringing back its free Photos with Santa event: bring your dog, cat or small pet to any PetSmart store on December 12 or 13 between 2 and 5 p.m. and an associate dressed as Santa will pose with them for a festive holiday photo — completely free, with no purchase needed.",
-        url: "https://www.prnewswire.com/news-releases/petsmart-brings-back-beloved-holiday-tradition-with-free-pet-photos-with-santa-dec-12-13-302939480.html",
-        expires: "2026-12-13",
-        votes: { up: 0, down: 0 },
-        howTo: "Just show up at a participating PetSmart store on Saturday, December 12 or Sunday, December 13, 2026, between 2 and 5 p.m. local time. You will get a numbered ticket at check-in, then listen for your pet's name to be called when Santa is ready. Pets must follow PetSmart's in-store pet policy."
-    },
-    {
         id: 15,
         ts: 1796124209338,
         title: "Free Christmas Tree Permit For Fourth Graders With An Every Kid Outdoors Pass",
