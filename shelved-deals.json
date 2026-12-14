@@ -4803,5 +4803,56 @@
   "shelvedAt": "2026-12-13",
   "shelvedReason": "Price rose to $16.99 from $11.14 with no list price — jump over 25%",
   "lastSeenPrice": 16.99
+ },
+ {
+  "id": 1153,
+  "title": "Insignia 55-Inch Class QF Series QLED 4K UHD Smart Fire TV For $229.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 229.99,
+  "originalPrice": 399.99,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/81cwwgKRN8L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DW9JZKWK?tag=commoncents0050-20",
+  "description": "A 55-inch QLED 4K set with Fire TV built in and Alexa voice remote — bright quantum-dot color and every streamer on the home screen. Half off its $399.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796819094112,
+  "source": "bensbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61AHIS4ZSOL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51Qhboo4WrL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71XUpQtHEcL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81nCOhWVO8L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81MY-7li4uL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-14",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1279,
+  "title": "LEGO Technic Mack LR Electric Garbage Truck 42167 (503 Pieces) For $26.39 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 26.39,
+  "originalPrice": 32.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/81lsODMw6tL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CGY4YRSJ?tag=commoncents0050-20",
+  "description": "A 503-piece Technic garbage truck with a working side loader that grabs, lifts and tips the bins, plus steering from the cab. At $26.39 it's 20% off the $32.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797162792111,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-14",
+  "shelvedReason": "Price rose to $32.99 from $26.39 with no list price — jump over 25%",
+  "lastSeenPrice": 32.99
  }
 ]
