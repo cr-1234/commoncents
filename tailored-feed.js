@@ -181,6 +181,23 @@
         }
     }
 
+    // Revived deals the visitor has opened SINCE they came back:
+    // {dealId: revival ts}. A BACK AGAIN badge shows until the visitor
+    // opens the deal after its latest revival — opening it before it
+    // was shelved does not count (owner, 2026-12-13: the Fire TV Stick
+    // came back and showed no badge because the account remembered an
+    // opening from before the shelving). Keyed by the revival stamp,
+    // so a deal revived a second time badges again.
+    var backSeen = {};
+    try {
+        var parsedBackSeen = JSON.parse(lsGet('ccBackSeen') || '{}');
+        if (parsedBackSeen && typeof parsedBackSeen === 'object' && !Array.isArray(parsedBackSeen)) backSeen = parsedBackSeen;
+    } catch (e) {}
+    function dealTs(deal) {
+        var ts = (typeof deal.ts === 'number') ? deal.ts : Date.parse(deal.ts || '');
+        return isNaN(ts) ? 0 : ts;
+    }
+
     // The deals currently carrying a NEW DEAL badge. A deal joins
     // this set when it appears on the site (it was not in the snapshot
     // of deal ids stored at the visitor's previous load) and leaves it
@@ -371,9 +388,12 @@
             // A deal that came BACK from the shelf (owner, 2026-11-23):
             // its badge reads BACK AGAIN instead of NEW DEAL — it isn't
             // new, it's back. The record carries back:true, set when it
-            // was brought back; the badge follows the same rule as NEW
-            // (shows until the visitor opens that deal).
-            return !!(deal && deal.back === true) && this.isNew(deal);
+            // was brought back. The badge shows until the visitor opens
+            // the deal AFTER this revival (owner, 2026-12-13) — an
+            // opening from before the shelving, even one the account
+            // sync remembers, must not suppress it.
+            if (!deal || deal.back !== true) return false;
+            return backSeen[deal.id] !== dealTs(deal);
         },
         markSeen: function (deal) {
             if (!deal || deal.id == null) return;
@@ -386,6 +406,13 @@
             // Opening the deal retires its badge for good.
             if (newBadges.delete(deal.id)) {
                 lsSet('ccNewBadges', JSON.stringify([...newBadges]));
+                changed = true;
+            }
+            // Opening a revived deal retires its BACK AGAIN badge for
+            // this revival (keyed by the revival stamp).
+            if (deal.back === true && backSeen[deal.id] !== dealTs(deal)) {
+                backSeen[deal.id] = dealTs(deal);
+                lsSet('ccBackSeen', JSON.stringify(backSeen));
                 changed = true;
             }
             if (changed) notifySeenChanged();
