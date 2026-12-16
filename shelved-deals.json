@@ -5415,5 +5415,30 @@
   "shelvedAt": "2026-12-16",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 7.98
+ },
+ {
+  "id": 1131,
+  "title": "LEGO Ideas Polaroid OneStep SX-70 Building Set For $70 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 70,
+  "originalPrice": 79.99,
+  "discount": 12,
+  "image": "https://m.media-amazon.com/images/I/71xE5N4pd-L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CGY4H58V?tag=commoncents0050-20",
+  "description": "A 516-piece build of the classic Polaroid OneStep SX-70, complete with a film pack you can load and a shutter button that ejects a little photo. A display piece for camera lovers at 12% off its $79.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795642332964,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81FRvns8LDL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-16",
+  "shelvedReason": "Price rose to $71.95 — only about 10% off the $79.99 list (posted $70)",
+  "lastSeenPrice": 71.95
  }
 ]
