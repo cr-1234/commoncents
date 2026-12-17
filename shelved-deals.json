@@ -5610,5 +5610,30 @@
   "shelvedAt": "2026-12-17",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 579
+ },
+ {
+  "id": 1316,
+  "title": "Apple Watch Series 12 GPS 42mm Smartwatch (Black Aluminum, Black Sport Band) For $299 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 299,
+  "originalPrice": 399,
+  "discount": 25,
+  "image": "https://m.media-amazon.com/images/I/61V7kO8gO9L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJBCX8VS?tag=commoncents0050-20",
+  "description": "Apple's latest Series 12 in the 42mm black aluminum case with black Sport Band, tracking heart health, sleep, and workouts with readiness and HRV insights. At $299 it's $90 under the $399 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797509100480,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61YkIkAc6jL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-17",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
