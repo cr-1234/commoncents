@@ -5687,5 +5687,226 @@
   "shelvedAt": "2026-12-17",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1277,
+  "title": "Dot's Original Seasoned Snack Mix 14-Ounce Bag For $4.39 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 4.39,
+  "originalPrice": 6.97,
+  "discount": 37,
+  "image": "https://m.media-amazon.com/images/I/71dt8VODzrL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G2CPX69F?tag=commoncents0050-20",
+  "description": "A 14-ounce bag of Dot's snack mix — mini pretzels, corn cereal, pita chips and garlic rye chips in the original Dot's seasoning. Clip the coupon and subscribe to get it for $4.39, down from the $6.97 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797108571676,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/91zL8vjfHpL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71vlFR-P3QL._SL1500_.jpg"
+  ],
+  "dealNote": "Clip the 15% coupon on the Amazon product page and choose Subscribe & Save to get this price — without the coupon and subscription, it's $5.50.",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $6.97 is at or above the $6.97 list price",
+  "lastSeenPrice": 6.97
+ },
+ {
+  "id": 1258,
+  "title": "NERDS Grape & Strawberry Theater Box Candy 5oz 12-Pack For $9.60 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 9.6,
+  "originalPrice": 12,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/91YL2kTT-1L._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B01MT3M5EL?tag=commoncents0050-20",
+  "description": "Twelve 5-ounce theater boxes of the classic grape-and-strawberry NERDS — movie night, party favors, or the candy drawer, at 80 cents a box. At $9.60 with the clipped coupon it's 20% off the $12 list.",
+  "dealNote": "Clip the 20% coupon ($2.40 off) on the Amazon product page to get this price — without the coupon, it's $12. Subscribe & Save takes it lower still.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796903417567,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81NZVeWKrsL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81wgt90eVzL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 9.6
+ },
+ {
+  "id": 1260,
+  "title": "Roadbox Men's Fleece-Lined Thermal Compression Pants For $12.99 From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 12.99,
+  "originalPrice": 19.99,
+  "discount": 35,
+  "image": "https://m.media-amazon.com/images/I/61cYZ8MNxqL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FJY6YX6C?tag=commoncents0050-20",
+  "description": "Fleece-lined thermal base-layer pants for cold-weather running, skiing, and layering under work clothes — four-way stretch with a flatlock-seam fit. At $12.99 they're 35% off the $19.99 list, before the bonus code below.",
+  "dealNote": "Plus, code PK6JD2P5 takes another 50% off at checkout, dropping it to $6.49 — the $12.99 price above doesn't need a code.",
+  "bonusCode": "PK6JD2P5",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796903415567,
+  "source": "bensbargains",
+  "aud": "men",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71UU71TPeLL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 12.99
+ },
+ {
+  "id": 1261,
+  "title": "Amazon Echo Spot Smart Alarm Clock With Alexa For $44.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 44.99,
+  "originalPrice": 109.99,
+  "discount": 59,
+  "image": "https://m.media-amazon.com/images/I/61bA0fjrSXL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0BFC7WQ6R?tag=commoncents0050-20",
+  "description": "Amazon's bedside Echo Spot pairs a color display for the time, weather, and song titles with Alexa voice control and a fuller speaker than its size suggests. At $44.99 it's 59% off the $109.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796924955389,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 44.99
+ },
+ {
+  "id": 1263,
+  "title": "LEGO City Classic Beach Streetcar Building Set (60506) For $59.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 59.99,
+  "originalPrice": 74.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/81m3a1f4+YL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G2T3YJ43?tag=commoncents0050-20",
+  "description": "A 693-piece beach streetcar scene with a removable-roof tram, station, pier, and ice-cream cart, plus minifigures and animal figures to populate the boardwalk. At $59.99 it's 20% off the $74.99 list — a new low for this set.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796935763891,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 59.99
+ },
+ {
+  "id": 1256,
+  "title": "eufy SoloCam E42 4K Solar Security Camera For $119.96 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 119.96,
+  "originalPrice": 179.99,
+  "discount": 33,
+  "image": "https://m.media-amazon.com/images/I/61lwK6sNA+L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FP2FKZ5Z?tag=commoncents0050-20",
+  "description": "Anker's eufy SoloCam E42 shoots true 4K, pans for 360-degree coverage, and charges itself from its built-in solar panel — no wiring, no battery swaps. At $99.96 with the clipped coupon it's 44% off the $179.99 list, matching its lowest price yet.",
+  "dealNote": "Clip the $20 coupon on the Amazon product page to get this price — without the coupon, it's $119.96.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796903419567,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 119.96
+ },
+ {
+  "id": 1166,
+  "title": "Sony WH-1000XM4C Wireless Noise Cancelling Headphones For $178 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 178,
+  "originalPrice": 299.99,
+  "discount": 41,
+  "image": "https://m.media-amazon.com/images/I/61j8fZkKeoL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HFB8N519?tag=commoncents0050-20",
+  "description": "Sony's second-gen XM4 over-ears with strong noise cancelling, up to 27 hours of battery and multipoint Bluetooth. At $178 they're 41% off the $299.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795965899316,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 178
+ },
+ {
+  "id": 1167,
+  "title": "iRobot Roomba Plus 415X Combo Robot Vacuum And Mop With AutoWash Dock For $569.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 569.99,
+  "originalPrice": 799.99,
+  "discount": 29,
+  "image": "https://m.media-amazon.com/images/I/71sMKfnPRxL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GT6BYB85?tag=commoncents0050-20",
+  "description": "A robot vacuum and mop that washes and heat-dries its own pads and empties itself for up to 90 days. At $569.99 it's 29% off the $799.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795965899316,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 569.99
+ },
+ {
+  "id": 1245,
+  "title": "Apple 2026 MacBook Air 13-Inch Laptop With M5 Chip, 16GB Memory, 512GB SSD For $999 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 999,
+  "originalPrice": 1299,
+  "discount": 23,
+  "image": "https://m.media-amazon.com/images/I/71igu9e9hFL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GR1493ZV?tag=commoncents0050-20",
+  "description": "Apple’s thinnest laptop with the new M5 chip, a 13.6-inch Liquid Retina display, 16GB of unified memory and a 512GB SSD — plus a 12MP Center Stage camera and up to 18 hours of battery. At $999 it’s $300 off the $1,299 list, the lowest price yet for the base 512GB model.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796750394481,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/6167H1SnYML._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/610c22q2QvL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81M4Gs+Eu6L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61cpNnEVTAL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81DguQWyxtL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 999
  }
 ]
