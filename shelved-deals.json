@@ -5908,5 +5908,51 @@
   "shelvedAt": "2026-12-18",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 999
+ },
+ {
+  "id": 1298,
+  "title": "Ninja Flip 8-In-1 XL Countertop Oven And Air Fryer For $149.98 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 149.98,
+  "originalPrice": 249.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/81iQGSa1M4L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B07SCGY2H6?tag=commoncents0050-20",
+  "description": "Ninja's Flip countertop oven air fries, roasts, broils, bakes, dehydrates and toasts, fits a 12-inch pizza, then flips up against the backsplash to save counter space. At $149.98 it's 40% off the $249.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797336227498,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Price rose to $239.50 — only about 4% off the $249.99 list (posted $149.98)",
+  "lastSeenPrice": 239.5
+ },
+ {
+  "id": 1325,
+  "title": "BEDELITE Queen Pillow Top Mattress Topper, 2-Inch Shredded Memory Foam For $39.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 39.99,
+  "originalPrice": 64.99,
+  "discount": 38,
+  "image": "https://m.media-amazon.com/images/I/817QG9w3C1L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GHMFH91Q?tag=commoncents0050-20",
+  "description": "A 2-inch pillow-top layer of shredded memory foam in breathable bamboo-blend fabric, with mesh sides for airflow and a deep-pocket skirt that stretches over mattresses up to 24 inches thick. At $39.99 it's 38% off the $64.99 list — and the bonus code below takes it down to $19.99.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797538737269,
+  "source": "hip2save",
+  "aud": "all",
+  "bonusCode": "NSGW3O9S",
+  "dealNote": "Plus, code NSGW3O9S takes another $20 off at checkout, bringing it to $19.99.",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
