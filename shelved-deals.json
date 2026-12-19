@@ -6007,5 +6007,161 @@
   "shelvedAt": "2026-12-18",
   "shelvedReason": "Price rose to $39.99 from $25.99 with no list price — jump over 25%",
   "lastSeenPrice": 39.99
+ },
+ {
+  "id": 1267,
+  "title": "Apple Watch SE 3 GPS 40mm Smartwatch (Starlight, Sand Sport Band) For $179 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 179,
+  "originalPrice": 249,
+  "discount": 28,
+  "image": "https://m.media-amazon.com/images/I/61hDZx1bOoL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJ9ZNRKT?tag=commoncents0050-20",
+  "description": "Apple's current-generation SE watch with an always-on display, fitness and sleep tracking, heart-rate and safety features in the Starlight case with Sand Sport Band. At $179 it matches its Black Friday all-time low, $70 under the $249 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797022172987,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61+nsleMFCL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 179
+ },
+ {
+  "id": 1268,
+  "title": "Sol de Janeiro Limited Edition Cheirosa Candle For $28.80 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 28.8,
+  "originalPrice": 48,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/61JRN8NT3jL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0H7T3VTP5?tag=commoncents0050-20",
+  "description": "A limited-edition Sol de Janeiro candle in the brand's signature Cheirosa scent, made for up to 40 hours of warm, room-filling fragrance. At $28.80 it's 40% off the $48 list — a gift-ready pick for a beauty lover.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797022172988,
+  "source": "hip2save",
+  "aud": "women",
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 28.8
+ },
+ {
+  "id": 1266,
+  "title": "HORI Piranha Plant Camera For Nintendo Switch 2 For $19.89 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 19.89,
+  "originalPrice": 39.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/61BqINEJ9qL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0F63XTRT8?tag=commoncents0050-20",
+  "description": "Nintendo's officially licensed Switch 2 camera dressed as a Piranha Plant in its green pipe pot — plug it in over USB-C and close the plant's mouth when you want privacy. At $19.89 it's 50% off the $39.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797011215774,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/51kCOyOE8uL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51uUSuZhNGL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51MfIfoD5lL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51jWBPJK13L._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 19.89
+ },
+ {
+  "id": 1193,
+  "title": "Dockers Men's Straight Fit Easy Khaki Pants (Burma Grey) For $33.99 From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 33.99,
+  "originalPrice": 66,
+  "discount": 49,
+  "image": "https://m.media-amazon.com/images/I/61ztS932trL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B06XPW1JL1?tag=commoncents0050-20",
+  "description": "Dockers' straight-fit Easy Khaki pants in Burma Grey — the everyday chino with a flex waistband and no-wrinkle fabric. At $33.99 it's 49% off the $66 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1796211013014,
+  "source": "slickdeals",
+  "aud": "men",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61yIEtBtDBL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61XkuERQUvL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81r9ythi+JL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 33.99
+ },
+ {
+  "id": 1140,
+  "title": "Lay's Barbecue Flavored Potato Chips 40-Pack 1oz Bags For $10.63 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 10.63,
+  "originalPrice": 18.39,
+  "discount": 42,
+  "image": "https://m.media-amazon.com/images/I/91YfuFr7oML._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0792MBN94?tag=commoncents0050-20",
+  "description": "Forty single-serve bags of barbecue Lay's for lunchboxes, parties, and road trips — clip the coupon and the per-bag price drops to about 27 cents.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1795693900431,
+  "source": "slickdeals",
+  "aud": "all",
+  "dealNote": "Clip the 30% coupon ($4.55 off) on the Amazon product page to get this price — without the coupon, it's $15.18. Subscribe & Save takes another 5% off at checkout.",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81FJGF0ZS8L._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 10.63
+ },
+ {
+  "id": 1091,
+  "title": "Hisense 75″ Hi-QLED S7 CanvasTV 4K UHD Smart Art Google TV For $1,397.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 1397.99,
+  "originalPrice": 2499.99,
+  "discount": 44,
+  "image": "https://m.media-amazon.com/images/I/81jiF1fVBNL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GRGQ5YSM?tag=commoncents0050-20",
+  "description": "A 75-inch CanvasTV that hangs like framed art, with a matte anti-glare screen, 144Hz 4K QLED, and a frame and slim wall mount included. At $1,297.99 it's $1,202 under its $2,499.99 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": "2026-11-13T10:28:08Z",
+  "source": "techbargains",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/51a4yMdoubL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51zdYtDH9OL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/518p1n8gOZL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/51LGQwkL7dL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-19",
+  "shelvedReason": "Rotated out for fresh deals",
+  "lastSeenPrice": 1397.99
  }
 ]
