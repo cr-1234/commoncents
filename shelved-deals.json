@@ -5954,5 +5954,58 @@
   "shelvedAt": "2026-12-18",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1308,
+  "title": "Mott's Applesauce 4 Oz Cups, 36 Count For $7.83 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 7.83,
+  "originalPrice": 13.05,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/712InJEjFHL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B01EOW6OBS?tag=commoncents0050-20",
+  "description": "Thirty-six single-serve cups of classic apple applesauce with no artificial flavors — about 22 cents a cup. Clip the 40% coupon and subscribe to get them for $7.83, 40% under the $13.05 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797439460338,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/814f0k0nAOL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71TEF9UKaDL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81zufcCjhFL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71-jkjXN02L._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81v163w61FL._SL1500_.jpg"
+  ],
+  "dealNote": "Clip the 40% coupon on the Amazon product page and choose Subscribe & Save to get this price — without the coupon and subscription, it's $13.05.",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $13.05 is at or above the $13.05 list price",
+  "lastSeenPrice": 13.05
+ },
+ {
+  "id": 1334,
+  "title": "Anker Nano 45W USB-C Smart Display Charger (Black) For $25.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 25.99,
+  "originalPrice": 39.99,
+  "discount": 35,
+  "image": "https://m.media-amazon.com/images/I/51ty1p-HwNL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0G1MRLXMV?tag=commoncents0050-20",
+  "description": "Anker's compact 45W USB-C charger has a built-in display that shows charging wattage and status, recognizes iPhone 17/16/15 models, and folds its prongs flat for travel. At $25.99 it's 35% off the $39.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797627025700,
+  "source": "slickdeals",
+  "aud": "all",
+  "dealNote": "Prime member price on Amazon. No charging cable is included.",
+  "shelvedAt": "2026-12-18",
+  "shelvedReason": "Price rose to $39.99 from $25.99 with no list price — jump over 25%",
+  "lastSeenPrice": 39.99
  }
 ]
