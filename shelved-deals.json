@@ -6189,5 +6189,102 @@
   "shelvedAt": "2026-12-19",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1314,
+  "title": "Shark SpeedStyle Ionic Hair Dryer With Turbo Concentrator (HD301) For $99 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 99,
+  "originalPrice": 199.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/61godO1VoJL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DGQR6KRT?tag=commoncents0050-20",
+  "description": "Shark's lightweight SpeedStyle dries fast with ionic frizz control and heat that regulates itself 1,000 times a second, so there's no heat damage. The Turbo Concentrator attachment is included, and at $99 it's half off the $199.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797454176926,
+  "source": "hip2save",
+  "aud": "women",
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "Price rose to $189.99 — only about 5% off the $199.99 list (posted $99)",
+  "lastSeenPrice": 189.99
+ },
+ {
+  "id": 1272,
+  "title": "Advil Multi Symptom Cold & Flu Medicine 20 Coated Tablets For $6.99 From Amazon",
+  "category": "general",
+  "fc": "General",
+  "price": 6.99,
+  "originalPrice": 9.48,
+  "discount": 26,
+  "image": "https://m.media-amazon.com/images/I/81pjOXwc+HL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B07CVZL5P3?tag=commoncents0050-20",
+  "description": "Twenty coated tablets for headache, fever, body aches, sinus pressure and congestion — the box to have in the cabinet before cold season hits the house. Clip the coupon to get $6.99, and the Subscribe & Save stack can take it lower still.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797076502106,
+  "source": "bensbargains",
+  "aud": "all",
+  "dealNote": "Clip the $2.49 coupon on the Amazon product page to get this price — without the coupon, it's $9.48. Subscribe & Save with its extra coupon can bring it down to $2.73 on a first subscription order.",
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 6.99
+ },
+ {
+  "id": 1273,
+  "title": "Marshall Acton III Bluetooth Home Speaker (Black) For $149.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 149.99,
+  "originalPrice": 299.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/815nga8GBqL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0BC27MM5Z?tag=commoncents0050-20",
+  "description": "Marshall's compact amp-styled home speaker with 60W of stereo sound, Bluetooth 5.2, a 3.5mm input and brass bass, treble and volume knobs on top. At $149.99 it's half its $299.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797076502107,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81cAg1PnQBL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71yu40kmuCL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 149.99
+ },
+ {
+  "id": 1275,
+  "title": "McCormick Ranch Finishing Salt 4.03-Ounce For $1.91 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 1.91,
+  "originalPrice": 3.52,
+  "discount": 46,
+  "image": "https://m.media-amazon.com/images/I/71dJF5B6vzL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GHGV7P5X?tag=commoncents0050-20",
+  "description": "A ranch-seasoned finishing salt with onion, garlic and chives for shaking over fries, popcorn, veggies, chicken and dips. Clip the coupon and subscribe to get it for $1.91, down from the $3.52 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797097847007,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71Cl0QsbQXL._SL1500_.jpg"
+  ],
+  "dealNote": "Clip the 35% coupon on the Amazon product page and choose Subscribe & Save to get this price — without the coupon and subscription, it's $3.18.",
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 1.91
  }
 ]
