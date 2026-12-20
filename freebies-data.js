@@ -134,6 +134,16 @@
 // get it). Next expiry is Smoothie King Dec 1 (today).
 // Removed 2026-12-02 (morning batch): Smoothie King free peppermint smoothie — its expires date (2026-12-01) has passed. Same pass: all 10 remaining entries re-checked — Starbucks/Krispy Kreme/Baskin-Robbins/Lowe's/JCPenney/Michaels/PetSmart/Recreation.gov pages answer 200; Panera/Denny's answer 403 and Macy's rules link 403 to curl (bot protection, not a 404 — kept). No new freebies: both aggregator feeds failed to resolve this run (Hip2Save freebies feed empty, Hunt4Freebies 403).
 // Pruned 2026-12-13 (morning batch): freebies 6 (Lowe's trolley workshop) and 8 (JCPenney LEGO snowman) — both expired 2026-12-12. Standing entries re-checked: Starbucks/Krispy Kreme/Baskin-Robbins/SiriusXM answer 200; Panera/Denny's 403 (bot protection, not 404 — kept). No new freebies added this batch.
+// Re-verified 2026-12-20 (weekly check): Michaels Kids Club Holiday
+// Crafts REMOVED — its expires date (2026-12-19) has passed. Remaining
+// 7 entries still live: Starbucks/Krispy Kreme/Baskin-Robbins/
+// Recreation.gov/SiriusXM pages answer 200 with the offer still
+// carried; Panera's official MyPanera terms still carry the free
+// birthday bakery treat (its page answers 403 to curl — bot
+// protection, not a 404); Denny's rewards page is readable but does
+// not name the free birthday Slam (only a birthday-week special
+// offer on its location pages), so it is kept as unverified, not
+// removed on that alone. All pictures present in img/.
 const freebies = [
     {
         id: 1,
@@ -194,18 +204,6 @@ const freebies = [
         expires: null,
         votes: { up: 0, down: 0 },
         howTo: "Join Denny's Rewards free and add your birthday to your account; the free Everyday Value Slam birthday reward is added for members to use around their birthday."
-    },
-    {
-        id: 9,
-        ts: 1763662942000,
-        title: "Free Kids Club Holiday Crafts At Michaels In December",
-        store: "Michaels",
-        image: "img/freebie-michaels-ornaments.jpg",
-        description: "Michaels is running free Kids Club holiday craft mornings every Saturday in December — kids make a seasonal slider card, paint wooden Christmas ornaments, and decorate cookies, with all supplies included and nothing to pay.",
-        url: "https://www.michaels.com/winter-workshop",
-        expires: "2026-12-19",
-        votes: { up: 0, down: 0 },
-        howTo: "Just stop by a participating Michaels store on Saturday, December 5, 12 or 19 between 10 a.m. and noon — no registration needed. December 5 makes a sliding holiday card, December 12 paints wooden ornaments, and December 19 decorates cookies; supplies are included and kids should be there with a parent or guardian."
     },
     {
         id: 15,
