@@ -6286,5 +6286,56 @@
   "shelvedAt": "2026-12-20",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 1.91
+ },
+ {
+  "id": 1287,
+  "title": "Silent Hill: Townfall Day One Edition PS5 Game For $29.83 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 29.83,
+  "originalPrice": 49.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/81UNjoTx2xL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GMPN17CC?tag=commoncents0050-20",
+  "description": "Konami's first-person Silent Hill chapter drops you in a foggy Scottish town in 1996 with little more than a pocket TV to warn you what's coming. At $29.83 it's 40% off the $49.99 list — the lowest we've seen it.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797249779761,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/610BzT9V6HL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71yVXi3pPNL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "Price rose to $45.97 — only about 8% off the $49.99 list (posted $29.83)",
+  "lastSeenPrice": 45.97
+ },
+ {
+  "id": 1332,
+  "title": "Apple AirPods Max 2 Wireless Over-Ear Headphones (Starlight) For $399 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 399,
+  "originalPrice": 549,
+  "discount": 27,
+  "image": "https://m.media-amazon.com/images/I/71BLGXjQsNL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GSRYXZM5?tag=commoncents0050-20",
+  "description": "Apple's flagship over-ear headphones in Starlight, with active noise cancellation, high-fidelity audio and Conversation Awareness. At $399 they're back at their lowest price, $150 under the $549 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797618486208,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71oXlOVp4vL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-20",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
