@@ -6510,5 +6510,33 @@
   "shelvedAt": "2026-12-21",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 59.99
+ },
+ {
+  "id": 1341,
+  "title": "The North Face Surge Commuter Laptop Backpack, 31L, Timber Tan For $105 From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 105,
+  "originalPrice": 150,
+  "discount": 30,
+  "image": "https://m.media-amazon.com/images/I/81cEAgtz+PL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CN9RT5T4?tag=commoncents0050-20",
+  "description": "A 31-liter commuter pack with a padded laptop sleeve, FlexVent suspension, three front zip pockets and a stand-up design that makes loading easy. At $105 in Timber Tan it's 60% under the $150 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797713339785,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81g2FUcww3L._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81hk4mI96eL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81zc4XAGqzL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/91gxOrlgKUL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-21",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
