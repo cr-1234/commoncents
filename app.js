@@ -1,5 +1,8 @@
 // State
 let currentCategory = 'all';
+// Prices always show cents when there are cents ($4.50, never $4.5);
+// whole dollars stay clean ($129). Owner catch 2026-12-21.
+function fmtPrice(v){var n=Number(v);if(!isFinite(n))return v;return Number.isInteger(n)?String(n):n.toFixed(2);}
 
 // This visitor's own votes (deal id -> 'up' | 'down'), remembered on this
 // device. The active button state must reflect MY vote, not the shared
@@ -1246,7 +1249,7 @@ function createSavedSnapshotCard(save) {
             </div>
             <h3 class="card-title">${save.title}</h3>
             <div class="card-price">
-                $${save.price}
+                $${fmtPrice(save.price)}
                 ${savedDate ? `<span class="card-date">Saved ${savedDate}</span>` : ''}
             </div>
             <p class="dead-note">This deal is no longer on the site — the button below still goes to the store page you saved.</p>
@@ -1481,8 +1484,8 @@ function createDealCard(deal) {
             <h3 class="card-title">${deal.title}</h3>
             ${deal.description ? `<p class="card-desc">${deal.description}</p>` : ''}
             <div class="card-price">
-                ${expired ? `<span class="expired-price">$${deal.price}</span>` : `$${deal.price}`}
-                ${!expired && deal.originalPrice ? `<span class="original-price">$${deal.originalPrice}</span>` : ''}
+                ${expired ? `<span class="expired-price">$${fmtPrice(deal.price)}</span>` : `$${fmtPrice(deal.price)}`}
+                ${!expired && deal.originalPrice ? `<span class="original-price">$${fmtPrice(deal.originalPrice)}</span>` : ''}
                 ${!expired && deal.discount ? `<span class="discount-badge">${deal.discount}% OFF</span>` : ''}
                 ${!expired && (deal.code || deal.bonusCode) ? `<span class="deal-code-tag">Promo code</span>` : ''}
                 ${!expired && deal.dealNote ? `<span class="deal-note-tag">Coupon</span>` : ''}
@@ -2077,8 +2080,8 @@ function openModal(deal) {
         <h2 style="margin:0.5rem 0 1rem;">${deal.title}</h2>
         <div class="modal-buy-row">
             <div class="card-price" style="font-size:2rem;">
-            $${deal.price}
-            ${deal.originalPrice ? `<span class="original-price" style="font-size:1.2rem;">$${deal.originalPrice}</span>` : ''}
+            $${fmtPrice(deal.price)}
+            ${deal.originalPrice ? `<span class="original-price" style="font-size:1.2rem;">$${fmtPrice(deal.originalPrice)}</span>` : ''}
             ${deal.discount ? `<span class="discount-badge">${deal.discount}% OFF</span>` : ''}
             </div>
             <div class="modal-buy-actions">
