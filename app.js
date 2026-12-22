@@ -1,8 +1,8 @@
 // State
 let currentCategory = 'all';
 // Prices always show cents when there are cents ($4.50, never $4.5);
-// whole dollars stay clean ($129). Owner catch 2026-12-21.
-function fmtPrice(v){var n=Number(v);if(!isFinite(n))return v;return Number.isInteger(n)?String(n):n.toFixed(2);}
+// whole dollars too ($299.00). Owner catch 2026-12-21.
+function fmtPrice(v){var n=Number(v);if(!isFinite(n))return v;return n.toFixed(2);}
 
 // This visitor's own votes (deal id -> 'up' | 'down'), remembered on this
 // device. The active button state must reflect MY vote, not the shared
