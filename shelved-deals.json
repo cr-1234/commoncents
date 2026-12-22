@@ -6731,5 +6731,31 @@
   "shelvedAt": "2026-12-22",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 42.99
+ },
+ {
+  "id": 1329,
+  "title": "Marvel Tokon: Fighting Souls (PS5) For $39.97 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 39.97,
+  "originalPrice": 59.99,
+  "discount": 33,
+  "image": "https://m.media-amazon.com/images/I/91Dt1IIsOFL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GNT5PJS7?tag=commoncents0050-20",
+  "description": "PlayStation's 4v4 tag-team fighter brings Marvel heroes together in fast, combo-heavy battles, with a single-player Episode Mode and online lobbies for up to 64 players. At $39.97 it's half the $59.99 list price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797595356940,
+  "source": "slickdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/91Y7twwHcgL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81QizSUc1SL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-22",
+  "shelvedReason": "Price rose to $58.40 — only about 3% off the $59.99 list (posted $39.97)",
+  "lastSeenPrice": 58.4
  }
 ]
