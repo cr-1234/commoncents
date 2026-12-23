@@ -6851,5 +6851,31 @@
   "shelvedAt": "2026-12-23",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 169.99
+ },
+ {
+  "id": 1360,
+  "title": "Crayola Plant Lady Adult Coloring Book, 32 Pages, For $4.50 From Amazon",
+  "category": "general",
+  "fc": "General",
+  "price": 4.5,
+  "originalPrice": 7.99,
+  "discount": 44,
+  "image": "https://m.media-amazon.com/images/I/81xAtkdhcQL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GWKJ948K?tag=commoncents0050-20",
+  "description": "Thirty-two pages of botanical designs on thick, alcohol-marker-friendly paper, with a reusable blotter sheet to protect the page underneath. At $4.50 it's 44% under the $7.99 list — an easy screen-free gift for a plant lover.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797886329283,
+  "source": "dansdeals",
+  "aud": "women",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81qPI5o7OkL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81ktv2ZpbUL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-23",
+  "shelvedReason": "Price rose to $8.23 from $4.50 with no list price — jump over 25%",
+  "lastSeenPrice": 8.23
  }
 ]
