@@ -7009,5 +7009,29 @@
   "shelvedAt": "2026-12-24",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 46.98
+ },
+ {
+  "id": 1215,
+  "title": "wet n wild Color Icon Multi-Stick For $1.84 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 1.84,
+  "originalPrice": 4.99,
+  "discount": 63,
+  "image": "https://m.media-amazon.com/images/I/71ymVM09OsL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CQMW7KSQ?tag=commoncents0050-20",
+  "description": "A creamy multi-stick for eyes, lips and cheeks in one swipe — buildable color with vitamin E, in a twist-up crayon. With Subscribe & Save it's $1.84, 63% off the $4.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798027331066,
+  "source": "hip2save",
+  "aud": "women",
+  "dealNote": "Choose Subscribe & Save (5% off) on the Amazon product page to get this price — without the subscription, it's $1.94.",
+  "back": true,
+  "shelvedAt": "2026-12-24",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $4.99 is at or above the $4.99 list price",
+  "lastSeenPrice": 4.99
  }
 ]
