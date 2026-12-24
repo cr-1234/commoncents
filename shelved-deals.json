@@ -6217,7 +6217,7 @@
   "shelvedReason": "Price rose to $45.97 — only about 8% off the $49.99 list (posted $29.83)",
   "lastSeenPrice": 45.97
  },
-  {
+ {
   "id": 1280,
   "title": "Cottonelle Ultra Soft Toilet Paper 32 Family Mega Rolls For $26.09 From Amazon",
   "category": "groceries",
@@ -6904,5 +6904,30 @@
   "shelvedAt": "2026-12-23",
   "shelvedReason": "Price rose to $8.23 from $4.50 with no list price — jump over 25%",
   "lastSeenPrice": 8.23
+ },
+ {
+  "id": 1374,
+  "title": "Apple Watch SE 3 GPS + Cellular 40mm Smartwatch (Midnight Aluminum, Navy Blue Sport Band) For $217.55 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 217.55,
+  "originalPrice": 299,
+  "discount": 27,
+  "image": "https://m.media-amazon.com/images/I/61XArw0scpL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HJB9KGRB?tag=commoncents0050-20",
+  "description": "The cellular 40mm SE 3 in Midnight with a navy sport band — health and sleep tracking, fall and crash detection, fast charging, and calls and music without your iPhone nearby. At $217.55 it's the lowest price yet, 23% under the $299.00 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798058854599,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61XsYv3XIlL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-23",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
