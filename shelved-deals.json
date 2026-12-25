@@ -7312,5 +7312,31 @@
   "shelvedAt": "2026-12-25",
   "shelvedReason": "Price rose to $9.71 from $4.79 with no list price — jump over 25%",
   "lastSeenPrice": 9.71
+ },
+ {
+  "id": 1366,
+  "title": "Scruff A Luvs Unicorn Plush Toy, Wash To Reveal For $10.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 10.99,
+  "originalPrice": 19.97,
+  "discount": 45,
+  "image": "https://m.media-amazon.com/images/I/813JE3bunDL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0GBZ8VTD6?tag=commoncents0050-20",
+  "description": "Kids wash the scruffy bundle to reveal which of four surprise unicorns is inside, then dry, brush and style it with the included comb and carrier. At $10.99 it's 45% off the $19.97 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797960644071,
+  "source": "hip2save",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/81y6pmBGuCL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/814aLMaCfPL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-25",
+  "shelvedReason": "Price rose to $19.97 from $10.99 with no list price — jump over 25%",
+  "lastSeenPrice": 19.97
  }
 ]
