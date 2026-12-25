@@ -7338,5 +7338,31 @@
   "shelvedAt": "2026-12-25",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 8.51
+ },
+ {
+  "id": 1354,
+  "title": "LEGO Build It! Cards And Bricks: Animals Building Set For $4.79 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 4.79,
+  "originalPrice": 7.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/717vvrknhZL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/8325346868?tag=commoncents0050-20",
+  "description": "A pocket-size LEGO building game with 30 animal idea cards and the bricks to build them, in a travel-ready tin. At $4.79 it's 40% off the $7.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797854602946,
+  "source": "dansdeals",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71Y1stt2zfL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71P010FYjrL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-25",
+  "shelvedReason": "Price rose to $9.71 from $4.79 with no list price — jump over 25%",
+  "lastSeenPrice": 9.71
  }
 ]
