@@ -7531,5 +7531,27 @@
   "shelvedAt": "2026-12-26",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 18
+ },
+ {
+  "id": 1380,
+  "title": "SoundPEATS Clip1 Open-Ear Clip-On Earbuds With Dolby Audio And LDAC (Black) For $25.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 25.99,
+  "originalPrice": 69.99,
+  "discount": 63,
+  "image": "https://m.media-amazon.com/images/I/51DtnMQJdIL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0FRFGJ738?tag=commoncents0050-20",
+  "description": "Clip-on open-ear earbuds that let you hear your surroundings while you listen, with hi-res LDAC, Dolby Audio and up to 40 hours of playtime with the case. At $25.99 they're 63% under the $69.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798113804250,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-26",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
