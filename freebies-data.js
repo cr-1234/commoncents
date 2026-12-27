@@ -206,18 +206,6 @@ const freebies = [
         howTo: "Join Denny's Rewards free and add your birthday to your account; the free Everyday Value Slam birthday reward is added for members to use around their birthday."
     },
     {
-        id: 15,
-        ts: 1796124209338,
-        title: "Free Christmas Tree Permit For Fourth Graders With An Every Kid Outdoors Pass",
-        store: "Recreation.gov",
-        image: "img/freebie-christmas-tree-permit.jpg",
-        description: "Fourth graders can cut their own Christmas tree in a national forest for free. The Every Kid Outdoors pass covers the whole family for a year of free entry to federal lands, and pass holders can claim a free Christmas tree permit for a participating national forest — pick your tree, cut it, and bring home the holiday.",
-        url: "https://www.recreation.gov/articles/location-spotlight/cut-a-tree-for-the-holidays-from-your-national-forest/120",
-        expires: "2026-12-25",
-        votes: { up: 0, down: 0 },
-        howTo: "First get your child's free Every Kid Outdoors pass at everykidoutdoors.gov — every fourth grader qualifies, and it covers the whole family. Then go to Recreation.gov, find the Christmas tree permit for a participating national forest near you, and check the box that you have an Every Kid Outdoors pass, entering the pass or voucher number. The permit itself is free; a $2.50 reservation fee applies when claiming online, and there is no fee if you claim it in person at a Forest Service office. Print the permit and bring it with you when you cut your tree."
-    },
-    {
         id: 16,
         ts: 1796644406876,
         title: "Free 3 Months Of SiriusXM Platinum (Car + App)",
