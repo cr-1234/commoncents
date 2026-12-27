@@ -7674,5 +7674,28 @@
   "shelvedAt": "2026-12-27",
   "shelvedReason": "Price rose to $129 from $99.99 with no list price — jump over 25%",
   "lastSeenPrice": 129
+ },
+ {
+  "id": 1368,
+  "title": "NYX Butter Gloss Bling Lip Gloss For $2.84 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 2.84,
+  "originalPrice": 6,
+  "discount": 53,
+  "image": "https://m.media-amazon.com/images/I/81-zTMuu83L._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CX74X16K?tag=commoncents0050-20",
+  "description": "The glittery take on NYX's Butter Gloss — buttery shine with sparkle, never sticky. With Subscribe & Save it's $2.84, 53% under the $6.00 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797972526852,
+  "source": "hip2save",
+  "aud": "women",
+  "dealNote": "Choose Subscribe & Save (5% off) on the Amazon product page to get this price — without the subscription, it's $2.99.",
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $6 is at or above the $6 list price",
+  "lastSeenPrice": 6
  }
 ]
