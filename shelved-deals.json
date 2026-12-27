@@ -7553,5 +7553,122 @@
   "shelvedAt": "2026-12-26",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1337,
+  "title": "Ninja CREAMi Scoop & Swirl 13-In-1 Ice Cream And Soft Serve Maker For $279 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 279,
+  "originalPrice": 349.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/71EpF28L1ML._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HCQYBWNR?tag=commoncents0050-20",
+  "description": "Ninja's second-generation CREAMi adds a soft-serve dispenser to the scoopable ice cream maker — 13 programs covering ice cream, sorbet, gelato, milkshakes, frozen yogurt and more, with pints and recipes in the box. At $279 it's $70 under the $349.99 list, just $10 above its Black Friday low.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797681721797,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 279
+ },
+ {
+  "id": 1338,
+  "title": "DEWALT 15A 8-1/4-Inch Compact Portable Jobsite Table Saw (DWE7485) For $329 From Amazon",
+  "category": "tools",
+  "fc": "Tools",
+  "price": 329,
+  "originalPrice": 423.67,
+  "discount": 22,
+  "image": "https://m.media-amazon.com/images/I/710Xv4skN2L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0842QDW95?tag=commoncents0050-20",
+  "description": "DEWALT's compact jobsite table saw packs a 15A motor, 24.5 inches of rip capacity for sheet goods, a rack-and-pinion telescoping fence and a power-loss reset, in a 42 lb frame that's easy to carry and store. At $329 it's $98 under the $423.67 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797681722797,
+  "source": "9to5toys",
+  "aud": "all",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61HUWA6qBIL._AC_SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81O9inoNhiL._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 329
+ },
+ {
+  "id": 1339,
+  "title": "VERB Ghost Shampoo And Conditioner Duo, 12 Oz Each For $23.10 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 23.1,
+  "originalPrice": 39,
+  "discount": 41,
+  "image": "https://m.media-amazon.com/images/I/710KmPLG+GL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B075ZH5Z9F?tag=commoncents0050-20",
+  "description": "A weightless shampoo and conditioner pair made for fine to medium hair, built to cleanse, detangle and smooth frizz without flattening it. With the extra checkout savings and Subscribe & Save, the duo drops to $23.10 from the $39 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797704918626,
+  "source": "hip2save",
+  "aud": "women",
+  "dealNote": "The $30.80 price drops by an extra $4.62 at checkout, and Subscribe & Save (10% off) brings it to $23.10 — without Subscribe & Save, it's $26.18.",
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 23.1
+ },
+ {
+  "id": 1340,
+  "title": "Persil Intense Fresh Liquid Laundry Detergent, 110 Loads, 82.5 Fl Oz For $9.96 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 9.96,
+  "originalPrice": 16.77,
+  "discount": 41,
+  "image": "https://m.media-amazon.com/images/I/71FWTMIDvlL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B07L5YKGCC?tag=commoncents0050-20",
+  "description": "The big 110-load bottle of Persil Intense Fresh, an ultra-concentrated liquid that fights odors and keeps colors looking fresh wash after wash. Clip the coupon and subscribe to get it for $9.96, 41% under the $16.77 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797704919626,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Clip the 30% coupon on the Amazon product page and check out via Subscribe & Save (another 5% off) to get this price — without the coupon and subscription, it's $15.33.",
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 9.96
+ },
+ {
+  "id": 1342,
+  "title": "Method All-Purpose Cleaner Spray, Pink Grapefruit, 28 Fl Oz, 4-Pack For $8.82 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 8.82,
+  "originalPrice": 15.6,
+  "discount": 43,
+  "image": "https://m.media-amazon.com/images/I/81JpKLjWaAL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B09DQ9VYQM?tag=commoncents0050-20",
+  "description": "Four big 28-ounce bottles of Method's pink grapefruit surface spray for counters, tile, stone, wood and glass — about $2.20 a bottle. Clip the coupon and subscribe to get the 4-pack for $8.82, 43% under the $15.60 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797713340785,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Clip the 20% coupon on the Amazon product page and check out via Subscribe & Save (another 5% off) to get this price — without the coupon and subscription, it's $11.76.",
+  "shelvedAt": "2026-12-27",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 8.82
  }
 ]
