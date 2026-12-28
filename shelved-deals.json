@@ -7845,5 +7845,56 @@
   "shelvedAt": "2026-12-28",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 12.57
+ },
+ {
+  "id": 1363,
+  "title": "Shark NeverChange HP152 Air Purifier For $149.00 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 149,
+  "originalPrice": 249.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/71IFp7ABqYL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0CM6VDKSQ?tag=commoncents0050-20",
+  "description": "A HEPA-exceeding filter rated for up to five years with no replacements to buy, plus an odor neutralizer for pet homes. At $149.00 it's 40% under the $249.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797941054295,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-28",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1398,
+  "title": "Dyson Hair Styling Gift Set With Paddle Brush And Barrel Brush For $65.99 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 65.99,
+  "originalPrice": 109.99,
+  "discount": 40,
+  "image": "https://m.media-amazon.com/images/I/71CmW1Bt+ZL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0H42KCYZD?tag=commoncents0050-20",
+  "description": "Dyson's rose gift set with a paddle brush, vented barrel brush, detangling comb and hair clips, all in a presentation case. A nice gift at 40% off the regular price.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798482563694,
+  "source": "dansdeals",
+  "aud": "women",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71x74bzYDlL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/61pf51FsU-L._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/81eViAzsu7L._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/71ZZocHJpUL._SL1500_.jpg",
+   "https://m.media-amazon.com/images/I/811Xdyv+3hL._SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-28",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
