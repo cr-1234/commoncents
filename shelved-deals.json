@@ -7844,5 +7844,27 @@
   "shelvedAt": "2026-12-28",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1372,
+  "title": "EF ECOFLOW RIVER 260 Gen4 Portable Power Station 256Wh For $249 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 249,
+  "originalPrice": 399,
+  "discount": 38,
+  "image": "https://m.media-amazon.com/images/I/61DcyM7pz3L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HNSDT43F?tag=commoncents0050-20",
+  "description": "EcoFlow's newest compact RIVER packs a 256Wh LiFePO4 battery into 6.6 pounds, with 300W steady output (600W surge), two AC outlets and fast USB-C — phones, laptops and small gear anywhere. At $249 it's 38% off the $399.00 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798027327066,
+  "source": "9to5toys",
+  "aud": "all",
+  "shelvedAt": "2026-12-28",
+  "shelvedReason": "Price rose to $399 from $249 with no list price — jump over 25%",
+  "lastSeenPrice": 399
  }
 ]
