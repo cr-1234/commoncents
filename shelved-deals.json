@@ -4317,30 +4317,6 @@
   "lastSeenPrice": 292.99
  },
  {
-  "id": 1205,
-  "title": "WavyTalk Blown Away Ionic Hair Dryer With Diffuser For $33.21 From Amazon",
-  "category": "beauty",
-  "fc": "Beauty",
-  "price": 33.21,
-  "originalPrice": 49.99,
-  "discount": 34,
-  "image": "https://m.media-amazon.com/images/I/61SQTwMX9UL._AC_SL1500_.jpg",
-  "url": "https://www.amazon.com/dp/B0C5R836QJ?tag=commoncents0050-20",
-  "description": "The #1 best-selling hair dryer on Amazon — 1875W of ionic, ceramic drying with a diffuser, concentrator and comb nozzle included. At $33.21 it's 34% off the $49.99 list.",
-  "votes": {
-   "up": 0,
-   "down": 0
-  },
-  "ts": 1796297429134,
-  "source": "hip2save",
-  "aud": "women",
-  "dealNote": "Plus, code BI3GQ3CW takes it down to $19.99 at checkout.",
-  "bonusCode": "BI3GQ3CW",
-  "shelvedAt": "2026-12-11",
-  "shelvedReason": "No views or clicks in 7 days",
-  "lastSeenPrice": 33.21
- },
- {
   "id": 1208,
   "title": "Samsung 25″ Odyssey G4 (G40H) 300Hz FHD Gaming Monitor For $144.48 From Amazon",
   "category": "tech",
@@ -5540,31 +5516,6 @@
   "shelvedAt": "2026-12-17",
   "shelvedReason": "Rotated out for fresh deals",
   "lastSeenPrice": 579
- },
- {
-  "id": 1316,
-  "title": "Apple Watch Series 12 GPS 42mm Smartwatch (Black Aluminum, Black Sport Band) For $299 From Amazon",
-  "category": "tech",
-  "fc": "Tech",
-  "price": 299,
-  "originalPrice": 399,
-  "discount": 25,
-  "image": "https://m.media-amazon.com/images/I/61V7kO8gO9L._AC_SL1500_.jpg",
-  "url": "https://www.amazon.com/dp/B0HJBCX8VS?tag=commoncents0050-20",
-  "description": "Apple's latest Series 12 in the 42mm black aluminum case with black Sport Band, tracking heart health, sleep, and workouts with readiness and HRV insights. At $299 it's $90 under the $399 list.",
-  "votes": {
-   "up": 0,
-   "down": 0
-  },
-  "ts": 1797509100480,
-  "source": "9to5toys",
-  "aud": "all",
-  "gallery": [
-   "https://m.media-amazon.com/images/I/61YkIkAc6jL._AC_SL1500_.jpg"
-  ],
-  "shelvedAt": "2026-12-17",
-  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
-  "lastSeenPrice": null
  },
  {
   "id": 1277,
