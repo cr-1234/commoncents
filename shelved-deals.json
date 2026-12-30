@@ -7929,5 +7929,100 @@
   "shelvedAt": "2026-12-29",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 129
+ },
+ {
+  "id": 1367,
+  "title": "Garmin Instinct 3 Solar 50mm Rugged GPS Smartwatch For $350 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 350,
+  "originalPrice": 449.99,
+  "discount": 22,
+  "image": "https://m.media-amazon.com/images/I/61U+wf0KlJL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DSC47H9Z?tag=commoncents0050-20",
+  "description": "Garmin's solar-charging rugged GPS watch with a built-in LED flashlight, multi-band positioning and weeks of battery in smartwatch mode. At $350 it's 44% under the $449.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797972525852,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "Price rose to $399.99 — only about 11% off the $449.99 list (posted $350)",
+  "lastSeenPrice": 399.99
+ },
+ {
+  "id": 1362,
+  "title": "Shark Professional Steam Pocket Mop With 2 Pads For $119.99 From Amazon",
+  "category": "household",
+  "fc": "Household",
+  "price": 119.99,
+  "originalPrice": 149.99,
+  "discount": 20,
+  "image": "https://m.media-amazon.com/images/I/61KdfxKHQfL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B00FGBRS7Q?tag=commoncents0050-20",
+  "description": "Super-heated steam in 30 seconds, three steam levels and a double-sided pad you flip for a clean side — no chemicals needed. At $119.99 it's 47% under the $149.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797941053295,
+  "source": "hip2save",
+  "aud": "all",
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 119.99
+ },
+ {
+  "id": 1364,
+  "title": "Canon EOS R5 C Mirrorless Cinema Camera Body For $2,699.00 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 2699,
+  "originalPrice": 3899,
+  "discount": 31,
+  "image": "https://m.media-amazon.com/images/I/719z+CUIFVL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0B1935YM9?tag=commoncents0050-20",
+  "description": "Canon's full-frame cinema hybrid — 45MP stills and 8K 60p RAW video in one body. At $2,699.00 it's 31% under the $3,899 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797941055295,
+  "source": "dansdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 2699
+ },
+ {
+  "id": 1365,
+  "title": "Under Armour Men's Charged Surge 4 Black Sneakers For $49.99 From Amazon",
+  "category": "clothing",
+  "fc": "Clothing",
+  "price": 49.99,
+  "originalPrice": 65,
+  "discount": 23,
+  "image": "https://m.media-amazon.com/images/I/51z8lxNXaqL._AC_SL1000_.jpg",
+  "url": "https://www.amazon.com/dp/B0BZXBDSP2?tag=commoncents0050-20",
+  "description": "A breathable mesh everyday trainer with Charged Cushioning underfoot and a cushioned Deluxe Comfort sockliner, in all-black that goes with anything. At $49.99 it's 23% off the $65.00 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797960643071,
+  "source": "dansdeals",
+  "aud": "men",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/61f3NsDX+aL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/51WU2m+OnxL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/61Q-zIN614L._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/51HKC5PDvtL._AC_SL1000_.jpg",
+   "https://m.media-amazon.com/images/I/71lci-ei9+L._AC_SL1500_.jpg"
+  ],
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "No views or clicks in 7 days",
+  "lastSeenPrice": 49.99
  }
 ]
