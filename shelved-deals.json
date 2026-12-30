@@ -8047,5 +8047,27 @@
   "shelvedAt": "2026-12-30",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1412,
+  "title": "LEGO Icons Williams Racing FW14B & Nigel Mansell F1 Model Car 10353 For $39.99 From Amazon",
+  "category": "kids",
+  "fc": "Kids",
+  "price": 39.99,
+  "originalPrice": 79.99,
+  "discount": 50,
+  "image": "https://m.media-amazon.com/images/I/81unPKEjLXL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0DJ19PWQF?tag=commoncents0050-20",
+  "description": "The 799-piece Icons replica of Mansell's 1992 championship Williams, with working steering, wide rear slicks and display stands for the car and minifigure. At $39.99 it's half the $79.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798629620525,
+  "source": "slickdeals",
+  "aud": "all",
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
