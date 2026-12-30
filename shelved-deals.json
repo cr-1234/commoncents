@@ -8024,5 +8024,28 @@
   "shelvedAt": "2026-12-30",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 49.99
+ },
+ {
+  "id": 1383,
+  "title": "SheaMoisture African Black Soap Bar 8 Oz For $3.41 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 3.41,
+  "originalPrice": 7.99,
+  "discount": 57,
+  "image": "https://m.media-amazon.com/images/I/61pSF2datbL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B005C2N8IC?tag=commoncents0050-20",
+  "description": "The classic 8 oz African black soap bar with shea butter, oats and aloe for troubled, dry skin. With the coupon and Subscribe & Save it's $3.41, 57% under the $7.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798347207204,
+  "source": "slickdeals",
+  "aud": "all",
+  "dealNote": "Clip the 40% coupon on the Amazon product page and choose Subscribe & Save (another 5% off) to get this price — without the coupon and subscription, it's $5.99.",
+  "shelvedAt": "2026-12-30",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
