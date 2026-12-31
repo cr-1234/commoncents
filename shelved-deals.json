@@ -8201,5 +8201,53 @@
   "shelvedAt": "2026-12-31",
   "shelvedReason": "No views or clicks in 7 days",
   "lastSeenPrice": 479
+ },
+ {
+  "id": 1355,
+  "title": "Ensure Max Protein Milk Chocolate Shake, 12 Pack For $15.38 From Amazon",
+  "category": "groceries",
+  "fc": "Groceries",
+  "price": 15.38,
+  "originalPrice": 27.97,
+  "discount": 45,
+  "image": "https://m.media-amazon.com/images/I/614lqns2hpL._SL1300_.jpg",
+  "url": "https://www.amazon.com/dp/B0791Y2LMB?tag=commoncents0050-20",
+  "description": "Twelve 11-ounce shakes with 30g of protein, 1g of sugar, and 150 calories each — about $1.28 a shake with the coupon and subscription. That's 45% under the $27.97 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1797854601946,
+  "source": "slickdeals",
+  "aud": "all",
+  "dealNote": "Clip the 40% Subscribe & Save coupon on the Amazon product page and choose Subscribe & Save (another 5% off) to get this price — without the coupon and subscription, it's $27.97.",
+  "gallery": [
+   "https://m.media-amazon.com/images/I/71DTFmyx19L._SL1300_.jpg"
+  ],
+  "shelvedAt": "2026-12-31",
+  "shelvedReason": "Coupon gone — no coupon on the page and live base price $27.97 is at or above the $27.97 list price",
+  "lastSeenPrice": 27.97
+ },
+ {
+  "id": 1384,
+  "title": "Maybelline Lash Sensational Sky High Mascara Silver Chrome For $2.11 From Amazon",
+  "category": "beauty",
+  "fc": "Beauty",
+  "price": 2.11,
+  "originalPrice": 13.99,
+  "discount": 85,
+  "image": "https://m.media-amazon.com/images/I/61Ap6We01gL._SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0HGGSVBVJ?tag=commoncents0050-20",
+  "description": "The limited-edition Silver Chrome tube of the Sky High mascara everyone stocks up on — length and volume in one swipe. At $2.11 it's 70% under the $13.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798347207205,
+  "source": "slickdeals",
+  "aud": "women",
+  "shelvedAt": "2026-12-31",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
  }
 ]
