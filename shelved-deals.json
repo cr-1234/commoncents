@@ -8301,5 +8301,50 @@
   "shelvedAt": "2026-12-31",
   "shelvedReason": "Unavailable on Amazon — no price and no buy box",
   "lastSeenPrice": null
+ },
+ {
+  "id": 1378,
+  "title": "Zicam Ultra Cold Remedy RapidMelts Orange Cream, 18 Count For $4.69 From Amazon",
+  "category": "general",
+  "fc": "General",
+  "price": 4.69,
+  "originalPrice": 10.99,
+  "discount": 57,
+  "image": "https://m.media-amazon.com/images/I/7105v+0nk+L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B005IGQPU0?tag=commoncents0050-20",
+  "description": "Sugar-free orange cream RapidMelts that dissolve on the tongue — Zicam's take-at-the-first-sign cold remedy, 18 tablets to a box. With the coupon clipped it's $4.69, 57% under the $10.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798113806250,
+  "source": "hip2save",
+  "aud": "all",
+  "dealNote": "Clip the 35% coupon ($2.53 off) on the Amazon product page and choose Subscribe & Save to get this price — without the coupon, it's $7.22.",
+  "shelvedAt": "2026-12-31",
+  "shelvedReason": "Unavailable on Amazon — no price and no buy box",
+  "lastSeenPrice": null
+ },
+ {
+  "id": 1408,
+  "title": "JLab JBuds Lux ANC Wireless Over-Ear Headphones (Blush) For $49.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 49.99,
+  "originalPrice": 59.99,
+  "discount": 17,
+  "image": "https://m.media-amazon.com/images/I/71q0lDbuNdL._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B0H3QW8DF2?tag=commoncents0050-20",
+  "description": "Hybrid active noise cancelling, plush cloud-foam earcups and up to 70 hours of playtime in a soft blush finish. At $49.99 it's 17% off the $59.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798629620521,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2026-12-31",
+  "shelvedReason": "Price rose to $54.99 — only about 8% off the $59.99 list (posted $49.99)",
+  "lastSeenPrice": 54.99
  }
 ]
