@@ -575,12 +575,16 @@ body.dark-mode .view-deal-btn { color: #000; }
    and the card's overflow:hidden clipped Save mid-word (owner's phone
    screenshot, 2026-11-15). Wrapping changes nothing where the row
    already fits on one line. */
-.vote-container { display: flex; align-items: center; gap: 0.5rem; padding-top: 0.75rem; flex-wrap: wrap; }
+/* Row gap kept small (owner, 2026-12-31: the space BETWEEN the
+   thumbs read too wide) — with the buttons' own side padding the
+   visible gap between the up pill and the down thumb is ~10px.
+   Share still pins right via margin-left:auto. */
+.vote-container { display: flex; align-items: center; gap: 0.15rem; padding-top: 0.75rem; flex-wrap: wrap; }
 .view-deal-btn { margin-top: auto; }
 .vote-btn {
     background: none; border: none; color: var(--text-secondary);
     cursor: pointer; display: flex; align-items: center; gap: 0.25rem;
-    font-size: 0.9rem; transition: all 0.2s; padding: 0.25rem 0.55rem;
+    font-size: 0.9rem; transition: all 0.2s; padding: 0.25rem 0.45rem;
     border-radius: 999px;
 }
 .vote-btn:hover { color: var(--text-primary); }
