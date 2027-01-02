@@ -178,7 +178,20 @@ function tokens(t) {
   return new Set((t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/)
     .filter((w) => w.length >= 3 && !STOP.has(w) && !/^\d+$/.test(w)));
 }
+// A scraper sometimes returns page-button text instead of the product
+// title (2027-01-02: "open price modal" on four good deals, which the
+// zero-overlap rule then shelved as wrong-product). A title made only
+// of generic UI words carries no product information — it is
+// unreadable, not a mismatch: never shelve on it, flag for eyeball.
+const UI_WORDS = new Set(('in at on to for with your the a an and or open close price modal button click tap see view details detail buy now add cart checkout coupon apply save more options option select choose quantity delivery shipping returns prime amazon deal deals off discount percent subscribe stock available unavailable currently page product products item items learn read show hide expand collapse menu search sign account orders list share wishlist gift registry sell shop store home back next previous continue proceed confirm cancel done ok yes no loading please wait error captcha robot verify verification check human access denied blocked unavailable temporarily').split(' '));
+function isGenericUiTitle(t) {
+  const words = (t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+  if (words.includes('modal')) return true;
+  return words.every((w) => UI_WORDS.has(w) || /^\d+$/.test(w));
+}
 function titleOverlap(dealTitle, recTitle) {
+  if (isGenericUiTitle(recTitle)) return null; // unreadable, cannot judge
   const rt = tokens(recTitle);
   if (rt.size === 0) return null; // cannot judge
   const dt = tokens(dealTitle);
@@ -765,7 +778,13 @@ async function main() {
     const live = rec.final_price != null && rec.final_price > 0 ? rec.final_price : null;
     const listLive = rec.initial_price != null && rec.initial_price > 0 ? rec.initial_price : null;
 
-    // title mismatch
+    // title mismatch — but a generic button/modal "title" is an
+    // unreadable scrape, not a different product: keep the deal live
+    // exactly as posted and flag it for eyeball instead of shelving.
+    if (isGenericUiTitle(rec.title)) {
+      result.needsReview.push({ id: deal.id, title: deal.title, recordTitle: rec.title, overlap: 'unreadable title (generic page text)', action: 'Left live as posted — Amazon title could not be read, please eyeball it.' });
+      continue;
+    }
     const ov = titleOverlap(deal.title, rec.title);
     if (ov && ov.shared === 0) {
       shelve(entry, 'Link leads to a different product on Amazon', live ?? null);
