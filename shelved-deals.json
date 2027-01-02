@@ -8588,5 +8588,27 @@
   "shelvedAt": "2027-01-01",
   "shelvedReason": "Price rose to $99 from $29 with no list price — jump over 25%",
   "lastSeenPrice": 99
+ },
+ {
+  "id": 1401,
+  "title": "SANUS Height Adjustable Speaker Stands For Satellite & Bookshelf Speakers (Pair) For $42.99 From Amazon",
+  "category": "tech",
+  "fc": "Tech",
+  "price": 42.99,
+  "originalPrice": 39.99,
+  "discount": 14,
+  "image": "https://m.media-amazon.com/images/I/615eKOeuq4L._AC_SL1500_.jpg",
+  "url": "https://www.amazon.com/dp/B002HZHUCW?tag=commoncents0050-20",
+  "description": "A pair of heavy-gauge steel stands that adjust from 28 to 38 inches to put small satellite or bookshelf speakers (up to 3.5 lbs each) at ear level, with three mounting options and hidden cable routing. At $42.99 it's 14% off the $39.99 list.",
+  "votes": {
+   "up": 0,
+   "down": 0
+  },
+  "ts": 1798545714598,
+  "source": "bensbargains",
+  "aud": "all",
+  "shelvedAt": "2027-01-02",
+  "shelvedReason": "Discount under 12%",
+  "lastSeenPrice": 42.99
  }
 ]
